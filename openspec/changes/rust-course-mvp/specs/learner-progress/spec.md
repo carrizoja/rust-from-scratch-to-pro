@@ -1,0 +1,57 @@
+# Spec Delta
+
+## Purpose
+
+Tracks which questions, exercises, and lessons a learner has completed, keeps that state on the learner's own device across visits, and lets them reset it.
+
+## ADDED Requirements
+
+### Requirement: Block completion is recorded
+The system SHALL record a question block as completed when it is answered correctly, and a code exercise block as completed when it passes grading.
+
+#### Scenario: Exercise passes
+- **WHEN** a code exercise passes its hidden tests
+- **THEN** that exercise is recorded as completed
+
+### Requirement: Lesson completion is derived from its blocks
+A lesson SHALL be completed when all of its question and code exercise blocks are completed.
+
+#### Scenario: Last block completed
+- **WHEN** the learner completes the final remaining question or exercise in a lesson
+- **THEN** the lesson is marked completed and the course map shows it as completed
+
+### Requirement: Progress persists on the learner's device
+Progress SHALL persist in the learner's browser across page reloads and visits, without accounts or any server. Learner code drafts SHALL also persist per exercise.
+
+#### Scenario: Reload keeps progress
+- **WHEN** the learner completes a lesson and reloads the page
+- **THEN** the lesson is still shown as completed
+
+#### Scenario: Draft code restored
+- **WHEN** the learner edits an exercise, leaves, and later returns to the lesson
+- **THEN** the editor shows their last edited code
+
+### Requirement: Progress summary
+The course map SHALL show overall progress as completed lessons out of total lessons, per level and for the whole course.
+
+#### Scenario: Partial progress
+- **WHEN** the learner has completed 3 of the 6 Level 1 lessons
+- **THEN** the course map shows "3 / 6" for Level 1
+
+### Requirement: Progress reset
+The learner SHALL be able to reset all progress and drafts after an explicit confirmation.
+
+#### Scenario: Confirmed reset
+- **WHEN** the learner confirms the reset
+- **THEN** all completion state and drafts are cleared and the course map shows no lessons completed
+
+#### Scenario: Cancelled reset
+- **WHEN** the learner cancels the reset confirmation
+- **THEN** progress is unchanged
+
+### Requirement: Corrupted or unavailable storage is tolerated
+If stored progress cannot be read or parsed, or browser storage is unavailable, the course SHALL remain usable, treating progress as empty and not crashing.
+
+#### Scenario: Corrupted stored data
+- **WHEN** the stored progress data is not valid
+- **THEN** the course map loads with no lessons completed and the course stays usable
