@@ -1,0 +1,94 @@
+export const blockId = (lessonId, block) => `${lessonId}#${block.key}`;
+export const isActivity = ({ type }) => ['mcq', 'fill', 'code'].includes(type);
+
+const nonempty = value => typeof value === 'string' && value.trim().length > 0;
+const stableId = value => typeof value === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
+
+const fields = {
+  text: ['markdown'],
+  diagram: ['diagramId', 'caption'],
+  mcq: ['prompt', 'explanation'],
+  fill: ['prompt', 'explanation'],
+  code: ['instructions', 'starter', 'tests', 'solution'],
+};
+
+function validateBlocks(lesson, errors) {
+  if (!Array.isArray(lesson.blocks) || !lesson.blocks.length) {
+    errors.push(`Lesson ${lesson.id}: expected at least one block`);
+    return;
+  }
+  const keys = new Set();
+  for (const [index, block] of lesson.blocks.entries()) {
+    const report = message => errors.push(`Lesson ${lesson.id} block ${index + 1}: ${message}`);
+    if (!block || !Object.hasOwn(fields, block.type)) {
+      report('Unsupported block type');
+      continue;
+    }
+    if (!stableId(block.key)) report('Expected a stable block key');
+    if (keys.has(block.key)) report(`Duplicate block key: ${block.key}`);
+    keys.add(block.key);
+    for (const field of fields[block.type]) {
+      if (!nonempty(block[field])) report(`Expected nonempty ${field}`);
+    }
+    if (block.type === 'mcq') {
+      const { options } = block;
+      if (!Array.isArray(options) || options.length < 2 ||
+          !options.every(option => nonempty(option?.text) && typeof option.correct === 'boolean')) {
+        report('Expected at least two options with text and a boolean correct flag');
+      } else if (options.filter(option => option.correct).length !== 1) {
+        report('Expected exactly one correct option');
+      }
+    }
+    if (block.type === 'fill') {
+      const blanks = typeof block.prompt === 'string' ? [...block.prompt.matchAll(/\{\{blank\}\}/g)].length : 0;
+      if (!blanks || !Array.isArray(block.answers) || block.answers.length !== blanks ||
+          !block.answers.every(group => Array.isArray(group) && group.length && group.every(nonempty))) {
+        report('Expected accepted answers for every {{blank}}');
+      }
+    }
+    if (block.type === 'code' && block.kind !== undefined && block.kind !== 'fix-error') {
+      report('Unsupported code exercise kind');
+    }
+  }
+}
+
+export function validateContent(curriculum, lessons) {
+  const errors = [];
+  const levels = new Set();
+  const entries = new Map();
+  const loaded = new Set();
+  function validateMetadata(item, label) {
+    if (!stableId(item?.id) || !nonempty(item?.title) || !nonempty(item?.description)) {
+      errors.push(`${label} ${item?.id ?? '(unknown)'}: expected a stable id, title, and description`);
+    }
+  }
+  if (!Array.isArray(curriculum) || !curriculum.length) return ['Expected at least one curriculum level'];
+  for (const level of curriculum) {
+    validateMetadata(level, 'Level');
+    if (!level) continue;
+    if (levels.has(level.id)) errors.push(`Duplicate level id: ${level.id}`);
+    levels.add(level.id);
+    if (!Array.isArray(level.lessons) || !level.lessons.length) {
+      errors.push(`Level ${level.id}: expected at least one lesson`);
+      continue;
+    }
+    for (const entry of level.lessons) {
+      validateMetadata(entry, 'Lesson entry');
+      if (!entry) continue;
+      if (entries.has(entry.id)) errors.push(`Duplicate lesson id: ${entry.id}`);
+      entries.set(entry.id, entry);
+    }
+  }
+  for (const lesson of lessons) {
+    validateMetadata(lesson, 'Lesson');
+    if (!lesson) continue;
+    if (loaded.has(lesson.id)) errors.push(`Duplicate lesson module id: ${lesson.id}`);
+    loaded.add(lesson.id);
+    if (!entries.has(lesson.id)) errors.push(`Lesson ${lesson.id}: not listed in curriculum`);
+    validateBlocks(lesson, errors);
+  }
+  for (const [id, entry] of entries) {
+    if (!loaded.has(id) && entry.planned !== true) errors.push(`Lesson ${id}: missing module`);
+  }
+  return errors;
+}

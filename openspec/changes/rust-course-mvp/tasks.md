@@ -2,20 +2,20 @@
 
 ## 1. Project scaffolding
 
-- [ ] 1.1 Create the directory layout from design.md (`index.html`, `lesson.html`, `css/`, `js/domain`, `js/adapters`, `js/ui/blocks`, `content/lessons`, `tests/`, `scripts/`) and verify `python3 -m http.server` serves `index.html` without console errors
-- [ ] 1.2 Add `package.json` with `"type": "module"` and scripts `test` (`node --test tests/`), `validate` and `verify:solutions` (no dependencies), and verify `npm test` runs (zero tests OK)
-- [ ] 1.3 Add CSS design tokens, base styles and component styles (light/dark via `prefers-color-scheme`, visible focus states) and verify both themes render on `index.html`
+- [x] 1.1 Create the directory layout from design.md (`index.html`, `lesson.html`, `css/`, `js/domain`, `js/adapters`, `js/ui/blocks`, `content/lessons`, `tests/`, `scripts/`) and verify `python3 -m http.server` serves `index.html` without console errors
+- [x] 1.2 Add `package.json` with `"type": "module"` and scripts `test` (`node --test tests/`), `validate` and `verify:solutions` (no dependencies), and verify `npm test` runs (zero tests OK)
+- [x] 1.3 Add CSS design tokens, base styles and component styles (light/dark via `prefers-color-scheme`, visible focus states) and verify both themes render on `index.html`
 
 ## 2. Curriculum model and content validation (course-content)
 
-- [ ] 2.1 Implement the curriculum and block model plus validation rules (unique ids, known block types, MCQ exactly one correct option, fill blanks with accepted answers, code blocks with starter/tests/solution) in `js/domain`, with `node:test` cases for every validation scenario in `specs/course-content/spec.md`, and verify `npm test` passes
-- [ ] 2.2 Implement `scripts/validate-content.js` that loads `content/curriculum.js` and all lessons and reports errors with lesson id and block position, and verify it fails on a deliberately broken fixture and passes on valid content
-- [ ] 2.3 Add `content/curriculum.js` with Level 1 and Level 2 and their 12 lesson ids in order, plus one placeholder lesson module, and verify `npm run validate` passes
-- [ ] 2.4 Document the lesson authoring format (block types, fields, keys, fix-error challenges) in `docs/authoring-lessons.md` and verify the documented example lesson validates
+- [x] 2.1 Implement the curriculum and block model plus validation rules (unique ids, known block types, MCQ exactly one correct option, fill blanks with accepted answers, code blocks with starter/tests/solution) in `js/domain`, with `node:test` cases for every validation scenario in `specs/course-content/spec.md`, and verify `npm test` passes
+- [x] 2.2 Implement `scripts/validate-content.js` that loads `content/curriculum.js` and all lessons and reports errors with lesson id and block position, and verify it fails on a deliberately broken fixture and passes on valid content
+- [x] 2.3 Add `content/curriculum.js` with Level 1 and Level 2 and their 12 lesson ids in order, plus one placeholder lesson module, and verify `npm run validate` passes
+- [x] 2.4 Document the lesson authoring format (block types, fields, keys, fix-error challenges) in `docs/authoring-lessons.md` and verify the documented example lesson validates
 
 ## 3. Learner progress (learner-progress)
 
-- [ ] 3.1 Implement the storage adapter (versioned `rust-course:v1` key, safe fallback for unavailable or corrupted storage) and progress rules (block completion, derived lesson completion, per-level and total summary, drafts, reset) with `node:test` cases covering every scenario in `specs/learner-progress/spec.md`, and verify `npm test` passes
+- [x] 3.1 Implement the storage adapter (versioned `rust-course:v1` key, safe fallback for unavailable or corrupted storage) and progress rules (block completion, derived lesson completion, per-level and total summary, drafts, reset) with `node:test` cases covering every scenario in `specs/learner-progress/spec.md`, and verify `npm test` passes
 
 ## 4. Lesson player (lesson-player)
 

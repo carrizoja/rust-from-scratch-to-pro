@@ -1,0 +1,10 @@
+{
+  "name": "rust-from-scratch-to-pro",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/",
+    "validate": "node scripts/validate-content.js",
+    "verify:solutions": "node scripts/verify-solutions.js"
+  }
+}

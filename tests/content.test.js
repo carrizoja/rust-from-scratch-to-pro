@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { validateContent } from '../js/domain/content.js';
+
+const lesson = (blocks = [{ type: 'text', key: 'intro', markdown: 'Hello' }]) =>
+  ({ id: 'hello', title: 'Hello', description: 'Start here.', blocks });
+const curriculum = [{ id: 'first', title: 'First', description: 'Start here.', lessons: [
+  { id: 'hello', title: 'Hello', description: 'Start here.' },
+  { id: 'next', title: 'Next', description: 'Continue.', planned: true },
+] }];
+
+test('preserves declared order and allows explicitly planned lessons', () => {
+  assert.deepEqual(validateContent(curriculum, [lesson()]), []);
+  assert.deepEqual(curriculum[0].lessons.map(({ id }) => id), ['hello', 'next']);
+});
+
+test('rejects duplicate lesson IDs and missing required modules', () => {
+  assert.match(validateContent(curriculum, [lesson(), lesson()]).join(), /Duplicate lesson.*hello/);
+  assert.match(validateContent(curriculum, []).join(), /hello.*missing/);
+});
+
+test('reports unknown block types and duplicate keys with the block position', () => {
+  assert.match(validateContent(curriculum, [lesson([{ type: 'unknown', key: 'a' }])]).join(), /hello block 1.*type/);
+  const block = lesson().blocks[0];
+  assert.match(validateContent(curriculum, [lesson([block, block])]).join(), /hello block 2.*Duplicate/);
+});
+
+test('MCQ requires exactly one correct option', () => {
+  for (const flags of [[false, false], [true, true]]) {
+    const block = { type: 'mcq', key: 'q', prompt: 'Pick one.', explanation: 'Reason.',
+      options: flags.map((correct, i) => ({ text: String(i), correct })) };
+    assert.match(validateContent(curriculum, [lesson([block])]).join(), /hello block 1.*exactly one/);
+    block.options[0].correct = !block.options[1].correct;
+    assert.deepEqual(validateContent(curriculum, [lesson([block])]), []);
+  }
+});
+
+test('fill answers cover each blank; code fields must be present', () => {
+  const fill = { type: 'fill', key: 'f', prompt: 'Use {{blank}}.', explanation: 'Reason.', answers: [[]] };
+  const code = { type: 'code', key: 'c', kind: 'fix-error', instructions: 'Fix it.',
+    starter: 'broken', tests: 'test body', solution: 'fixed' };
+  assert.match(validateContent(curriculum, [lesson([fill])]).join(), /accepted answers/);
+  fill.answers = [['let']];
+  assert.deepEqual(validateContent(curriculum, [lesson([fill, code])]), []);
+  for (const field of ['starter', 'tests', 'solution']) {
+    assert.match(validateContent(curriculum, [lesson([{ ...code, [field]: '' }])]).join(), new RegExp(field));
+  }
+});

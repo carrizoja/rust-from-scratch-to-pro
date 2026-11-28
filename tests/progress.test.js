@@ -1,0 +1,71 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { createProgressStorage, STORAGE_KEY } from '../js/adapters/storage.js';
+import { completeBlock, getDraft, isLessonComplete, saveDraft, summarize, resetProgress } from '../js/domain/progress.js';
+
+const exercise = { id: 'practice', blocks: [{ type: 'text', key: 'intro' }, { type: 'mcq', key: 'question' }, { type: 'code', key: 'exercise' }] };
+const backing = () => {
+  const values = new Map();
+  return { getItem: k => values.get(k), setItem: (k, v) => values.set(k, v), removeItem: k => values.delete(k) };
+};
+
+test('question and passing exercise complete the lesson only after the last activity', () => {
+  const storage = createProgressStorage(backing());
+  const question = completeBlock(storage.load(), 'practice#question');
+  assert.equal(isLessonComplete(exercise, question), false);
+  const completed = completeBlock(question, 'practice#exercise');
+  assert.equal(completed.completedBlocks['practice#exercise'], true);
+  assert.equal(isLessonComplete(exercise, completed), true);
+});
+
+test('reload restores completion and per-exercise drafts, including empty code', () => {
+  const data = backing();
+  const storage = createProgressStorage(data);
+  let state = completeBlock(completeBlock(storage.load(), 'practice#question'), 'practice#exercise');
+  state = saveDraft(saveDraft(state, 'practice#exercise', 'fn main() {}'), 'other#exercise', '');
+  storage.save(state);
+  assert.equal(JSON.parse(data.getItem(STORAGE_KEY)).version, 1);
+  const reloaded = createProgressStorage(data).load();
+  assert.equal(isLessonComplete(exercise, reloaded), true);
+  assert.equal(getDraft(reloaded, 'practice#exercise'), 'fn main() {}');
+  assert.equal(getDraft(reloaded, 'other#exercise'), '');
+});
+
+test('summary counts three of six and includes an unshipped lesson in the total', () => {
+  const lessons = Array.from({ length: 6 }, (_, id) => ({ id: String(id), blocks: [{ type: 'code', key: 'run' }] }));
+  const curriculum = [{ id: 'beginner', lessons }, { id: 'core', lessons: [{ id: 'planned' }] }];
+  let state = createProgressStorage(null).load();
+  for (const id of [0, 1, 2]) state = completeBlock(state, id + '#run');
+  assert.deepEqual(summarize(curriculum, lessons, state), {
+    levels: [{ id: 'beginner', completed: 3, total: 6 }, { id: 'core', completed: 0, total: 1 }],
+    overall: { completed: 3, total: 7 },
+  });
+});
+
+test('cancelled reset changes nothing; confirmed reset clears both maps without deleting unrelated storage', () => {
+  const data = backing();
+  data.setItem('unrelated', 'keep');
+  const storage = createProgressStorage(data);
+  storage.save(saveDraft(completeBlock(storage.load(), 'practice#question'), 'practice#exercise', 'draft'));
+  const before = storage.load();
+  assert.equal(resetProgress(storage, false), false);
+  assert.deepEqual(storage.load(), before);
+  assert.equal(resetProgress(storage, true), true);
+  assert.deepEqual(createProgressStorage(data).load(), { version: 1, drafts: {}, completedBlocks: {} });
+  assert.equal(data.getItem(STORAGE_KEY), undefined);
+  assert.equal(data.getItem('unrelated'), 'keep');
+});
+
+test('corrupt or unavailable storage starts empty and allows in-memory updates', () => {
+  const data = backing();
+  for (const invalid of ['{', '{"version":2}', '{"version":1,"completedBlocks":[],"drafts":{}}']) {
+    data.setItem(STORAGE_KEY, invalid);
+    assert.deepEqual(createProgressStorage(data).load(), { version: 1, drafts: {}, completedBlocks: {} });
+  }
+  const blocked = () => { throw Error('denied'); };
+  const storage = createProgressStorage({ getItem: blocked, setItem: blocked, removeItem: blocked });
+  storage.save(completeBlock(storage.load(), 'practice#exercise'));
+  assert.equal(storage.load().completedBlocks['practice#exercise'], true);
+  resetProgress(storage, true);
+  assert.deepEqual(storage.load().completedBlocks, {});
+});

@@ -1,0 +1,18 @@
+:root {
+  color-scheme: light dark;
+  --paper: #f5efe4;
+  --surface: #fff9ef;
+  --ink: #251c16;
+  --accent: #96371e;
+  --line: #c9b8a7;
+  --measure: 64rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #211b17;
+    --surface: #2d241e;
+    --ink: #f5e9da;
+    --accent: #ffa589;
+    --line: #6d5649;
+  }
+}

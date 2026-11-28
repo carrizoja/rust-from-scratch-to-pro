@@ -1,0 +1,25 @@
+.shell {
+  width: min(calc(100% - 2rem), var(--measure));
+  margin-inline: auto;
+}
+.masthead {
+  padding-block: 1rem;
+  border-block-end: 1px solid var(--line);
+}
+.course-intro {
+  margin-block: clamp(2rem, 7vw, 6rem);
+  padding: clamp(1.25rem, 6vw, 4rem);
+  background: var(--surface);
+  border-inline-start: 4px solid var(--accent);
+}
+.eyebrow {
+  color: var(--accent);
+  font: 700 0.8rem/1.4 ui-monospace, monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.course-intro h1 {
+  margin-block: 0.15em;
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  line-height: 1.05;
+}

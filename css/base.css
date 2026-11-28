@@ -1,0 +1,9 @@
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.125rem/1.6 Georgia, serif;
+}
+a { color: var(--accent); text-underline-offset: 0.25em; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
