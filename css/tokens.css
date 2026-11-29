@@ -16,3 +16,15 @@
     --line: #6d5649;
   }
 }
+:root {
+  --success: #2f6b2f;
+  --danger: #a3241b;
+  --muted: #6b5a4d;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --success: #8fd18f;
+    --danger: #ff8f84;
+    --muted: #c4b0a0;
+  }
+}

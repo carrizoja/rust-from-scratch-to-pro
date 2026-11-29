@@ -19,10 +19,10 @@
 
 ## 4. Lesson player (lesson-player)
 
-- [ ] 4.1 Implement the course map page (levels, lessons, completion indicators, "n / total" per level and overall, reset with confirmation) and verify manually in the browser against the course map and progress scenarios
-- [ ] 4.2 Implement the lesson page shell (load lesson by `?id=`, "lesson not found" state, previous/next/course-map navigation) and verify manually with the first, last, and an unknown id
-- [ ] 4.3 Implement the `text` and `diagram` block renderers (safe Markdown-lite rendering without raw HTML injection, SVG diagrams with text alternatives and optional stepping) with `node:test` cases for the Markdown-lite renderer escaping, and verify `npm test` passes
-- [ ] 4.4 Implement answer checking in `js/domain` (MCQ, fill-in-the-blank trimming) with `node:test` cases, and the `mcq` and `fill` block renderers with feedback, retry, explanations, `aria-live` announcements and keyboard operation, and verify `npm test` passes plus a keyboard-only manual check
+- [x] 4.1 Implement the course map page (levels, lessons, completion indicators, "n / total" per level and overall, reset with confirmation) and verify manually in the browser against the course map and progress scenarios
+- [x] 4.2 Implement the lesson page shell (load lesson by `?id=`, "lesson not found" state, previous/next/course-map navigation) and verify manually with the first, last, and an unknown id
+- [x] 4.3 Implement the `text` and `diagram` block renderers (safe Markdown-lite rendering without raw HTML injection, SVG diagrams with text alternatives and optional stepping) with `node:test` cases for the Markdown-lite renderer escaping, and verify `npm test` passes
+- [x] 4.4 Implement answer checking in `js/domain` (MCQ, fill-in-the-blank trimming) with `node:test` cases, and the `mcq` and `fill` block renderers with feedback, retry, explanations, `aria-live` announcements and keyboard operation, and verify `npm test` passes plus a keyboard-only manual check
 
 ## 5. Code runner (code-runner)
 

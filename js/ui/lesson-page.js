@@ -1,0 +1,66 @@
+import { createProgressStorage } from '../adapters/storage.js';
+import { blockId } from '../domain/content.js';
+import { findLesson, lessonNeighbors } from '../domain/navigation.js';
+import { completeBlock } from '../domain/progress.js';
+import { renderCode } from './blocks/code.js';
+import { renderDiagram } from './blocks/diagram.js';
+import { renderFill } from './blocks/fill.js';
+import { renderMcq } from './blocks/mcq.js';
+import { renderText } from './blocks/text.js';
+import { h } from './dom.js';
+import { curriculum, loadLesson } from './lessons.js';
+
+const renderers = { text: renderText, diagram: renderDiagram, mcq: renderMcq, fill: renderFill, code: renderCode };
+const storage = createProgressStorage();
+const root = document.querySelector('#lesson');
+const id = new URLSearchParams(location.search).get('id') ?? '';
+const mapLink = () => h('a', { href: './index.html' }, 'Course map');
+
+function navigation(lessonId) {
+  const { previous, next } = lessonNeighbors(curriculum, lessonId);
+  const link = (target, rel, label) => target &&
+    h('a', { class: `lesson-nav-${rel}`, rel, href: `./lesson.html?id=${encodeURIComponent(target.id)}` },
+      h('span', { class: 'lesson-nav-label' }, label), target.title);
+  return h('nav', { class: 'lesson-nav', 'aria-label': 'Lesson navigation' },
+    link(previous, 'prev', 'Previous lesson'), mapLink(), link(next, 'next', 'Next lesson'));
+}
+
+function header(entry, title) {
+  const levelNumber = curriculum.indexOf(entry.level) + 1;
+  return h('header', { class: 'lesson-header' },
+    h('p', { class: 'eyebrow' }, `Level ${levelNumber}: ${entry.level.title}`),
+    h('h1', {}, title));
+}
+
+function notFound() {
+  document.title = 'Lesson not found · Rust from Scratch';
+  root.replaceChildren(h('section', { class: 'course-intro' },
+    h('h1', {}, 'Lesson not found'),
+    h('p', {}, 'There is no lesson with that address.'),
+    h('p', {}, h('a', { href: './index.html' }, 'Back to the course map'))));
+}
+
+async function render() {
+  const entry = findLesson(curriculum, id);
+  if (!entry) return notFound();
+  const lesson = await loadLesson(id);
+  document.title = `${entry.lesson.title} · Rust from Scratch`;
+  if (!lesson) {
+    root.replaceChildren(header(entry, entry.lesson.title),
+      h('p', { class: 'note' }, 'This lesson is coming soon.'), navigation(id));
+    return;
+  }
+  const state = storage.load();
+  const blocks = lesson.blocks.map(block => {
+    const key = blockId(lesson.id, block);
+    return renderers[block.type](block, {
+      isComplete: state.completedBlocks[key] === true,
+      markComplete: () => storage.save(completeBlock(storage.load(), key)),
+    });
+  });
+  root.replaceChildren(header(entry, lesson.title), h('div', { class: 'lesson-blocks' }, blocks), navigation(lesson.id));
+}
+
+render().catch(() => {
+  root.replaceChildren(h('p', { class: 'note' }, 'This lesson could not be loaded. '), mapLink());
+});

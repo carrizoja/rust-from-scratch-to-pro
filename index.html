@@ -18,6 +18,22 @@
       <h1>Rust from Scratch</h1>
       <p>Learn Rust one concept at a time.</p>
     </section>
+    <div id="course-map" class="course-map"><p class="note">Loading the course…</p></div>
+    <section class="reset" aria-labelledby="reset-heading">
+      <h2 id="reset-heading">Start over</h2>
+      <p>Reset clears every completed question, exercise and saved code draft on this device.</p>
+      <button type="button" id="reset-progress" class="button button-danger">Reset progress</button>
+      <p id="reset-status" role="status"></p>
+    </section>
+    <dialog id="reset-dialog" aria-labelledby="reset-dialog-title">
+      <h1 id="reset-dialog-title">Reset all progress?</h1>
+      <p>This clears all completed lessons and saved code drafts. It cannot be undone.</p>
+      <form method="dialog" class="dialog-actions">
+        <button value="cancel" class="button button-quiet" autofocus>Cancel</button>
+        <button value="reset" class="button button-danger">Reset progress</button>
+      </form>
+    </dialog>
   </main>
+  <script type="module" src="./js/ui/course-map.js"></script>
 </body>
 </html>
