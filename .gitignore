@@ -1,0 +1,5 @@
+# Local agent tooling and caches
+.atl/
+.codegraph/
+.playwright-mcp/
+node_modules/

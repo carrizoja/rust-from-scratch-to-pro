@@ -16,3 +16,33 @@
     --line: #6d5649;
   }
 }
+:root {
+  --success: #2f6b2f;
+  --danger: #a3241b;
+  --muted: #6b5a4d;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --success: #8fd18f;
+    --danger: #ff8f84;
+    --muted: #c4b0a0;
+  }
+}
+:root {
+  --code-keyword: #7a1f8c;
+  --code-string: #8a2a0a;
+  --code-literal: #1d5e3a;
+  --code-comment: #5c5048;
+  --code-function: #1a4f8a;
+  --code-type: #6b4400;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --code-keyword: #e0a3f0;
+    --code-string: #f2b28a;
+    --code-literal: #9fd9a8;
+    --code-comment: #b8a898;
+    --code-function: #9cc8ff;
+    --code-type: #f0d27a;
+  }
+}

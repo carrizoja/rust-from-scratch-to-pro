@@ -13,7 +13,7 @@ Every block needs a `type` and a unique, stable `key` within its lesson. Use low
 | `text` | `markdown`: Markdown-lite text. |
 | `diagram` | `diagramId`: built-in diagram identifier; `caption`: text describing what the diagram shows. |
 | `mcq` | `prompt`, `explanation`, and at least two `options` of shape `{ text, correct }`. Exactly one option has `correct: true`. |
-| `fill` | `prompt` with one or more `{{blank}}` markers, `answers` (one list of accepted strings per marker, in order), and `explanation`. |
+| `fill` | `prompt` with one or more `{{blank}}` markers, `answers` (one list of accepted strings per marker, in order), and `explanation`. Keep each `{{blank}}` outside backticks: the prompt is split at every marker, so a blank inside inline code breaks the code formatting. |
 | `code` | `instructions`, `starter`, `tests`, `solution`, and optional `kind: 'fix-error'`. |
 
 For `fix-error`, write a starter with an intentional compiler error. The reference solution must compile and pass every hidden test. Store Rust test functions in `tests`, not a test module wrapper. Content validation checks fields, not Rust compilation or grading.
