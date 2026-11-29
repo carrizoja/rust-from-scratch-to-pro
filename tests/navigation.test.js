@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { findLesson, lessonNeighbors } from '../js/domain/navigation.js';
+import { findLesson, lessonNeighbors, lessonPosition } from '../js/domain/navigation.js';
 
 const curriculum = [
   { id: 'a', title: 'A', lessons: [{ id: 'one', title: 'One' }, { id: 'two', title: 'Two' }] },
@@ -20,4 +20,11 @@ test('findLesson returns the entry with its level, or null for unknown ids', () 
   assert.equal(findLesson(curriculum, 'three').level.id, 'b');
   assert.equal(findLesson(curriculum, 'missing'), null);
   assert.equal(findLesson(curriculum, '__proto__'), null);
+});
+
+test('lessonPosition numbers lessons across levels and returns null for unknown ids', () => {
+  const curriculum = [{ lessons: [{ id: 'a' }, { id: 'b' }] }, { lessons: [{ id: 'c' }] }];
+  assert.deepEqual(lessonPosition(curriculum, 'a'), { number: 1, total: 3 });
+  assert.deepEqual(lessonPosition(curriculum, 'c'), { number: 3, total: 3 });
+  assert.equal(lessonPosition(curriculum, 'zzz'), null);
 });

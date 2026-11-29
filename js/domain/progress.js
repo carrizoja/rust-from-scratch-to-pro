@@ -35,6 +35,18 @@ export function summarize(curriculum, lessons, state) {
   return { levels, overall };
 }
 
+// The first lesson, in curriculum order, that is loaded but not yet complete.
+export function nextLesson(curriculum, lessons, state) {
+  const byId = new Map(lessons.map(lesson => [lesson.id, lesson]));
+  for (const level of curriculum) {
+    for (const entry of level.lessons) {
+      const lesson = byId.get(entry.id);
+      if (lesson && !isLessonComplete(lesson, state)) return { id: entry.id, title: entry.title };
+    }
+  }
+  return null;
+}
+
 export function resetProgress(storage, confirmed) {
   if (confirmed !== true) return false;
   storage.clear();

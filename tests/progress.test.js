@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createProgressStorage, STORAGE_KEY } from '../js/adapters/storage.js';
-import { completeBlock, getDraft, isLessonComplete, saveDraft, summarize, resetProgress } from '../js/domain/progress.js';
+import { completeBlock, getDraft, isLessonComplete, nextLesson, saveDraft, summarize, resetProgress } from '../js/domain/progress.js';
 
 const exercise = { id: 'practice', blocks: [{ type: 'text', key: 'intro' }, { type: 'mcq', key: 'question' }, { type: 'code', key: 'exercise' }] };
 const backing = () => {
@@ -68,4 +68,19 @@ test('corrupt or unavailable storage starts empty and allows in-memory updates',
   assert.equal(storage.load().completedBlocks['practice#exercise'], true);
   resetProgress(storage, true);
   assert.deepEqual(storage.load().completedBlocks, {});
+});
+
+test('nextLesson returns the first incomplete lesson in curriculum order, or null when all are done', () => {
+  const lesson = id => ({ id, blocks: [{ type: 'mcq', key: 'q' }] });
+  const lessons = [lesson('a'), lesson('b'), lesson('c')];
+  const curriculum = [
+    { id: 'one', lessons: [{ id: 'a', title: 'A' }, { id: 'missing', title: 'Missing' }] },
+    { id: 'two', lessons: [{ id: 'b', title: 'B' }, { id: 'c', title: 'C' }] },
+  ];
+  let state = { completedBlocks: {}, drafts: {} };
+  assert.deepEqual(nextLesson(curriculum, lessons, state), { id: 'a', title: 'A' });
+  state = completeBlock(state, 'a#q');
+  assert.deepEqual(nextLesson(curriculum, lessons, state), { id: 'b', title: 'B' });
+  state = completeBlock(completeBlock(state, 'c#q'), 'b#q');
+  assert.equal(nextLesson(curriculum, lessons, state), null);
 });
