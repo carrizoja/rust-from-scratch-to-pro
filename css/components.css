@@ -64,6 +64,7 @@ a.button { display: inline-block; text-decoration: none; }
   border: 2px solid var(--line); border-radius: 50%; background: var(--paper);
   color: var(--muted); font-weight: 700; font-size: var(--text-small); font-variant-numeric: lining-nums tabular-nums;
 }
+.lesson-marker .icon { inline-size: 16px; block-size: 16px; stroke-width: 2.5; }
 .is-done .lesson-marker { border-color: var(--success); background: var(--success); color: var(--paper); }
 .is-next .lesson-marker { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
 .lesson-body { padding-block-start: 0.2rem; min-inline-size: 0; }
@@ -95,15 +96,28 @@ dialog::backdrop { overflow: hidden; overscroll-behavior: contain; background: r
 .prose code, .feedback code, legend code, .option code, .fill-prompt code { font-size: 0.9em; padding: 0.05em 0.3em; background: var(--surface); border-radius: 4px; }
 .prose pre, .code-preview { overflow-x: auto; padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; font-size: 0.9375rem; line-height: 1.6; }
 .prose pre code { padding: 0; background: none; }
-.block-mcq, .block-fill, .block-code { padding: 1.25rem; background: var(--surface); border-inline-start: 4px solid var(--line); }
-.block-mcq .prose pre, .block-code .code-preview { background: var(--paper); }
+.icon { flex: none; }
+/* Activity blocks: a bordered card whose header names the kind of task. */
+.block-activity { padding: 0 1.25rem 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.block-header {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem;
+  margin: 0 -1.25rem 1.1rem; padding: 0.7rem 1.25rem;
+  border-block-end: 1px solid var(--line); border-radius: 9px 9px 0 0;
+}
+.block-icon { display: grid; color: var(--accent); }
+.block-title { display: flex; align-items: baseline; gap: 0.5rem; margin: 0; font-weight: 700; font-size: var(--text-small); letter-spacing: 0.01em; }
+.block-detail { padding: 0.1em 0.45em; border-radius: 4px; font-size: 0.85em; background: color-mix(in srgb, var(--danger) 12%, transparent); color: var(--danger); }
+.is-fix-error { border-color: color-mix(in srgb, var(--danger) 45%, var(--line)); }
+.is-fix-error .block-header { background: color-mix(in srgb, var(--danger) 7%, transparent); border-block-end-color: color-mix(in srgb, var(--danger) 30%, var(--line)); }
+.is-fix-error .block-icon { color: var(--danger); }
+.block-activity .prose pre, .block-code .code-preview { background: var(--paper); }
 .code-editor-label, .code-output-label { display: block; margin-block: 1rem 0.4rem; font-weight: 700; }
 .code-editor { min-height: 12rem; border: 2px solid var(--line); border-radius: 6px; background: var(--paper); overflow: hidden; }
 .code-editor:focus-within { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 2px; }
 .code-editor.is-disabled { opacity: 0.7; }
 .code-editor-fallback { box-sizing: border-box; width: 100%; min-height: 12rem; resize: vertical; border: 0; padding: 0.9rem; background: transparent; color: var(--ink); font: 0.9375rem/1.6 var(--font-code); }
 .code-editor .cm-editor { min-height: 12rem; color: var(--ink); background: var(--paper); }
-.code-editor .cm-scroller { overflow: auto; font-family: var(--font-code); font-size: 0.9375rem; line-height: 1.6; }
+.code-editor .cm-scroller { overflow: auto; font-family: var(--font-code); font-variant-ligatures: none; font-size: 0.9375rem; line-height: 1.6; }
 /* Extra .cm-editor raises specificity above CodeMirror's injected light-only base theme. */
 .code-editor .cm-editor .cm-activeLine { background: var(--surface); }
 .code-editor .cm-editor .cm-gutters { background: var(--surface); color: var(--muted); border-inline-end: 1px solid var(--line); }
@@ -119,21 +133,23 @@ dialog::backdrop { overflow: hidden; overscroll-behavior: contain; background: r
 .option { display: flex; gap: 0.6rem; align-items: baseline; padding: 0.5rem 0.75rem; border: 2px solid var(--line); border-radius: 6px; cursor: pointer; }
 .option:has(input:checked) { border-color: var(--accent); }
 .option.is-correct { border-color: var(--success); }
-.option.is-correct::after { content: "✓ Correct"; margin-inline-start: auto; color: var(--success); }
 .option.is-incorrect { border-color: var(--danger); }
-.option.is-incorrect::after { content: "✗ Incorrect"; margin-inline-start: auto; color: var(--danger); }
+.option-verdict { display: inline-flex; align-items: center; gap: 0.3rem; margin-inline-start: auto; font-size: var(--text-small); font-weight: 700; white-space: nowrap; }
+.option-verdict .icon { inline-size: 16px; block-size: 16px; stroke-width: 2.25; }
+.is-correct .option-verdict { color: var(--success); }
+.is-incorrect .option-verdict { color: var(--danger); }
 .fill-prompt { line-height: 2.4; }
 .blank { font: 0.9375rem var(--font-code); padding: 0.15rem 0.4rem; margin-inline: 0.25rem; border: 2px solid var(--line); border-radius: 4px; background: var(--paper); color: var(--ink); }
 .blank.is-incorrect { border-color: var(--danger); border-style: dashed; }
 .feedback:empty { display: none; }
-.feedback { margin-block-start: 1rem; padding: 0.75rem 1rem; border-inline-start: 4px solid var(--line); }
+.feedback { margin-block-start: 1rem; padding: 0.75rem 1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
 .feedback p { margin-block: 0.25rem; }
-.feedback.is-correct { border-color: var(--success); }
+.feedback.is-correct { border-color: color-mix(in srgb, var(--success) 55%, var(--line)); background: color-mix(in srgb, var(--success) 8%, var(--paper)); }
 .feedback.is-correct .feedback-result strong { color: var(--success); }
-.feedback.is-incorrect { border-color: var(--danger); }
+.feedback.is-incorrect { border-color: color-mix(in srgb, var(--danger) 55%, var(--line)); background: color-mix(in srgb, var(--danger) 7%, var(--paper)); }
 .feedback.is-incorrect .feedback-result strong { color: var(--danger); }
-.completed-badge { position: absolute; inset-block-start: 0.5rem; inset-inline-end: 0.75rem; margin: 0; color: var(--success); font-size: var(--text-small); font-style: italic; }
-.completed-badge::before { content: "✓ "; }
+.completed-badge { display: inline-flex; align-items: center; gap: 0.3rem; margin: 0 0 0 auto; color: var(--success); font-size: var(--text-small); font-weight: 700; }
+.completed-badge .icon { inline-size: 16px; block-size: 16px; stroke-width: 2.25; }
 .block-diagram { margin: 0; }
 .diagram-canvas svg { width: 100%; height: auto; max-height: 14rem; }
 .diagram-canvas .node rect { fill: var(--surface); stroke: var(--line); stroke-width: 2; }

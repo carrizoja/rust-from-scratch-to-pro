@@ -1,18 +1,18 @@
 import { createProgressStorage } from '../adapters/storage.js';
 import { lessonStatuses, nextLesson, resetProgress, summarize } from '../domain/progress.js';
 import { h } from './dom.js';
+import { icon } from './icons.js';
 import { curriculum, loadAvailableLessons } from './lessons.js';
 
 const storage = createProgressStorage();
 const root = document.querySelector('#course-map');
 const resume = document.querySelector('#course-resume');
 const lessons = await loadAvailableLessons();
-const CHECK_ICON = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>';
 const STATUS_TEXT = { done: 'Completed', next: 'Up next', todo: 'Not started' };
 
 function lessonItem(entry, number, status) {
   const marker = status === 'done'
-    ? h('span', { class: 'lesson-marker', 'aria-hidden': 'true', html: CHECK_ICON })
+    ? h('span', { class: 'lesson-marker', 'aria-hidden': 'true', html: icon('check') })
     : h('span', { class: 'lesson-marker', 'aria-hidden': 'true' }, String(number));
   return h('li', { class: `lesson-item is-${status}`, 'aria-current': status === 'next' ? 'step' : null },
     marker,

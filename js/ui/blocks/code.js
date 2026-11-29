@@ -3,15 +3,17 @@ import { composeHiddenTests } from '../../domain/hidden-tests.js';
 import { renderMarkdown } from '../../domain/markdown.js';
 import { h, uniqueId } from '../dom.js';
 import { createCodeEditor } from '../editor.js';
-import { completedBadge, createFeedback } from './feedback.js';
+import { blockHeader, completedBadge, createFeedback } from './feedback.js';
 
 export function renderCode(block, context) {
   const id = uniqueId('code-exercise');
   const feedback = createFeedback(`${id}-feedback`);
   const badge = completedBadge(context.isComplete);
+  const header = blockHeader(block, badge);
   const outputLabel = `${id}-output-label`;
   const output = h('pre', { class: 'code-output', role: 'region', 'aria-labelledby': outputLabel,
     tabindex: '0', hidden: true }, h('code'));
+  const outputHeading = h('p', { id: outputLabel, class: 'code-output-label', hidden: true }, 'Compiler and program output');
   const initial = context.getDraft() ?? block.starter;
   const editor = createCodeEditor({ value: initial, labelId: `${id}-label`, onChange: context.saveDraft });
   let inFlight = false;
@@ -33,6 +35,7 @@ export function renderCode(block, context) {
     const text = [stdout, stderr].filter(Boolean).join(stdout && stderr ? '\n' : '');
     output.querySelector('code').textContent = text;
     output.hidden = text.length === 0;
+    outputHeading.hidden = output.hidden;
   }
 
   function showRetry(kind, action) {
@@ -75,13 +78,13 @@ export function renderCode(block, context) {
   checkButton.addEventListener('click', () => submit(true));
   resetButton.addEventListener('click', () => editor.setValue(block.starter));
 
-  return h('section', { class: 'block block-code', 'aria-label': block.kind === 'fix-error' ? 'Fix the compiler error' : 'Code exercise' },
-    badge,
+  return h('section', { class: `block block-activity block-code is-${header.kind}`, 'aria-label': header.name },
+    header.element,
     h('div', { class: 'prose', html: renderMarkdown(block.instructions) }),
     h('label', { id: `${id}-label`, for: editor.textareaId, class: 'code-editor-label' }, 'Rust code'),
     editor.element,
     h('div', { class: 'code-actions' }, ...controls),
     feedback.element,
-    h('p', { id: outputLabel, class: 'code-output-label' }, 'Compiler and program output'),
+    outputHeading,
     output);
 }
