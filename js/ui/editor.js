@@ -16,13 +16,26 @@ export function createCodeEditor({ value, labelId, onChange }) {
 
   textarea.addEventListener('input', () => onChange(textarea.value));
 
-  const ready = Promise.all([import('codemirror'), import('@codemirror/lang-rust')])
-    .then(([{ basicSetup, EditorView }, { rust }]) => {
+  const ready = Promise.all([
+    import('codemirror'), import('@codemirror/lang-rust'), import('@codemirror/language'), import('@lezer/highlight'),
+  ])
+    .then(([{ basicSetup, EditorView }, { rust }, { HighlightStyle, syntaxHighlighting }, { tags }]) => {
+      // Token colors come from theme variables so both color schemes keep readable contrast.
+      const highlight = HighlightStyle.define([
+        { tag: [tags.keyword, tags.controlKeyword, tags.moduleKeyword, tags.self], color: 'var(--code-keyword)' },
+        { tag: [tags.string, tags.special(tags.string), tags.character], color: 'var(--code-string)' },
+        { tag: [tags.number, tags.bool, tags.null, tags.atom], color: 'var(--code-literal)' },
+        { tag: [tags.comment, tags.lineComment, tags.blockComment, tags.docComment], color: 'var(--code-comment)', fontStyle: 'italic' },
+        { tag: [tags.function(tags.variableName), tags.function(tags.propertyName), tags.macroName], color: 'var(--code-function)' },
+        { tag: [tags.typeName, tags.className, tags.namespace, tags.labelName], color: 'var(--code-type)' },
+        { tag: [tags.definition(tags.variableName), tags.propertyName, tags.variableName, tags.operator, tags.punctuation], color: 'var(--ink)' },
+      ]);
       view = new EditorView({
         doc: textarea.value,
         extensions: [
           basicSetup,
           rust(),
+          syntaxHighlighting(highlight),
           EditorView.updateListener.of(update => {
             if (update.docChanged) onChange(update.state.doc.toString());
           }),

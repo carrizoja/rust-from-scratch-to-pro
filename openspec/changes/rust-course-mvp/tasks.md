@@ -44,6 +44,6 @@
 
 ## 8. Integration and deployment
 
-- [ ] 8.1 Walk through all 12 lessons end to end in the browser (answer every question, pass every exercise) and verify every lesson and the course map show completed, then reset progress and verify it clears
-- [ ] 8.2 Write `README.md` (what the course is, how to run locally with a static server, how to run tests and content scripts, GitHub Pages deployment) and verify the documented local-run command works as written
-- [ ] 8.3 Run an accessibility audit (Lighthouse or equivalent) on the course map and one lesson page and verify no critical issues remain
+- [x] 8.1 Walk through all 12 lessons end to end in the browser (answer every question, pass every exercise) and verify every lesson and the course map show completed, then reset progress and verify it clears
+- [x] 8.2 Write `README.md` (what the course is, how to run locally with a static server, how to run tests and content scripts, GitHub Pages deployment) and verify the documented local-run command works as written
+- [x] 8.3 Run an accessibility audit (Lighthouse or equivalent) on the course map and one lesson page and verify no critical issues remain
