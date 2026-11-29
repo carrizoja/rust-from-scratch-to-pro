@@ -1,10 +1,11 @@
 import { createProgressStorage } from '../adapters/storage.js';
-import { isLessonComplete, resetProgress, summarize } from '../domain/progress.js';
+import { isLessonComplete, nextLesson, resetProgress, summarize } from '../domain/progress.js';
 import { h } from './dom.js';
 import { curriculum, loadAvailableLessons } from './lessons.js';
 
 const storage = createProgressStorage();
 const root = document.querySelector('#course-map');
+const resume = document.querySelector('#course-resume');
 const lessons = await loadAvailableLessons();
 const byId = new Map(lessons.map(lesson => [lesson.id, lesson]));
 
@@ -15,11 +16,21 @@ function status(entry, state) {
     : { label: 'Not completed', className: 'pending' };
 }
 
+function renderResume(state, overall) {
+  const next = nextLesson(curriculum, lessons, state);
+  const verb = overall.completed === 0 ? 'Start' : 'Continue';
+  resume.replaceChildren(
+    h('p', { class: 'progress-overall' }, h('strong', {}, `${overall.completed} of ${overall.total}`), ' lessons complete'),
+    next
+      ? h('a', { class: 'button button-large', href: `./lesson.html?id=${encodeURIComponent(next.id)}` }, `${verb}: ${next.title}`)
+      : h('p', { class: 'course-done' }, 'You have finished every lesson.'));
+}
+
 function render() {
   const state = storage.load();
   const { levels, overall } = summarize(curriculum, lessons, state);
+  renderResume(state, overall);
   root.replaceChildren(
-    h('p', { class: 'progress-overall' }, 'Course progress: ', h('strong', {}, `${overall.completed} / ${overall.total}`), ' lessons'),
     ...curriculum.map((level, index) => {
       const counts = levels[index];
       const headingId = `level-${level.id}`;

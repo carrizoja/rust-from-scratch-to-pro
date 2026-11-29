@@ -1,6 +1,6 @@
 import { createProgressStorage } from '../adapters/storage.js';
 import { blockId } from '../domain/content.js';
-import { findLesson, lessonNeighbors } from '../domain/navigation.js';
+import { findLesson, lessonNeighbors, lessonPosition } from '../domain/navigation.js';
 import { completeBlock, getDraft, saveDraft } from '../domain/progress.js';
 import { renderCode } from './blocks/code.js';
 import { renderDiagram } from './blocks/diagram.js';
@@ -27,9 +27,10 @@ function navigation(lessonId) {
 
 function header(entry, title) {
   const levelNumber = curriculum.indexOf(entry.level) + 1;
+  const position = lessonPosition(curriculum, entry.lesson.id);
   return h('header', { class: 'lesson-header' },
-    h('p', { class: 'eyebrow' }, `Level ${levelNumber}: ${entry.level.title}`),
-    h('h1', {}, title));
+    h('h1', {}, title),
+    h('p', { class: 'lesson-meta' }, `Level ${levelNumber}: ${entry.level.title} · Lesson ${position.number} of ${position.total}`));
 }
 
 function notFound() {
