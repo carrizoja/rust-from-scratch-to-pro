@@ -1,10 +1,10 @@
-const lesson = (id, title, description, planned = true) => ({ id, title, description, planned });
+const lesson = (id, title, description) => ({ id, title, description });
 
 export default [
   {
     id: 'beginner', title: 'Beginner', description: 'Read and write small Rust programs.',
     lessons: [
-      lesson('hello-cargo-rust', 'Hello Cargo & Rust', 'Meet Cargo and write your first Rust program.', false),
+      lesson('hello-cargo-rust', 'Hello Cargo & Rust', 'Meet Cargo and write your first Rust program.'),
       lesson('variables-mutability', 'Variables & mutability', 'Bind names and choose when values can change.'),
       lesson('scalar-compound-types', 'Scalar & compound types', 'Work with numbers, booleans, tuples, and arrays.'),
       lesson('functions-expressions', 'Functions & expressions', 'Break programs into functions that return values.'),

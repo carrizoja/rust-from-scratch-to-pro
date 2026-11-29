@@ -34,13 +34,13 @@
 
 ## 6. Level 1 content — Beginner (course-content)
 
-- [ ] 6.1 Write lessons "Hello Cargo & Rust", "Variables & mutability" and "Scalar & compound types" (text, at least one MCQ or fill, at least one code exercise each) and verify `npm run validate` and `npm run verify:solutions` pass
-- [ ] 6.2 Write lessons "Functions & expressions", "Control flow" and "String basics" and verify `npm run validate` and `npm run verify:solutions` pass
+- [x] 6.1 Write lessons "Hello Cargo & Rust", "Variables & mutability" and "Scalar & compound types" (text, at least one MCQ or fill, at least one code exercise each) and verify `npm run validate` and `npm run verify:solutions` pass
+- [x] 6.2 Write lessons "Functions & expressions", "Control flow" and "String basics" and verify `npm run validate` and `npm run verify:solutions` pass
 
 ## 7. Level 2 content — Core (course-content)
 
-- [ ] 7.1 Build the stack/heap ownership and reference diagrams and write lessons "Ownership & moves" and "Borrowing & references" (including at least one fix-the-compiler-error challenge each) and verify `npm run validate` and `npm run verify:solutions` pass
-- [ ] 7.2 Write lessons "Slices", "Structs & methods", "Enums & Option" and "match & if let" and verify `npm run validate` and `npm run verify:solutions` pass
+- [x] 7.1 Build the stack/heap ownership and reference diagrams and write lessons "Ownership & moves" and "Borrowing & references" (including at least one fix-the-compiler-error challenge each) and verify `npm run validate` and `npm run verify:solutions` pass
+- [x] 7.2 Write lessons "Slices", "Structs & methods", "Enums & Option" and "match & if let" and verify `npm run validate` and `npm run verify:solutions` pass
 
 ## 8. Integration and deployment
 
