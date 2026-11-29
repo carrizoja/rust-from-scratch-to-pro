@@ -47,6 +47,20 @@ export function nextLesson(curriculum, lessons, state) {
   return null;
 }
 
+// Map of lesson id to 'done', 'next' (the first incomplete lesson) or 'todo', in curriculum order.
+export function lessonStatuses(curriculum, lessons, state) {
+  const byId = new Map(lessons.map(lesson => [lesson.id, lesson]));
+  const next = nextLesson(curriculum, lessons, state)?.id;
+  const statuses = new Map();
+  for (const { lessons: entries } of curriculum) {
+    for (const { id } of entries) {
+      const lesson = byId.get(id);
+      statuses.set(id, lesson && isLessonComplete(lesson, state) ? 'done' : id === next ? 'next' : 'todo');
+    }
+  }
+  return statuses;
+}
+
 export function resetProgress(storage, confirmed) {
   if (confirmed !== true) return false;
   storage.clear();

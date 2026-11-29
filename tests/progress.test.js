@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createProgressStorage, STORAGE_KEY } from '../js/adapters/storage.js';
-import { completeBlock, getDraft, isLessonComplete, nextLesson, saveDraft, summarize, resetProgress } from '../js/domain/progress.js';
+import { completeBlock, getDraft, isLessonComplete, lessonStatuses, nextLesson, saveDraft, summarize, resetProgress } from '../js/domain/progress.js';
 
 const exercise = { id: 'practice', blocks: [{ type: 'text', key: 'intro' }, { type: 'mcq', key: 'question' }, { type: 'code', key: 'exercise' }] };
 const backing = () => {
@@ -83,4 +83,19 @@ test('nextLesson returns the first incomplete lesson in curriculum order, or nul
   assert.deepEqual(nextLesson(curriculum, lessons, state), { id: 'b', title: 'B' });
   state = completeBlock(completeBlock(state, 'c#q'), 'b#q');
   assert.equal(nextLesson(curriculum, lessons, state), null);
+});
+
+test('lessonStatuses marks completed lessons done, the first incomplete one next, and the rest todo', () => {
+  const lesson = id => ({ id, blocks: [{ type: 'mcq', key: 'q' }] });
+  const lessons = [lesson('a'), lesson('b'), lesson('c'), lesson('d')];
+  const curriculum = [
+    { id: 'one', lessons: [{ id: 'a', title: 'A' }, { id: 'b', title: 'B' }] },
+    { id: 'two', lessons: [{ id: 'c', title: 'C' }, { id: 'd', title: 'D' }] },
+  ];
+  const fresh = { completedBlocks: {}, drafts: {} };
+  assert.deepEqual(Object.fromEntries(lessonStatuses(curriculum, lessons, fresh)), { a: 'next', b: 'todo', c: 'todo', d: 'todo' });
+  const skipped = completeBlock(completeBlock(fresh, 'a#q'), 'c#q');
+  assert.deepEqual(Object.fromEntries(lessonStatuses(curriculum, lessons, skipped)), { a: 'done', b: 'next', c: 'done', d: 'todo' });
+  const all = ['a', 'b', 'c', 'd'].reduce((state, id) => completeBlock(state, `${id}#q`), fresh);
+  assert.deepEqual([...lessonStatuses(curriculum, lessons, all).values()], ['done', 'done', 'done', 'done']);
 });

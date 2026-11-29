@@ -1,5 +1,5 @@
 import { createProgressStorage } from '../adapters/storage.js';
-import { isLessonComplete, nextLesson, resetProgress, summarize } from '../domain/progress.js';
+import { lessonStatuses, nextLesson, resetProgress, summarize } from '../domain/progress.js';
 import { h } from './dom.js';
 import { curriculum, loadAvailableLessons } from './lessons.js';
 
@@ -7,13 +7,20 @@ const storage = createProgressStorage();
 const root = document.querySelector('#course-map');
 const resume = document.querySelector('#course-resume');
 const lessons = await loadAvailableLessons();
-const byId = new Map(lessons.map(lesson => [lesson.id, lesson]));
+const CHECK_ICON = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>';
+const STATUS_TEXT = { done: 'Completed', next: 'Up next', todo: 'Not started' };
 
-function status(entry, state) {
-  if (entry.planned) return { label: 'Coming soon', className: 'planned' };
-  return isLessonComplete(byId.get(entry.id), state)
-    ? { label: 'Completed', className: 'completed' }
-    : { label: 'Not completed', className: 'pending' };
+function lessonItem(entry, number, status) {
+  const marker = status === 'done'
+    ? h('span', { class: 'lesson-marker', 'aria-hidden': 'true', html: CHECK_ICON })
+    : h('span', { class: 'lesson-marker', 'aria-hidden': 'true' }, String(number));
+  return h('li', { class: `lesson-item is-${status}`, 'aria-current': status === 'next' ? 'step' : null },
+    marker,
+    h('div', { class: 'lesson-body' },
+      h('a', { href: `./lesson.html?id=${encodeURIComponent(entry.id)}` },
+        h('span', { class: 'visually-hidden' }, `Lesson ${number}: `), entry.title),
+      h('p', { class: 'lesson-description' }, entry.description)),
+    h('span', { class: `lesson-status${status === 'todo' ? ' visually-hidden' : ''}` }, STATUS_TEXT[status]));
 }
 
 function renderResume(state, overall) {
@@ -30,6 +37,8 @@ function render() {
   const state = storage.load();
   const { levels, overall } = summarize(curriculum, lessons, state);
   renderResume(state, overall);
+  const statuses = lessonStatuses(curriculum, lessons, state);
+  let number = 0;
   root.replaceChildren(
     ...curriculum.map((level, index) => {
       const counts = levels[index];
@@ -38,14 +47,10 @@ function render() {
         h('header', { class: 'level-header' },
           h('h2', { id: headingId }, `Level ${index + 1}: ${level.title}`),
           h('p', { class: 'level-count' }, h('span', { class: 'visually-hidden' }, 'Completed lessons: '), `${counts.completed} / ${counts.total}`)),
-        h('p', {}, level.description),
-        h('ol', { class: 'lesson-list' }, level.lessons.map(entry => {
-          const { label, className } = status(entry, state);
-          return h('li', { class: `lesson-item ${className}` },
-            h('a', { href: `./lesson.html?id=${encodeURIComponent(entry.id)}` }, entry.title),
-            h('span', { class: 'lesson-status' }, label),
-            h('p', { class: 'lesson-description' }, entry.description));
-        })));
+        h('div', { class: 'level-bar', 'aria-hidden': 'true', style: `--done: ${counts.total ? counts.completed / counts.total : 0}` }),
+        h('p', { class: 'level-description' }, level.description),
+        h('ol', { class: 'lesson-list', start: String(number + 1) },
+          level.lessons.map(entry => lessonItem(entry, ++number, statuses.get(entry.id)))));
     }),
   );
 }

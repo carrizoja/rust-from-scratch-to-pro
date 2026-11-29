@@ -40,20 +40,42 @@ a.button { display: inline-block; text-decoration: none; }
 /* Course map */
 .progress-overall { font-size: 1.125rem; font-variant-numeric: lining-nums tabular-nums; }
 .level { margin-block: 2.5rem; }
-.level-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; border-block-end: 2px solid var(--line); }
+.level-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; }
 .level-header h2 { margin-block: 0.25em; }
+/* Per-level progress: a line that fills with the level's completed share. */
+.level-bar { position: relative; block-size: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.level-bar::after { content: ""; position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--done, 0)); background: var(--success); }
+.level-description { margin-block: 0.75rem 1.25rem; color: var(--muted); }
 .level-count { margin: 0; font-weight: 700; font-size: 1.1rem; font-variant-numeric: lining-nums tabular-nums; }
-.lesson-list { padding: 0; list-style: none; counter-reset: lesson; }
+/* The lesson list reads as a path: numbered markers joined by a line. */
+.lesson-list { --marker: 2.25rem; margin: 0; padding: 0; list-style: none; }
 .lesson-item {
-  display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; align-items: baseline;
-  padding: 0.75rem 1rem; border-block-end: 1px solid var(--line);
+  position: relative;
+  display: grid; grid-template-columns: var(--marker) 1fr auto; gap: 0 1rem; align-items: start;
+  padding-block: 0.6rem 1.1rem;
 }
-.lesson-item a { font-weight: 700; }
-.lesson-description { grid-column: 1 / -1; margin: 0; color: var(--muted); }
-.lesson-status { font-size: var(--text-small); font-style: italic; color: var(--muted); }
-.lesson-item.completed .lesson-status { color: var(--success); }
-.lesson-item.completed .lesson-status::before { content: "✓ "; }
-.lesson-item.planned a { color: var(--muted); }
+.lesson-item:not(:last-child)::before {
+  content: ""; position: absolute; inset-inline-start: calc(var(--marker) / 2 - 1px);
+  inset-block: calc(0.6rem + var(--marker)) 0; inline-size: 2px; background: var(--line);
+}
+.lesson-item.is-done:not(:last-child)::before { background: var(--success); }
+.lesson-marker {
+  display: grid; place-items: center; inline-size: var(--marker); block-size: var(--marker);
+  border: 2px solid var(--line); border-radius: 50%; background: var(--paper);
+  color: var(--muted); font-weight: 700; font-size: var(--text-small); font-variant-numeric: lining-nums tabular-nums;
+}
+.is-done .lesson-marker { border-color: var(--success); background: var(--success); color: var(--paper); }
+.is-next .lesson-marker { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
+.lesson-body { padding-block-start: 0.2rem; min-inline-size: 0; }
+.lesson-body a { font-weight: 700; }
+.lesson-description { margin: 0.1rem 0 0; color: var(--muted); }
+.lesson-status { padding-block-start: 0.35rem; font-size: var(--text-small); font-weight: 700; white-space: nowrap; }
+.is-done .lesson-status { color: var(--success); }
+.is-next .lesson-status { color: var(--accent); }
+/* On narrow screens the check marker carries "done"; keep the label for screen readers only. */
+@media (width < 36rem) {
+  .is-done .lesson-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 .reset { margin-block: 3rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); }
 dialog { max-width: min(32rem, calc(100% - 2rem)); padding: 1.5rem; border: 2px solid var(--line); background: var(--surface); color: var(--ink); }
 dialog h1 { margin-block-start: 0; font-size: 1.5rem; }
