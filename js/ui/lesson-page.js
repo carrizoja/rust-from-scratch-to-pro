@@ -1,7 +1,7 @@
 import { createProgressStorage } from '../adapters/storage.js';
 import { blockId } from '../domain/content.js';
 import { findLesson, lessonNeighbors } from '../domain/navigation.js';
-import { completeBlock } from '../domain/progress.js';
+import { completeBlock, getDraft, saveDraft } from '../domain/progress.js';
 import { renderCode } from './blocks/code.js';
 import { renderDiagram } from './blocks/diagram.js';
 import { renderFill } from './blocks/fill.js';
@@ -56,6 +56,8 @@ async function render() {
     return renderers[block.type](block, {
       isComplete: state.completedBlocks[key] === true,
       markComplete: () => storage.save(completeBlock(storage.load(), key)),
+      getDraft: () => getDraft(storage.load(), key),
+      saveDraft: code => storage.save(saveDraft(storage.load(), key, code)),
     });
   });
   root.replaceChildren(header(entry, lesson.title), h('div', { class: 'lesson-blocks' }, blocks), navigation(lesson.id));

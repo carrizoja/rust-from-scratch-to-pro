@@ -26,11 +26,11 @@
 
 ## 5. Code runner (code-runner)
 
-- [ ] 5.1 Implement `js/adapters/playground-client.js` (stable/debug/2021/bin request body with only code and settings, 20 s `AbortController` timeout, result kinds ok/compile-error/test-failed/unavailable/rate-limited, failing-test-name parsing from `test hidden_tests::<name> ... FAILED`) with `node:test` cases using a mocked `fetch` for each kind, and verify `npm test` passes
-- [ ] 5.2 Implement hidden-test composition (learner code + `#[cfg(test)] mod hidden_tests { use super::*; ... }`) in `js/domain` with a `node:test` case, and verify `npm test` passes
-- [ ] 5.3 Load CodeMirror 6 with Rust highlighting via a pinned import map, with a `<textarea>` fallback when it fails to load, and verify both paths manually (block the CDN in DevTools for the fallback)
-- [ ] 5.4 Implement the `code` block renderer (Run, Check, Reset, output panel, loading state with disabled controls, friendly unavailable/rate-limit messages with retry, draft persistence, completion on pass, hidden tests never rendered) and verify manually: a passing check, a failing test, a compile error showing its `E0xxx` code, and offline mode
-- [ ] 5.5 Implement `scripts/verify-solutions.js` that grades every reference solution against its hidden tests and confirms each fix-error starter fails to compile, and verify it runs against the placeholder lesson
+- [x] 5.1 Implement `js/adapters/playground-client.js` (stable/debug/2021/bin request body with only code and settings, 20 s `AbortController` timeout, result kinds ok/compile-error/test-failed/unavailable/rate-limited, failing-test-name parsing from `test hidden_tests::<name> ... FAILED`) with `node:test` cases using a mocked `fetch` for each kind, and verify `npm test` passes
+- [x] 5.2 Implement hidden-test composition (learner code + `#[cfg(test)] mod hidden_tests { use super::*; ... }`) in `js/domain` with a `node:test` case, and verify `npm test` passes
+- [x] 5.3 Load CodeMirror 6 with Rust highlighting via a pinned import map, with a `<textarea>` fallback when it fails to load, and verify both paths manually (block the CDN in DevTools for the fallback)
+- [x] 5.4 Implement the `code` block renderer (Run, Check, Reset, output panel, loading state with disabled controls, friendly unavailable/rate-limit messages with retry, draft persistence, completion on pass, hidden tests never rendered) and verify manually: a passing check, a failing test, a compile error showing its `E0xxx` code, and offline mode
+- [x] 5.5 Implement `scripts/verify-solutions.js` that grades every reference solution against its hidden tests and confirms each fix-error starter fails to compile, and verify it runs against the placeholder lesson
 
 ## 6. Level 1 content — Beginner (course-content)
 
