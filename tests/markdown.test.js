@@ -28,3 +28,12 @@ test('paragraphs, headings, lists and fenced code blocks', () => {
     '<h3>Moves</h3><p>One line</p><ul><li>first</li><li><code>second</code></li></ul>' +
     '<pre><code class="language-rust">let s = &quot;&lt;a&gt;&quot;;</code></pre>');
 });
+
+test('bold and emphasis may wrap inline code', () => {
+  assert.equal(renderInline('**error: moved `name`** and *see `x`*'),
+    '<strong>error: moved <code>name</code></strong> and <em>see <code>x</code></em>');
+});
+
+test('stray NUL characters in source cannot forge code placeholders', () => {
+  assert.equal(renderInline('a\u00000\u0000b `c`'), 'a0b <code>c</code>');
+});

@@ -23,10 +23,13 @@ function formatText(text) {
   return html + emphasis(escapeHtml(text.slice(last)));
 }
 
+// Code spans are swapped for NUL-delimited placeholders so emphasis can wrap them
+// without formatting their contents; NUL is stripped from the source first.
 export function renderInline(text) {
-  return String(text).split(/`([^`]+)`/)
-    .map((part, index) => index % 2 ? `<code>${escapeHtml(part)}</code>` : formatText(part))
-    .join('');
+  const spans = [];
+  const source = String(text).replace(/\0/g, '')
+    .replace(/`([^`]+)`/g, (_, code) => `\0${spans.push(`<code>${escapeHtml(code)}</code>`) - 1}\0`);
+  return formatText(source).replace(/\0(\d+)\0/g, (_, index) => spans[index]);
 }
 
 export function renderMarkdown(source) {
