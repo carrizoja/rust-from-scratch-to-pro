@@ -52,6 +52,20 @@ function validateBlocks(lesson, errors) {
   }
 }
 
+// The visible heading of an activity block: what kind of task it is, plus the compiler
+// error code a fix-error exercise names in its instructions.
+export function exerciseHeading(block) {
+  if (block.type === 'mcq') return { kind: 'quiz', label: 'Quiz', detail: null };
+  if (block.type === 'fill') {
+    return { kind: 'fill', label: block.answers.length > 1 ? 'Fill in the blanks' : 'Fill in the blank', detail: null };
+  }
+  if (block.kind === 'fix-error') {
+    const code = String(block.instructions).match(/error\[(E\d{4})\]/);
+    return { kind: 'fix-error', label: 'Fix the compiler error', detail: code ? code[1] : null };
+  }
+  return { kind: 'code', label: 'Code exercise', detail: null };
+}
+
 export function validateContent(curriculum, lessons) {
   const errors = [];
   const levels = new Set();

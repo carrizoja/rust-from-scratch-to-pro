@@ -1,4 +1,6 @@
 *, *::before, *::after { box-sizing: border-box; }
+/* Component display rules must never override the hidden attribute. */
+[hidden] { display: none !important; }
 body {
   margin: 0;
   background: var(--paper);

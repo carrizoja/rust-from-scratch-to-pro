@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { validateContent } from '../js/domain/content.js';
+import { exerciseHeading, validateContent } from '../js/domain/content.js';
 
 const lesson = (blocks = [{ type: 'text', key: 'intro', markdown: 'Hello' }]) =>
   ({ id: 'hello', title: 'Hello', description: 'Start here.', blocks });
@@ -45,4 +45,15 @@ test('fill answers cover each blank; code fields must be present', () => {
   for (const field of ['starter', 'tests', 'solution']) {
     assert.match(validateContent(curriculum, [lesson([{ ...code, [field]: '' }])]).join(), new RegExp(field));
   }
+});
+
+test('exerciseHeading names each activity type and pulls the compiler error code for fix-error exercises', () => {
+  assert.deepEqual(exerciseHeading({ type: 'mcq' }), { kind: 'quiz', label: 'Quiz', detail: null });
+  assert.deepEqual(exerciseHeading({ type: 'fill', answers: [['a']] }), { kind: 'fill', label: 'Fill in the blank', detail: null });
+  assert.deepEqual(exerciseHeading({ type: 'fill', answers: [['a'], ['b']] }), { kind: 'fill', label: 'Fill in the blanks', detail: null });
+  assert.deepEqual(exerciseHeading({ type: 'code', instructions: 'Write it.' }), { kind: 'code', label: 'Code exercise', detail: null });
+  assert.deepEqual(exerciseHeading({ type: 'code', kind: 'fix-error', instructions: 'The compiler reports **error[E0382]: use of moved value**.' }),
+    { kind: 'fix-error', label: 'Fix the compiler error', detail: 'E0382' });
+  assert.deepEqual(exerciseHeading({ type: 'code', kind: 'fix-error', instructions: 'It does not compile.' }),
+    { kind: 'fix-error', label: 'Fix the compiler error', detail: null });
 });
