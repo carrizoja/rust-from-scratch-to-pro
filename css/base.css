@@ -3,7 +3,21 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 1.125rem/1.6 Georgia, serif;
+  font-family: var(--font-text);
+  font-size: var(--text-body);
+  line-height: 1.65;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
 }
-a { color: var(--accent); text-underline-offset: 0.25em; }
+/* Light text on dark paper reads thinner: open the leading and tracking slightly. */
+@media (prefers-color-scheme: dark) {
+  body { line-height: 1.7; letter-spacing: 0.006em; }
+}
+h1, h2, h3 { line-height: 1.15; letter-spacing: -0.012em; text-wrap: balance; }
+h2 { font-size: var(--text-h2); margin-block: 2.2em 0.5em; }
+h3 { font-size: var(--text-h3); margin-block: 1.8em 0.4em; }
+p, li { text-wrap: pretty; }
+code, pre, kbd, samp { font-family: var(--font-code); font-variant-ligatures: none; }
+a { color: var(--accent); text-underline-offset: 0.22em; text-decoration-thickness: 0.06em; }
+a:hover { text-decoration-thickness: 0.12em; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }

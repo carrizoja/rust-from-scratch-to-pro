@@ -46,3 +46,13 @@
     --code-type: #f0d27a;
   }
 }
+:root {
+  --font-text: "Literata", "Literata Fallback", Georgia, serif;
+  --font-code: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --text-body: 1.0625rem;
+  --text-small: 0.9rem;
+  --text-label: 0.8rem;
+  --text-h2: 1.65rem;
+  --text-h3: 1.3rem;
+  --measure-prose: 68ch;
+}

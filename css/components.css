@@ -14,8 +14,8 @@
 }
 .eyebrow {
   color: var(--accent);
-  font: 700 0.8rem/1.4 ui-monospace, monospace;
-  letter-spacing: 0.12em;
+  font: 700 var(--text-label)/1.4 var(--font-text);
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 .course-intro h1 {
@@ -42,7 +42,7 @@
 .level { margin-block: 2.5rem; }
 .level-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; border-block-end: 2px solid var(--line); }
 .level-header h2 { margin-block: 0.25em; }
-.level-count { margin: 0; font: 700 1.1rem/1.4 ui-monospace, monospace; }
+.level-count { margin: 0; font-weight: 700; font-size: 1.1rem; font-variant-numeric: lining-nums tabular-nums; }
 .lesson-list { padding: 0; list-style: none; counter-reset: lesson; }
 .lesson-item {
   display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; align-items: baseline;
@@ -50,7 +50,7 @@
 }
 .lesson-item a { font-weight: 700; }
 .lesson-description { grid-column: 1 / -1; margin: 0; color: var(--muted); }
-.lesson-status { font: 0.85rem/1.4 ui-monospace, monospace; }
+.lesson-status { font-size: var(--text-small); font-style: italic; color: var(--muted); }
 .lesson-item.completed .lesson-status { color: var(--success); }
 .lesson-item.completed .lesson-status::before { content: "✓ "; }
 .lesson-item.planned a { color: var(--muted); }
@@ -62,12 +62,15 @@ dialog::backdrop { overflow: hidden; overscroll-behavior: contain; background: r
 .dialog-actions { display: flex; justify-content: flex-end; gap: 0.75rem; }
 
 /* Lesson page */
+/* Prose holds a reading measure; editors, diagrams and outputs keep the full column. */
+.prose > :is(p, ul, ol, h2, h3, h4), .lesson-header p, .block-diagram figcaption, .diagram-step, .question legend, .fill-prompt, .feedback { max-inline-size: var(--measure-prose); }
+.prose > :first-child { margin-block-start: 0; }
 .lesson-header { margin-block: 2rem 1rem; }
 .lesson-header h1 { margin-block: 0.1em; font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.1; }
-.lesson-blocks { display: grid; gap: 2rem; }
+.lesson-blocks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
 .block { position: relative; }
-.prose code, .feedback code, legend code, .option code, .fill-prompt code { font-family: ui-monospace, monospace; font-size: 0.9em; padding: 0.05em 0.3em; background: var(--surface); border-radius: 4px; }
-.prose pre, .code-preview { overflow-x: auto; padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; font-size: 0.95rem; }
+.prose code, .feedback code, legend code, .option code, .fill-prompt code { font-size: 0.9em; padding: 0.05em 0.3em; background: var(--surface); border-radius: 4px; }
+.prose pre, .code-preview { overflow-x: auto; padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; font-size: 0.9375rem; line-height: 1.6; }
 .prose pre code { padding: 0; background: none; }
 .block-mcq, .block-fill, .block-code { padding: 1.25rem; background: var(--surface); border-inline-start: 4px solid var(--line); }
 .block-mcq .prose pre, .block-code .code-preview { background: var(--paper); }
@@ -75,9 +78,9 @@ dialog::backdrop { overflow: hidden; overscroll-behavior: contain; background: r
 .code-editor { min-height: 12rem; border: 2px solid var(--line); border-radius: 6px; background: var(--paper); overflow: hidden; }
 .code-editor:focus-within { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 2px; }
 .code-editor.is-disabled { opacity: 0.7; }
-.code-editor-fallback { box-sizing: border-box; width: 100%; min-height: 12rem; resize: vertical; border: 0; padding: 0.9rem; background: transparent; color: var(--ink); font: 1rem/1.5 ui-monospace, monospace; }
+.code-editor-fallback { box-sizing: border-box; width: 100%; min-height: 12rem; resize: vertical; border: 0; padding: 0.9rem; background: transparent; color: var(--ink); font: 0.9375rem/1.6 var(--font-code); }
 .code-editor .cm-editor { min-height: 12rem; color: var(--ink); background: var(--paper); }
-.code-editor .cm-scroller { overflow: auto; font-family: ui-monospace, monospace; }
+.code-editor .cm-scroller { overflow: auto; font-family: var(--font-code); font-size: 0.9375rem; line-height: 1.6; }
 /* Extra .cm-editor raises specificity above CodeMirror's injected light-only base theme. */
 .code-editor .cm-editor .cm-activeLine { background: var(--surface); }
 .code-editor .cm-editor .cm-gutters { background: var(--surface); color: var(--muted); border-inline-end: 1px solid var(--line); }
@@ -86,7 +89,7 @@ dialog::backdrop { overflow: hidden; overscroll-behavior: contain; background: r
 .code-editor .cm-editor .cm-selectionBackground,
 .code-editor .cm-editor.cm-focused .cm-selectionBackground { background: color-mix(in srgb, var(--accent) 30%, transparent); }
 .code-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-block-start: 1rem; }
-.code-output { overflow: auto; max-height: 24rem; margin-block-start: 0; padding: 1rem; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); white-space: pre-wrap; }
+.code-output { overflow: auto; max-height: 24rem; margin-block-start: 0; padding: 1rem; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); font-size: 0.875rem; line-height: 1.55; white-space: pre-wrap; }
 .question fieldset { margin: 0; padding: 0; border: 0; }
 .question legend { padding: 0; font-weight: 700; margin-block-end: 0.75rem; }
 .options { display: grid; gap: 0.5rem; margin-block-end: 1rem; }
@@ -97,7 +100,7 @@ dialog::backdrop { overflow: hidden; overscroll-behavior: contain; background: r
 .option.is-incorrect { border-color: var(--danger); }
 .option.is-incorrect::after { content: "✗ Incorrect"; margin-inline-start: auto; color: var(--danger); }
 .fill-prompt { line-height: 2.4; }
-.blank { font: 1rem ui-monospace, monospace; padding: 0.15rem 0.4rem; margin-inline: 0.25rem; border: 2px solid var(--line); border-radius: 4px; background: var(--paper); color: var(--ink); }
+.blank { font: 0.9375rem var(--font-code); padding: 0.15rem 0.4rem; margin-inline: 0.25rem; border: 2px solid var(--line); border-radius: 4px; background: var(--paper); color: var(--ink); }
 .blank.is-incorrect { border-color: var(--danger); border-style: dashed; }
 .feedback:empty { display: none; }
 .feedback { margin-block-start: 1rem; padding: 0.75rem 1rem; border-inline-start: 4px solid var(--line); }
@@ -106,13 +109,13 @@ dialog::backdrop { overflow: hidden; overscroll-behavior: contain; background: r
 .feedback.is-correct .feedback-result strong { color: var(--success); }
 .feedback.is-incorrect { border-color: var(--danger); }
 .feedback.is-incorrect .feedback-result strong { color: var(--danger); }
-.completed-badge { position: absolute; inset-block-start: 0.5rem; inset-inline-end: 0.75rem; margin: 0; color: var(--success); font: 0.8rem ui-monospace, monospace; }
+.completed-badge { position: absolute; inset-block-start: 0.5rem; inset-inline-end: 0.75rem; margin: 0; color: var(--success); font-size: var(--text-small); font-style: italic; }
 .completed-badge::before { content: "✓ "; }
 .block-diagram { margin: 0; }
 .diagram-canvas svg { width: 100%; height: auto; max-height: 14rem; }
 .diagram-canvas .node rect { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
 .diagram-canvas .node.is-active rect { stroke: var(--accent); stroke-width: 3; }
-.diagram-canvas text { fill: var(--ink); font: 15px ui-monospace, monospace; }
+.diagram-canvas text { fill: var(--ink); font: 14px var(--font-code); }
 .diagram-canvas .edge { stroke: var(--muted); stroke-width: 2; fill: none; }
 .diagram-canvas marker path { fill: var(--muted); }
 .diagram-canvas .region { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 3 5; }
@@ -125,4 +128,4 @@ dialog::backdrop { overflow: hidden; overscroll-behavior: contain; background: r
 .lesson-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem; margin-block: 3rem; padding-block-start: 1rem; border-block-start: 2px solid var(--line); }
 .lesson-nav a { display: grid; }
 .lesson-nav-next { text-align: end; margin-inline-start: auto; }
-.lesson-nav-label { font: 0.75rem ui-monospace, monospace; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.lesson-nav-label { font-size: var(--text-label); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
