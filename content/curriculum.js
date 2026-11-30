@@ -48,6 +48,7 @@ export default [
     lessons: [
       lesson('box', 'Box and the heap', 'Put a value on the heap and own it through a pointer.'),
       lesson('rc-refcell', 'Rc and RefCell', 'Share ownership of a value and change it through shared handles.'),
+      lesson('threads', 'Threads and channels', 'Run code at the same time and pass messages between threads.'),
     ],
   },
 ];
