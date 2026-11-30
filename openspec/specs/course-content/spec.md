@@ -1,7 +1,7 @@
 # course-content Specification
 ## Purpose
 
-Defines how the Rust course curriculum is organized into levels and lessons, the typed content blocks a lesson is made of, and the MVP content for Level 1 and Level 2.
+Defines how the Rust course curriculum is organized into levels and lessons, the typed content blocks a lesson is made of, and the content for Levels 1 to 3.
 
 ## Requirements
 ### Requirement: Curriculum is organized into ordered levels and lessons
@@ -50,3 +50,10 @@ The MVP SHALL ship Level 1 "Beginner" with lessons: Hello Cargo & Rust; Variable
 #### Scenario: Ownership lessons include visual diagrams
 - **WHEN** the "Ownership & moves" or "Borrowing & references" lesson is inspected
 - **THEN** it contains at least one diagram block illustrating stack and heap ownership or references
+
+### Requirement: Level 3 curriculum content
+The course SHALL ship Level 3 "Intermediate", after Level 2, with lessons: Vectors; Strings in depth; Hash maps; Error handling with Result; Generics; Traits. Each lesson SHALL meet the same completeness rule as the MVP lessons and include at least one "fix the compiler error" challenge. All content MUST be in English.
+
+#### Scenario: Level 3 lessons are listed in order
+- **WHEN** the course map is shown
+- **THEN** Level 3 "Intermediate" follows Level 2 and lists the six lessons in the order above
