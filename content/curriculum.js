@@ -39,6 +39,7 @@ export default [
     lessons: [
       lesson('lifetimes', 'Lifetimes', 'Tell the compiler how long references stay valid.'),
       lesson('closures', 'Closures', 'Write small anonymous functions that capture their surroundings.'),
+      lesson('iterators', 'Iterators', 'Transform sequences step by step with map, filter, and collect.'),
     ],
   },
 ];
