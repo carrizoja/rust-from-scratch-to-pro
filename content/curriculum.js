@@ -35,11 +35,12 @@ export default [
     ],
   },
   {
-    id: 'idiomatic', title: 'Idiomatic Rust', description: 'Reason about how long references live and pass behavior around as closures.',
+    id: 'idiomatic', title: 'Idiomatic Rust', description: 'Reason about how long references live, pass behavior as closures, chain iterators, and organize code into modules.',
     lessons: [
       lesson('lifetimes', 'Lifetimes', 'Tell the compiler how long references stay valid.'),
       lesson('closures', 'Closures', 'Write small anonymous functions that capture their surroundings.'),
       lesson('iterators', 'Iterators', 'Transform sequences step by step with map, filter, and collect.'),
+      lesson('modules', 'Modules', 'Organize code into modules and choose what is public.'),
     ],
   },
 ];
