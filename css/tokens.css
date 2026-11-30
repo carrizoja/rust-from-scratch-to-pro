@@ -20,12 +20,20 @@
   --success: #2f6b2f;
   --danger: #a3241b;
   --muted: #6b5a4d;
+  /* Primary buttons: in dark mode a deeper rust than --accent, so a filled button
+     sits on the page instead of glowing, with light text at 5.3:1. */
+  --button-bg: #96371e;
+  --button-bg-hover: #7a2a15;
+  --button-ink: #f5efe4;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --success: #8fd18f;
     --danger: #ff8f84;
     --muted: #c4b0a0;
+    --button-bg: #a84b32;
+    --button-bg-hover: #93402a;
+    --button-ink: #fff6ec;
   }
 }
 :root {
