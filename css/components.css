@@ -204,7 +204,7 @@ dialog::backdrop { overflow: hidden; overscroll-behavior: contain; background: r
 /* One width cap for every diagram, so labels render near body size whatever the viewBox. */
 .diagram-canvas svg { display: block; inline-size: 100%; max-inline-size: 40rem; block-size: auto; margin-inline: auto; }
 .diagram-canvas { container-type: inline-size; }
-.diagram-canvas .diagram-narrow { display: none; max-inline-size: 17rem; }
+.diagram-canvas .diagram-narrow { display: none; max-inline-size: var(--narrow-max, 20rem); }
 @container (width < 30rem) {
   .diagram-canvas .diagram-wide { display: none; }
   .diagram-canvas .diagram-narrow { display: block; }
