@@ -1,5 +1,5 @@
 import { createProgressStorage } from '../adapters/storage.js';
-import { blockId } from '../domain/content.js';
+import { activityNames, blockId } from '../domain/content.js';
 import { findLesson, lessonNeighbors, lessonPosition } from '../domain/navigation.js';
 import { completeBlock, getDraft, lessonProgress, saveDraft } from '../domain/progress.js';
 import { renderCode } from './blocks/code.js';
@@ -64,9 +64,11 @@ async function render() {
     return;
   }
   const state = storage.load();
-  const blocks = lesson.blocks.map(block => {
+  const names = activityNames(lesson.blocks);
+  const blocks = lesson.blocks.map((block, index) => {
     const key = blockId(lesson.id, block);
     return renderers[block.type](block, {
+      name: names[index],
       isComplete: state.completedBlocks[key] === true,
       markComplete: () => {
         storage.save(completeBlock(storage.load(), key));

@@ -8,7 +8,7 @@ export function renderMcq(block, context) {
   const name = uniqueId('mcq');
   const feedback = createFeedback(`${name}-feedback`);
   const badge = completedBadge(context.isComplete);
-  const header = blockHeader(block, badge);
+  const header = blockHeader(block, badge, context.name);
   const options = block.options.map((option, index) => h('label', { class: 'option' },
     h('input', { type: 'radio', name, value: String(index) }),
     h('span', { html: renderInline(option.text) })));

@@ -7,7 +7,7 @@ export function renderFill(block, context) {
   const id = uniqueId('fill');
   const feedback = createFeedback(`${id}-feedback`);
   const badge = completedBadge(context.isComplete);
-  const header = blockHeader(block, badge);
+  const header = blockHeader(block, badge, context.name);
   const inputs = block.answers.map((accepted, index) => h('input', {
     type: 'text', class: 'blank', 'aria-label': `Blank ${index + 1} of ${block.answers.length}`,
     'aria-invalid': 'false', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false',

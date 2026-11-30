@@ -26,9 +26,9 @@ export const completedBadge = done =>
 
 // Header shared by every activity block: an icon and label for the kind of task, an
 // optional detail (such as a compiler error code) and the completed badge.
-export function blockHeader(block, badge) {
+// `name` is the section's accessible name from activityNames; it is numbered when a kind repeats.
+export function blockHeader(block, badge, name) {
   const heading = exerciseHeading(block);
-  const name = heading.detail ? `${heading.label} ${heading.detail}` : heading.label;
   const element = h('header', { class: 'block-header' },
     h('span', { class: 'block-icon', html: icon(heading.kind) }),
     h('p', { class: 'block-title' }, heading.label,

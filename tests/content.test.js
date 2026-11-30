@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { exerciseHeading, validateContent } from '../js/domain/content.js';
+import { activityNames, exerciseHeading, validateContent } from '../js/domain/content.js';
 
 const lesson = (blocks = [{ type: 'text', key: 'intro', markdown: 'Hello' }]) =>
   ({ id: 'hello', title: 'Hello', description: 'Start here.', blocks });
@@ -64,4 +64,17 @@ test('fill prompts close every inline code span, and blanks may sit inside one',
   fill.prompt = 'Run `cargo {{blank}}` or `let b = a.{{blank}}();`.';
   fill.answers = [['run'], ['clone']];
   assert.deepEqual(validateContent(curriculum, [lesson([fill])]), []);
+});
+
+test('activityNames numbers repeated activity names so each section label is unique', () => {
+  const blocks = [
+    { type: 'text', key: 't' },
+    { type: 'mcq', key: 'a' },
+    { type: 'fill', key: 'b', answers: [['x']] },
+    { type: 'mcq', key: 'c' },
+    { type: 'code', key: 'd', kind: 'fix-error', instructions: 'error[E0382]' },
+    { type: 'code', key: 'e' },
+  ];
+  assert.deepEqual(activityNames(blocks),
+    [null, 'Quiz 1', 'Fill in the blank', 'Quiz 2', 'Fix the compiler error E0382', 'Code exercise']);
 });

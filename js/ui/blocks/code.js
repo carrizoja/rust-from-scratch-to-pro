@@ -9,7 +9,7 @@ export function renderCode(block, context) {
   const id = uniqueId('code-exercise');
   const feedback = createFeedback(`${id}-feedback`);
   const badge = completedBadge(context.isComplete);
-  const header = blockHeader(block, badge);
+  const header = blockHeader(block, badge, context.name);
   const outputLabel = `${id}-output-label`;
   const output = h('pre', { class: 'code-output', role: 'region', 'aria-labelledby': outputLabel,
     tabindex: '0', hidden: true }, h('code'));
