@@ -38,6 +38,7 @@ export default [
     id: 'idiomatic', title: 'Idiomatic Rust', description: 'Reason about how long references live and pass behavior around as closures.',
     lessons: [
       lesson('lifetimes', 'Lifetimes', 'Tell the compiler how long references stay valid.'),
+      lesson('closures', 'Closures', 'Write small anonymous functions that capture their surroundings.'),
     ],
   },
 ];

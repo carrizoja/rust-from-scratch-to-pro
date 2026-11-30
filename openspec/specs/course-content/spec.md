@@ -1,7 +1,7 @@
 # course-content Specification
 ## Purpose
 
-Defines how the Rust course curriculum is organized into levels and lessons, the typed content blocks a lesson is made of, and the content for Levels 1 to 3.
+Defines how the Rust course curriculum is organized into levels and lessons, the typed content blocks a lesson is made of, and the content for Levels 1 to 4.
 
 ## Requirements
 ### Requirement: Curriculum is organized into ordered levels and lessons
@@ -57,3 +57,10 @@ The course SHALL ship Level 3 "Intermediate", after Level 2, with lessons: Vecto
 #### Scenario: Level 3 lessons are listed in order
 - **WHEN** the course map is shown
 - **THEN** Level 3 "Intermediate" follows Level 2 and lists the six lessons in the order above
+
+### Requirement: Level 4 curriculum content
+The course SHALL ship Level 4 "Idiomatic Rust", after Level 3, with lessons: Lifetimes; Closures. Each lesson SHALL meet the same completeness rule as the MVP lessons and include at least one "fix the compiler error" challenge. All content MUST be in English.
+
+#### Scenario: Level 4 lessons are listed in order
+- **WHEN** the course map is shown
+- **THEN** Level 4 "Idiomatic Rust" follows Level 3 and lists its lessons in the order above
