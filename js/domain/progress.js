@@ -1,4 +1,4 @@
-import { blockId, isActivity } from './content.js';
+import { blockId, exerciseHeading, isActivity } from './content.js';
 
 export const PROGRESS_VERSION = 1;
 export const emptyProgress = () => ({ version: PROGRESS_VERSION, completedBlocks: {}, drafts: {} });
@@ -67,6 +67,44 @@ export function lessonStatuses(curriculum, lessons, state) {
     }
   }
   return statuses;
+}
+
+const KIND_ORDER = ['quiz', 'fill', 'code', 'fix-error'];
+
+// Everything the learner dashboard shows, read from saved progress: lessons and activities
+// completed overall, per activity type (only types the course uses), per level and per lesson.
+export function progressReport(curriculum, lessons, state) {
+  const byId = new Map(lessons.map(lesson => [lesson.id, lesson]));
+  const statuses = lessonStatuses(curriculum, lessons, state);
+  const kinds = new Map(KIND_ORDER.map(kind => [kind, { kind, completed: 0, total: 0 }]));
+  const activities = { completed: 0, total: 0 };
+  const levels = curriculum.map(level => {
+    const entries = level.lessons.map(({ id, title }) => {
+      const lesson = byId.get(id);
+      for (const block of lesson ? lesson.blocks.filter(isActivity) : []) {
+        const tally = kinds.get(exerciseHeading(block).kind);
+        const done = state.completedBlocks[blockId(id, block)] === true ? 1 : 0;
+        tally.total += 1;
+        tally.completed += done;
+        activities.total += 1;
+        activities.completed += done;
+      }
+      const counts = lesson ? lessonProgress(lesson, state) : { completed: 0, total: 0 };
+      return { id, title, status: statuses.get(id), ...counts };
+    });
+    return {
+      id: level.id, title: level.title,
+      completed: entries.filter(entry => entry.status === 'done').length, total: entries.length,
+      lessons: entries,
+    };
+  });
+  return {
+    lessons: levels.reduce((sum, level) => ({ completed: sum.completed + level.completed, total: sum.total + level.total }), { completed: 0, total: 0 }),
+    activities,
+    kinds: [...kinds.values()].filter(tally => tally.total > 0),
+    levels,
+    next: nextLesson(curriculum, lessons, state),
+  };
 }
 
 export function resetProgress(storage, confirmed) {
