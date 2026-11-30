@@ -9,6 +9,18 @@ const flow = active => `<svg viewBox="0 0 590 96" xmlns="http://www.w3.org/2000/
   ${box(10, 'src/main.rs', active === 0)}${arrow(162)}${box(220, 'cargo build', active === 1)}${arrow(372)}${box(430, 'target/debug', active === 2)}
 </svg>`;
 
+// The same flow stacked top to bottom, swapped in when the diagram column is narrow
+// so its labels stay near body size on a phone.
+const stackedBox = (y, label, active) =>
+  `<g class="${active ? 'node is-active' : 'node'}"><rect x="10" y="${y}" width="200" height="56" rx="6"/>` +
+  `<text x="110" y="${y + 34}" text-anchor="middle">${label}</text></g>`;
+const downArrow = y => `<path class="edge" d="M110 ${y}v30" marker-end="url(#arrowhead-stacked)"/>`;
+const stackedFlow = active => `<svg viewBox="0 0 220 268" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="arrowhead-stacked" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+  <path d="M0 0L10 5L0 10z"/></marker></defs>
+  ${stackedBox(10, 'src/main.rs', active === 0)}${downArrow(69)}${stackedBox(106, 'cargo build', active === 1)}${downArrow(165)}${stackedBox(202, 'target/debug', active === 2)}
+</svg>`;
+
 // Stack/heap memory diagrams share one layout: a stack frame on the left, the heap on the right.
 // state: 'active' (highlighted), 'moved' (dashed and greyed: no longer usable), anything else is plain.
 const nodeClass = state => ['node', state === 'active' && 'is-active', state === 'moved' && 'is-moved'].filter(Boolean).join(' ');
@@ -57,9 +69,9 @@ const sliceDiagram = memory('string-slice-arrow', [
 export const diagrams = {
   'cargo-run-flow': {
     steps: [
-      { svg: flow(0), description: 'You write Rust source code in `src/main.rs`.' },
-      { svg: flow(1), description: '`cargo build` compiles the source and its dependencies.' },
-      { svg: flow(2), description: 'The executable lands in `target/debug`, and `cargo run` starts it.' },
+      { svg: flow(0), narrowSvg: stackedFlow(0), description: 'You write Rust source code in `src/main.rs`.' },
+      { svg: flow(1), narrowSvg: stackedFlow(1), description: '`cargo build` compiles the source and its dependencies.' },
+      { svg: flow(2), narrowSvg: stackedFlow(2), description: 'The executable lands in `target/debug`, and `cargo run` starts it.' },
     ],
   },
   'ownership-move': {
