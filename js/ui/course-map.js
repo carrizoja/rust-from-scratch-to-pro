@@ -7,6 +7,7 @@ import { curriculum, loadAvailableLessons } from './lessons.js';
 const storage = createProgressStorage();
 const root = document.querySelector('#course-map');
 const resume = document.querySelector('#course-resume');
+const resetSection = document.querySelector('.reset');
 const lessons = await loadAvailableLessons();
 const STATUS_TEXT = { done: 'Completed', next: 'Up next', todo: 'Not started' };
 
@@ -53,6 +54,8 @@ function render() {
           level.lessons.map(entry => lessonItem(entry, ++number, statuses.get(entry.id)))));
     }),
   );
+  // Shown only once the map is in place, so the map does not push it out of view as it loads.
+  resetSection.hidden = false;
 }
 
 const dialog = document.querySelector('#reset-dialog');

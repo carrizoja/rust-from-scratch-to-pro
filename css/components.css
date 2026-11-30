@@ -35,6 +35,9 @@ html:has(.masthead.is-sticky) { scroll-padding-block-start: 5rem; }
 .course-lede { margin-block: 0; font-size: 1.25rem; color: var(--muted); }
 .course-resume { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-block-start: 1.75rem; }
 .course-resume > p { margin: 0; }
+/* Hold the space the progress line and button take until course-map.js fills them in. */
+.course-resume:empty { min-height: 3.05rem; }
+@media (max-width: 40rem) { .course-resume:empty { min-height: 5.9rem; } }
 .course-done { font-weight: 700; color: var(--success); }
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
