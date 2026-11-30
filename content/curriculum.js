@@ -44,11 +44,12 @@ export default [
     ],
   },
   {
-    id: 'advanced', title: 'Advanced', description: 'Box values on the heap and share ownership with smart pointers.',
+    id: 'advanced', title: 'Advanced', description: 'Manage data with smart pointers and run code on many threads safely.',
     lessons: [
       lesson('box', 'Box and the heap', 'Put a value on the heap and own it through a pointer.'),
       lesson('rc-refcell', 'Rc and RefCell', 'Share ownership of a value and change it through shared handles.'),
       lesson('threads', 'Threads and channels', 'Run code at the same time and pass messages between threads.'),
+      lesson('shared-state', 'Shared state with Arc and Mutex', 'Let several threads read and change the same data safely.'),
     ],
   },
 ];
