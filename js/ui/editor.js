@@ -45,6 +45,9 @@ export function createCodeEditor({ value, labelId, onChange }) {
       view.contentDOM.setAttribute('aria-labelledby', labelId);
       view.contentDOM.setAttribute('aria-multiline', 'true');
       view.contentDOM.setAttribute('spellcheck', 'false');
+      // Editable content is already a tab stop; the explicit tabindex states it for tools
+      // that only count tabindex, so the scrolling editor is recognised as keyboard reachable.
+      view.contentDOM.setAttribute('tabindex', '0');
       view.contentDOM.contentEditable = String(!disabled);
       textarea.remove();
       element.classList.add('is-enhanced');

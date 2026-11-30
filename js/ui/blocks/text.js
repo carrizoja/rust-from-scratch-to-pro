@@ -15,8 +15,21 @@ function normalizeHeadingOrder(container) {
   }
 }
 
+// A code sample that scrolls sideways (long lines on a phone) must take keyboard focus,
+// or keyboard users cannot reach the hidden part. Samples that fit stay out of the tab order.
+const scrollFocus = typeof ResizeObserver === 'function' ? new ResizeObserver(entries => {
+  for (const { target } of entries) {
+    if (target.scrollWidth > target.clientWidth) target.setAttribute('tabindex', '0');
+    else target.removeAttribute('tabindex');
+  }
+}) : null;
+
 export function renderText(block) {
   const element = h('div', { class: 'block block-text prose', html: renderMarkdown(block.markdown) });
   normalizeHeadingOrder(element);
+  for (const pre of element.querySelectorAll('pre')) {
+    if (scrollFocus) scrollFocus.observe(pre);
+    else pre.setAttribute('tabindex', '0');
+  }
   return element;
 }

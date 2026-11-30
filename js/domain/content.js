@@ -70,6 +70,24 @@ export function exerciseHeading(block) {
   return { kind: 'code', label: 'Code exercise', detail: null };
 }
 
+// Accessible names for a lesson's blocks, in order: null for non-activities, and a number
+// added to any name that repeats, so screen readers can tell same-kind sections apart.
+export function activityNames(blocks) {
+  const names = blocks.map(block => {
+    if (!isActivity(block)) return null;
+    const heading = exerciseHeading(block);
+    return heading.detail ? `${heading.label} ${heading.detail}` : heading.label;
+  });
+  const totals = new Map();
+  for (const name of names) if (name) totals.set(name, (totals.get(name) ?? 0) + 1);
+  const seen = new Map();
+  return names.map(name => {
+    if (!name || totals.get(name) === 1) return name;
+    seen.set(name, (seen.get(name) ?? 0) + 1);
+    return `${name} ${seen.get(name)}`;
+  });
+}
+
 export function validateContent(curriculum, lessons) {
   const errors = [];
   const levels = new Set();
