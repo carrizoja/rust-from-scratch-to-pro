@@ -59,7 +59,7 @@ The course SHALL ship Level 3 "Intermediate", after Level 2, with lessons: Vecto
 - **THEN** Level 3 "Intermediate" follows Level 2 and lists the six lessons in the order above
 
 ### Requirement: Level 4 curriculum content
-The course SHALL ship Level 4 "Idiomatic Rust", after Level 3, with lessons: Lifetimes; Closures. Each lesson SHALL meet the same completeness rule as the MVP lessons and include at least one "fix the compiler error" challenge. All content MUST be in English.
+The course SHALL ship Level 4 "Idiomatic Rust", after Level 3, with lessons: Lifetimes; Closures; Iterators; Modules. Each lesson SHALL meet the same completeness rule as the MVP lessons and include at least one "fix the compiler error" challenge. All content MUST be in English.
 
 #### Scenario: Level 4 lessons are listed in order
 - **WHEN** the course map is shown
