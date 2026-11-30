@@ -1,7 +1,7 @@
 import { createProgressStorage } from '../adapters/storage.js';
 import { blockId } from '../domain/content.js';
 import { findLesson, lessonNeighbors, lessonPosition } from '../domain/navigation.js';
-import { completeBlock, getDraft, saveDraft } from '../domain/progress.js';
+import { completeBlock, getDraft, lessonProgress, saveDraft } from '../domain/progress.js';
 import { renderCode } from './blocks/code.js';
 import { renderDiagram } from './blocks/diagram.js';
 import { renderFill } from './blocks/fill.js';
@@ -14,6 +14,8 @@ const renderers = { text: renderText, diagram: renderDiagram, mcq: renderMcq, fi
 const storage = createProgressStorage();
 const root = document.querySelector('#lesson');
 const id = new URLSearchParams(location.search).get('id') ?? '';
+const progressText = document.querySelector('#lesson-progress');
+const progressBar = document.querySelector('.masthead-bar');
 const mapLink = () => h('a', { href: './index.html' }, 'Course map');
 
 function navigation(lessonId) {
@@ -31,6 +33,16 @@ function header(entry, title) {
   return h('header', { class: 'lesson-header' },
     h('h1', {}, title),
     h('p', { class: 'lesson-meta' }, `Level ${levelNumber}: ${entry.level.title} · Lesson ${position.number} of ${position.total}`));
+}
+
+function showProgress(lesson) {
+  const { completed, total } = lessonProgress(lesson, storage.load());
+  if (!total) return;
+  const done = completed === total;
+  progressText.textContent = done ? 'Lesson complete' : `${completed} of ${total} activities done`;
+  progressText.classList.toggle('is-complete', done);
+  progressText.hidden = false;
+  progressBar.style.setProperty('--done', String(completed / total));
 }
 
 function notFound() {
@@ -56,12 +68,16 @@ async function render() {
     const key = blockId(lesson.id, block);
     return renderers[block.type](block, {
       isComplete: state.completedBlocks[key] === true,
-      markComplete: () => storage.save(completeBlock(storage.load(), key)),
+      markComplete: () => {
+        storage.save(completeBlock(storage.load(), key));
+        showProgress(lesson);
+      },
       getDraft: () => getDraft(storage.load(), key),
       saveDraft: code => storage.save(saveDraft(storage.load(), key, code)),
     });
   });
   root.replaceChildren(header(entry, lesson.title), h('div', { class: 'lesson-blocks' }, blocks), navigation(lesson.id));
+  showProgress(lesson);
 }
 
 render().catch(() => {
