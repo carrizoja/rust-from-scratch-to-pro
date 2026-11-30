@@ -57,28 +57,28 @@ const sliceDiagram = memory('string-slice-arrow', [
 export const diagrams = {
   'cargo-run-flow': {
     steps: [
-      { svg: flow(0), description: 'You write Rust source code in src/main.rs.' },
-      { svg: flow(1), description: 'cargo build compiles the source and its dependencies.' },
-      { svg: flow(2), description: 'The executable lands in target/debug, and cargo run starts it.' },
+      { svg: flow(0), description: 'You write Rust source code in `src/main.rs`.' },
+      { svg: flow(1), description: '`cargo build` compiles the source and its dependencies.' },
+      { svg: flow(2), description: 'The executable lands in `target/debug`, and `cargo run` starts it.' },
     ],
   },
   'ownership-move': {
     steps: [
-      { svg: moveStep(0), description: 'let s1 = String::from("hi"); creates a String. On the stack, s1 holds a pointer, a length of 2 and a capacity of 2. The pointer leads to the bytes h and i on the heap. s1 owns that heap data.' },
-      { svg: moveStep(1), description: 'let s2 = s1; copies the pointer, length and capacity into s2 on the stack. The heap bytes are not copied, so both s1 and s2 now point to the same heap data.' },
-      { svg: moveStep(2), description: 'Rust treats s1 as moved: it no longer points anywhere you may use, and reading it is compile error E0382 (borrow of moved value). Only s2 owns the heap data, so it is freed exactly once, when s2 goes out of scope.' },
+      { svg: moveStep(0), description: '`let s1 = String::from("hi");` creates a `String`. On the stack, `s1` holds a pointer, a length of 2 and a capacity of 2. The pointer leads to the bytes `h` and `i` on the heap. `s1` owns that heap data.' },
+      { svg: moveStep(1), description: '`let s2 = s1;` copies the pointer, length and capacity into `s2` on the stack. The heap bytes are not copied, so both `s1` and `s2` now point to the same heap data.' },
+      { svg: moveStep(2), description: 'Rust treats `s1` as moved: it no longer points anywhere you may use, and reading it is compile error E0382 (borrow of moved value). Only `s2` owns the heap data, so it is freed exactly once, when `s2` goes out of scope.' },
     ],
   },
   'borrow-reference': {
     steps: [
-      { svg: borrowStep(0), description: 'let s = String::from("hi"); puts s on the stack. s holds a pointer, length and capacity, and owns the bytes h and i on the heap.' },
-      { svg: borrowStep(1), description: 'let r = &s; creates a shared reference r on the stack. r points at s, not at the heap, and owns nothing: when r goes away, nothing is freed. While r is in use, s cannot be changed or moved.' },
-      { svg: borrowStep(2), description: 'After the last use of r, the shared borrow ends. Now m = &mut s borrows s mutably. A mutable reference is exclusive: no other reference to s may be used while m is in use.' },
+      { svg: borrowStep(0), description: '`let s = String::from("hi");` puts `s` on the stack. `s` holds a pointer, length and capacity, and owns the bytes `h` and `i` on the heap.' },
+      { svg: borrowStep(1), description: '`let r = &s;` creates a shared reference `r` on the stack. `r` points at `s`, not at the heap, and owns nothing: when `r` goes away, nothing is freed. While `r` is in use, `s` cannot be changed or moved.' },
+      { svg: borrowStep(2), description: 'After the last use of `r`, the shared borrow ends. Now `m = &mut s` borrows `s` mutably. A mutable reference is exclusive: no other reference to `s` may be used while `m` is in use.' },
     ],
   },
   'string-slice': {
     steps: [
-      { svg: sliceDiagram, description: 'The String s owns the 11 bytes "hello world" on the heap. The slice word = &s[6..11] is a reference made of a pointer to byte 6 and a length of 5, so it views "world" without copying it and without owning it.' },
+      { svg: sliceDiagram, description: 'The `String` `s` owns the 11 bytes `"hello world"` on the heap. The slice `word = &s[6..11]` is a reference made of a pointer to byte 6 and a length of 5, so it views `"world"` without copying it and without owning it.' },
     ],
   },
 };

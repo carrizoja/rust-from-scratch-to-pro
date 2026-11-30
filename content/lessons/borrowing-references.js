@@ -69,7 +69,7 @@ export default {
     },
     {
       type: 'fill', key: 'mut-param',
-      prompt: 'A function that changes a String it borrows takes a parameter of type {{blank}} String, and the caller passes {{blank}} s.',
+      prompt: 'A function that changes a `String` it borrows takes a parameter of type `{{blank}} String`, and the caller passes `{{blank}} s`.',
       answers: [['&mut'], ['&mut']],
       explanation: 'Both the parameter type and the call site use `&mut`: the type `&mut String` and the expression `&mut s`.',
     },

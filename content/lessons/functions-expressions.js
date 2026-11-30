@@ -130,7 +130,7 @@ export default {
     },
     {
       type: 'fill', key: 'signature',
-      prompt: 'Complete the signature of a function that takes an `f64` called `km` and returns an `f64`: fn to_miles(km: {{blank}}) {{blank}} f64',
+      prompt: 'Complete the signature of a function that takes an `f64` called `km` and returns an `f64`: `fn to_miles(km: {{blank}}) {{blank}} f64`',
       answers: [['f64'], ['->']],
       explanation: 'Each parameter is written `name: Type`, and the return type follows the arrow `->`.',
     },

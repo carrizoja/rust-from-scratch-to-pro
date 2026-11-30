@@ -45,6 +45,10 @@ function validateBlocks(lesson, errors) {
           !block.answers.every(group => Array.isArray(group) && group.length && group.every(nonempty))) {
         report('Expected accepted answers for every {{blank}}');
       }
+      // A blank may sit inside a code span, but an unclosed span would show raw backticks.
+      if (blanks && (block.prompt.match(/`/g) ?? []).length % 2) {
+        report('Expected every inline code span in the prompt to close');
+      }
     }
     if (block.type === 'code' && block.kind !== undefined && block.kind !== 'fix-error') {
       report('Unsupported code exercise kind');

@@ -67,7 +67,7 @@ export default {
     },
     {
       type: 'diagram', key: 'build-flow', diagramId: 'cargo-run-flow',
-      caption: 'Cargo compiles src/main.rs into an executable under target/debug.',
+      caption: 'Cargo compiles `src/main.rs` into an executable under `target/debug`.',
     },
     {
       type: 'mcq', key: 'cargo-new',
@@ -91,13 +91,13 @@ export default {
     },
     {
       type: 'fill', key: 'cargo-run',
-      prompt: 'Build and run your program with cargo {{blank}}.',
+      prompt: 'Build and run your program with `cargo {{blank}}`.',
       answers: [['run']],
       explanation: '`cargo run` builds the program if needed, then executes it.',
     },
     {
       type: 'fill', key: 'cargo-check',
-      prompt: 'To only check that your code compiles, without producing an executable, use cargo {{blank}}.',
+      prompt: 'To only check that your code compiles, without producing an executable, use `cargo {{blank}}`.',
       answers: [['check']],
       explanation: '`cargo check` stops after checking the code, which makes it faster than `cargo build`.',
     },

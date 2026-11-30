@@ -188,7 +188,7 @@ fn main() {
     },
     {
       type: 'fill', key: 'if-let-some',
-      prompt: 'To run code only when maybe holds a value n, write if let {{blank}}(n) = maybe { ... }.',
+      prompt: 'To run code only when `maybe` holds a value `n`, write `if let {{blank}}(n) = maybe { ... }`.',
       answers: [['Some']],
       explanation: 'The pattern `Some(n)` matches a present value and binds it to `n`. When `maybe` is `None`, the block is skipped.',
     },

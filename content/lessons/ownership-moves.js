@@ -72,7 +72,7 @@ export default {
     },
     {
       type: 'fill', key: 'clone-call',
-      prompt: 'To keep using a String called a after giving a copy to b, write let b = a.{{blank}}(); instead of let b = a;.',
+      prompt: 'To keep using a `String` called `a` after giving a copy to `b`, write `let b = a.{{blank}}();` instead of `let b = a;`.',
       answers: [['clone']],
       explanation: '`clone()` copies the heap data, so `a` and `b` each own a separate String and the move never happens.',
     },

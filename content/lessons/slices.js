@@ -77,7 +77,7 @@ export default {
     },
     {
       type: 'fill', key: 'world-range',
-      prompt: 'For let s = String::from("hello world");, the slice &s[6..{{blank}}] is "world".',
+      prompt: 'For `let s = String::from("hello world");`, the slice `&s[6..{{blank}}]` is `"world"`.',
       answers: [['11']],
       explanation: '"world" starts at byte 6 and is 5 bytes long, and the end of a range is excluded, so the range is `6..11`. `&s[6..]` means the same thing.',
     },
