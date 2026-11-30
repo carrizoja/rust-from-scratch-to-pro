@@ -13,7 +13,9 @@ export function renderCode(block, context) {
   const outputLabel = `${id}-output-label`;
   const output = h('pre', { class: 'code-output', role: 'region', 'aria-labelledby': outputLabel,
     tabindex: '0', hidden: true }, h('code'));
-  const outputHeading = h('p', { id: outputLabel, class: 'code-output-label', hidden: true }, 'Compiler and program output');
+  // The hidden suffix names the activity, so each output region on a lesson has a unique name.
+  const outputHeading = h('p', { id: outputLabel, class: 'code-output-label', hidden: true },
+    'Compiler and program output', h('span', { class: 'visually-hidden' }, ` (${header.name})`));
   const initial = context.getDraft() ?? block.starter;
   const editor = createCodeEditor({ value: initial, labelId: `${id}-label`, onChange: context.saveDraft });
   let inFlight = false;
