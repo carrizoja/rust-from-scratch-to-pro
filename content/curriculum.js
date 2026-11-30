@@ -28,7 +28,7 @@ export default [
     id: 'intermediate', title: 'Intermediate', description: 'Store data in collections, handle errors, and write code that works for many types.',
     lessons: [
       lesson('vectors', 'Vectors', 'Keep a growable list of values in a Vec.'),
-      planned('strings-in-depth', 'Strings in depth', 'Build, slice, and iterate over UTF-8 text.'),
+      lesson('strings-in-depth', 'Strings in depth', 'Build, slice, and iterate over UTF-8 text.'),
       planned('hash-maps', 'Hash maps', 'Look up values by key with HashMap.'),
       planned('error-handling', 'Error handling with Result', 'Return errors as values and pass them on with ?.'),
       planned('generics', 'Generics', 'Write one function or type that works for many types.'),
