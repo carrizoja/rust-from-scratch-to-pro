@@ -113,7 +113,7 @@ export default {
     },
     {
       type: 'code', key: 'greeting',
-      instructions: 'Make `greeting` return the text `"Hello, Rust!"` exactly (capital H, comma, exclamation mark). Then run it: `main` prints whatever `greeting` returns.',
+      instructions: 'Make `greeting` return the text `"Hello, Rust!"` exactly (capital H, comma, exclamation mark). Run it to see the output (`main` prints whatever `greeting` returns), then click Check to test your answer.',
       starter: lines(
         'fn greeting() -> &\'static str {',
         '    "Hello, world!"',

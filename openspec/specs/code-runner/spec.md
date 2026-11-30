@@ -17,6 +17,7 @@ The "Run" action SHALL send the learner's code to the Rust Playground on the sta
 #### Scenario: Program runs successfully
 - **WHEN** the learner runs code that compiles
 - **THEN** the program's standard output is displayed and marked as a successful run
+- **AND** the run is not presented as a correct answer; the learner is told to use Check to test their answer
 
 #### Scenario: Compilation fails
 - **WHEN** the learner runs code that does not compile
