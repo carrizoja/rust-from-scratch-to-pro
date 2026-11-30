@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createProgressStorage, STORAGE_KEY } from '../js/adapters/storage.js';
-import { completeBlock, getDraft, isLessonComplete, lessonProgress, lessonStatuses, nextLesson, saveDraft, summarize, resetProgress } from '../js/domain/progress.js';
+import { completeBlock, getDraft, isLessonComplete, lessonProgress, lessonStatuses, nextLesson, progressReport, saveDraft, summarize, resetProgress } from '../js/domain/progress.js';
 
 const exercise = { id: 'practice', blocks: [{ type: 'text', key: 'intro' }, { type: 'mcq', key: 'question' }, { type: 'code', key: 'exercise' }] };
 const backing = () => {
@@ -107,4 +107,45 @@ test('lessonProgress counts completed activities and skips text blocks', () => {
   assert.deepEqual(lessonProgress(exercise, one), { completed: 1, total: 2 });
   assert.deepEqual(lessonProgress(exercise, completeBlock(one, 'practice#exercise')), { completed: 2, total: 2 });
   assert.deepEqual(lessonProgress(exercise, completeBlock(state, 'other#question')), { completed: 0, total: 2 });
+});
+
+test('progress report counts lessons, activities and activity types, per level and lesson', () => {
+  const lessons = [
+    { id: 'one', blocks: [{ type: 'text', key: 'intro' }, { type: 'mcq', key: 'q' }, { type: 'fill', key: 'f', answers: [['x']] }, { type: 'code', key: 'c' }] },
+    { id: 'two', blocks: [{ type: 'mcq', key: 'q' }, { type: 'code', key: 'fix', kind: 'fix-error', instructions: 'error[E0382]' }] },
+  ];
+  const curriculum = [
+    { id: 'beginner', title: 'Beginner', lessons: [{ id: 'one', title: 'One' }, { id: 'two', title: 'Two' }] },
+    { id: 'core', title: 'Core', lessons: [{ id: 'later', title: 'Later' }] },
+  ];
+  let state = createProgressStorage(null).load();
+  for (const id of ['one#q', 'one#f', 'one#c', 'two#q']) state = completeBlock(state, id);
+  assert.deepEqual(progressReport(curriculum, lessons, state), {
+    lessons: { completed: 1, total: 3 },
+    activities: { completed: 4, total: 5 },
+    kinds: [
+      { kind: 'quiz', completed: 2, total: 2 },
+      { kind: 'fill', completed: 1, total: 1 },
+      { kind: 'code', completed: 1, total: 1 },
+      { kind: 'fix-error', completed: 0, total: 1 },
+    ],
+    levels: [
+      { id: 'beginner', title: 'Beginner', completed: 1, total: 2, lessons: [
+        { id: 'one', title: 'One', status: 'done', completed: 3, total: 3 },
+        { id: 'two', title: 'Two', status: 'next', completed: 1, total: 2 },
+      ] },
+      { id: 'core', title: 'Core', completed: 0, total: 1, lessons: [
+        { id: 'later', title: 'Later', status: 'todo', completed: 0, total: 0 },
+      ] },
+    ],
+    next: { id: 'two', title: 'Two' },
+  });
+});
+
+test('progress report leaves out activity types the course does not use', () => {
+  const lessons = [{ id: 'one', blocks: [{ type: 'mcq', key: 'q' }] }];
+  const curriculum = [{ id: 'beginner', title: 'Beginner', lessons: [{ id: 'one', title: 'One' }] }];
+  const report = progressReport(curriculum, lessons, createProgressStorage(null).load());
+  assert.deepEqual(report.kinds, [{ kind: 'quiz', completed: 0, total: 1 }]);
+  assert.deepEqual(report.activities, { completed: 0, total: 1 });
 });

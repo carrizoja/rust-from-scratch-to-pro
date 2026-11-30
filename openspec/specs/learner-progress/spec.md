@@ -36,6 +36,17 @@ The course map SHALL show overall progress as completed lessons out of total les
 - **WHEN** the learner has completed 3 of the 6 Level 1 lessons
 - **THEN** the course map shows "3 / 6" for Level 1
 
+### Requirement: Learner dashboard
+A "My progress" page, linked from the top bar of every page, SHALL report the learner's progress from the progress saved in their browser: lessons and activities completed for the whole course, completed activities per activity type (quizzes, fill in the blanks, code exercises, compiler error fixes) for the types the course uses, completed lessons per level, completed activities per lesson with each lesson's status, and a link to the next lesson. It SHALL not change stored progress.
+
+#### Scenario: Partial progress
+- **WHEN** the learner has completed every activity in lesson 1 and 2 of the 5 activities in lesson 2
+- **THEN** the dashboard shows lesson 1 as "5 / 5" Completed, lesson 2 as "2 / 5" Up next, and a "Continue" link to lesson 2
+
+#### Scenario: No progress yet
+- **WHEN** the learner has not completed any activity
+- **THEN** the dashboard says so and links to the first lesson
+
 ### Requirement: Progress reset
 The learner SHALL be able to reset all progress and drafts after an explicit confirmation.
 

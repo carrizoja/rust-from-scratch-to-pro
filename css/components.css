@@ -14,13 +14,20 @@
 }
 /* The crab-claw mark; the same drawing is img/favicon.svg. */
 .wordmark-mark { flex: none; inline-size: 1.6em; block-size: 1.6em; fill: var(--accent); }
-/* On phones, keep the mark, wordmark and lesson progress on one line so the sticky bar stays short. */
+/* On phones, keep the masthead on one line so the sticky lesson bar stays short. */
 @media (max-width: 30rem) {
   .masthead-inner { column-gap: 1rem; }
   .wordmark { gap: 0.4rem; font-size: 1rem; }
+  /* The sticky lesson bar also holds the lesson's progress and the dashboard link, so on
+     phones the claw alone links home; the name stays for screen readers. */
+  .is-sticky .wordmark-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .is-sticky .wordmark-mark { inline-size: 1.75rem; block-size: 1.75rem; }
 }
 .wordmark:hover { color: var(--accent); }
-.masthead-progress { margin: 0; color: var(--muted); font-size: var(--text-small); font-variant-numeric: lining-nums tabular-nums; }
+.masthead-nav a { font-size: var(--text-small); font-weight: 700; color: var(--ink); text-underline-offset: 0.25em; }
+.masthead-nav a:hover { color: var(--accent); }
+.masthead-nav a[aria-current="page"] { color: var(--accent); text-decoration-thickness: 2px; }
+.masthead-progress { margin: 0 0 0 auto; color: var(--muted); font-size: var(--text-small); font-variant-numeric: lining-nums tabular-nums; }
 .masthead-progress.is-complete { color: var(--success); font-weight: 700; }
 /* This lesson's share of completed activities, as a line along the bar's bottom edge. */
 .masthead-bar {
@@ -136,6 +143,35 @@ dialog h1 { margin-block-start: 0; font-size: 1.5rem; }
 dialog:modal { overscroll-behavior: contain; }
 dialog::backdrop { overflow: hidden; overscroll-behavior: contain; background: rgb(0 0 0 / 0.5); }
 .dialog-actions { display: flex; justify-content: flex-end; gap: 0.75rem; }
+
+/* Learner dashboard */
+.dashboard-section { margin-block: 2.5rem 3rem; }
+.dashboard-section > h2 { margin-block: 0 1rem; }
+.kind-list { display: grid; gap: 1rem 2.5rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); margin: 0; padding: 0; list-style: none; }
+.kind-item { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.5rem 0.6rem; }
+.kind-item .level-bar { grid-column: 1 / -1; }
+.kind-icon { display: grid; color: var(--accent); }
+.kind-label { font-weight: 700; }
+.kind-count, .lesson-activities { font-variant-numeric: lining-nums tabular-nums; }
+.kind-count { font-weight: 700; }
+.dashboard-level { margin-block: 1.75rem 2.25rem; }
+.dashboard-level h3 { margin-block: 0.25em; }
+.lesson-table { inline-size: 100%; border-collapse: collapse; margin-block-start: 0.5rem; }
+.lesson-table :is(th, td) { padding: 0.6rem 0.75rem 0.6rem 0; text-align: start; vertical-align: baseline; border-block-end: 1px solid var(--line); }
+.lesson-table :is(th, td):last-child { padding-inline-end: 0; }
+.lesson-table thead th { font-size: var(--text-small); color: var(--muted); }
+.lesson-table tbody th { font-weight: 400; }
+.lesson-table tbody th a { font-weight: 700; }
+.lesson-table .is-numeric { inline-size: 9rem; }
+.lesson-activities { display: grid; gap: 0.3rem; }
+.lesson-table-status { inline-size: 7rem; font-size: var(--text-small); font-weight: 700; color: var(--muted); }
+.lesson-table .is-done .lesson-table-status { color: var(--success); }
+.lesson-table .is-next .lesson-table-status { color: var(--accent); }
+.dashboard-storage { margin-block: 3rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); color: var(--muted); font-size: var(--text-small); }
+@media (width < 36rem) {
+  .lesson-table .is-numeric { inline-size: 5.5rem; }
+  .lesson-table-status { inline-size: 5.5rem; }
+}
 
 /* Lesson page */
 /* Prose holds a reading measure; editors, diagrams and outputs keep the full column. */
