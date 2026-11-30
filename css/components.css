@@ -121,6 +121,13 @@ dialog::backdrop { overflow: hidden; overscroll-behavior: contain; background: r
 .prose code, .feedback code, legend code, .option code, .fill-prompt code { font-size: 0.9em; padding: 0.05em 0.3em; background: var(--surface); border-radius: 4px; }
 .prose pre, .code-preview { overflow-x: auto; padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; font-size: 0.9375rem; line-height: 1.6; }
 .prose pre code { padding: 0; background: none; }
+/* Activity blocks sit on --surface, so their inline code takes the page colour to stay visible. */
+.block-activity :is(legend, .option, .fill-prompt, .feedback) code { background: var(--paper); border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
+.block-activity .fill-prompt code { border: 0; padding: 0.2em 0.35em; white-space: pre-wrap; box-decoration-break: clone; }
+/* On wide screens a code line holding a blank stays whole; narrow screens let it wrap. */
+@media (width >= 40rem) { .block-activity .fill-prompt code:has(.blank) { white-space: nowrap; } }
+.fill-prompt code .blank { font-size: inherit; margin-inline: 0.1rem; }
+.block-diagram :is(.diagram-step, figcaption) code { font-size: 0.9em; padding: 0.05em 0.3em; background: var(--paper); border-radius: 4px; }
 .icon { flex: none; }
 /* Activity blocks: a bordered card whose header names the kind of task. */
 .block-activity { padding: 0 1.25rem 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
@@ -175,9 +182,13 @@ dialog::backdrop { overflow: hidden; overscroll-behavior: contain; background: r
 .feedback.is-incorrect .feedback-result strong { color: var(--danger); }
 .completed-badge { display: inline-flex; align-items: center; gap: 0.3rem; margin: 0 0 0 auto; color: var(--success); font-size: var(--text-small); font-weight: 700; }
 .completed-badge .icon { inline-size: 16px; block-size: 16px; stroke-width: 2.25; }
-.block-diagram { margin: 0; }
-.diagram-canvas svg { width: 100%; height: auto; max-height: 14rem; }
-.diagram-canvas .node rect { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+.block-diagram {
+  display: grid; gap: 1rem; margin: 0; padding: 1.5rem 1.25rem 1.25rem;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+}
+/* One width cap for every diagram, so labels render near body size whatever the viewBox. */
+.diagram-canvas svg { display: block; inline-size: 100%; max-inline-size: 40rem; block-size: auto; margin-inline: auto; }
+.diagram-canvas .node rect { fill: var(--paper); stroke: var(--line); stroke-width: 2; }
 .diagram-canvas .node.is-active rect { stroke: var(--accent); stroke-width: 3; }
 .diagram-canvas text { fill: var(--ink); font: 14px var(--font-code); }
 .diagram-canvas .edge { stroke: var(--muted); stroke-width: 2; fill: none; }
@@ -187,8 +198,10 @@ dialog::backdrop { overflow: hidden; overscroll-behavior: contain; background: r
 .diagram-canvas .node.is-moved rect { fill: none; stroke: var(--muted); stroke-dasharray: 6 4; }
 .diagram-canvas .node.is-moved text { fill: var(--muted); }
 .diagram-canvas .edge.is-borrow { stroke: var(--accent); }
+.diagram-step { margin: 0; }
+.diagram-step-count { font-weight: 700; }
 .diagram-controls { display: flex; gap: 0.75rem; }
-.block-diagram figcaption { margin-block-start: 0.5rem; color: var(--muted); font-size: 0.95rem; }
+.block-diagram figcaption { margin: 0; padding-block-start: 0.85rem; border-block-start: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
 .lesson-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem; margin-block: 3rem; padding-block-start: 1rem; border-block-start: 2px solid var(--line); }
 .lesson-nav a { display: grid; }
 .lesson-nav-next { text-align: end; margin-inline-start: auto; }

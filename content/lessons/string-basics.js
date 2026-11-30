@@ -134,7 +134,7 @@ export default {
     },
     {
       type: 'fill', key: 'string-methods',
-      prompt: 'To add a whole &str to the end of a String, call push_{{blank}}. To add a single char, call {{blank}}. To build a new String from a template, use the macro {{blank}}.',
+      prompt: 'To add a whole `&str` to the end of a `String`, call `push_{{blank}}`. To add a single `char`, call {{blank}}. To build a new `String` from a template, use the macro {{blank}}.',
       answers: [['str', 'str()'], ['push', 'push()'], ['format!', 'format!()']],
       explanation: '`push_str` appends text, `push` appends one `char`, and `format!` returns a new `String` built from a template.',
     },

@@ -57,3 +57,11 @@ test('exerciseHeading names each activity type and pulls the compiler error code
   assert.deepEqual(exerciseHeading({ type: 'code', kind: 'fix-error', instructions: 'It does not compile.' }),
     { kind: 'fix-error', label: 'Fix the compiler error', detail: null });
 });
+
+test('fill prompts close every inline code span, and blanks may sit inside one', () => {
+  const fill = { type: 'fill', key: 'f', prompt: 'Run `cargo {{blank}}.', explanation: 'Reason.', answers: [['run']] };
+  assert.match(validateContent(curriculum, [lesson([fill])]).join(), /hello block 1.*code span/);
+  fill.prompt = 'Run `cargo {{blank}}` or `let b = a.{{blank}}();`.';
+  fill.answers = [['run'], ['clone']];
+  assert.deepEqual(validateContent(curriculum, [lesson([fill])]), []);
+});

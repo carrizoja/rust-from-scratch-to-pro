@@ -8,14 +8,23 @@ export function renderFill(block, context) {
   const feedback = createFeedback(`${id}-feedback`);
   const badge = completedBadge(context.isComplete);
   const header = blockHeader(block, badge);
-  const segments = block.prompt.split('{{blank}}');
   const inputs = block.answers.map((accepted, index) => h('input', {
     type: 'text', class: 'blank', 'aria-label': `Blank ${index + 1} of ${block.answers.length}`,
     'aria-invalid': 'false', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false',
     size: Math.max(4, ...accepted.map(answer => answer.length)) + 2,
   }));
-  const prompt = segments.flatMap((segment, index) =>
-    [h('span', { html: renderInline(segment) }), inputs[index]]);
+  // Render the whole prompt first, so a blank can sit inside a code span, then swap each
+  // {{blank}} marker for its input in document order.
+  const prompt = h('p', { class: 'fill-prompt', html: renderInline(block.prompt) });
+  const walker = document.createTreeWalker(prompt, NodeFilter.SHOW_TEXT);
+  const markers = [];
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (node.data.includes('{{blank}}')) markers.push(node);
+  }
+  let next = 0;
+  for (const node of markers) {
+    node.replaceWith(...node.data.split('{{blank}}').flatMap((text, index) => index ? [inputs[next++], text] : [text]));
+  }
 
   function submit(event) {
     event.preventDefault();
@@ -38,7 +47,7 @@ export function renderFill(block, context) {
 
   for (const input of inputs) input.setAttribute('aria-describedby', feedback.element.id);
   const form = h('form', { class: 'question', onsubmit: submit },
-    h('p', { class: 'fill-prompt' }, prompt),
+    prompt,
     h('button', { type: 'submit', class: 'button' }, 'Check answer'));
   return h('section', { class: 'block block-activity block-fill', 'aria-label': header.name }, header.element, form, feedback.element);
 }

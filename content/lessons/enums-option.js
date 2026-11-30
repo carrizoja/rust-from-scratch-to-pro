@@ -139,7 +139,7 @@ fn main() {
     },
     {
       type: 'fill', key: 'option-values',
-      prompt: 'An Option<i32> holding 7 is written {{blank}}(7), and one holding nothing is written {{blank}}.',
+      prompt: 'An `Option<i32>` holding 7 is written `{{blank}}(7)`, and one holding nothing is written {{blank}}.',
       answers: [['Some'], ['None']],
       explanation: '`Some(value)` wraps a present value and `None` means no value. Both are variants of `Option`.',
     },

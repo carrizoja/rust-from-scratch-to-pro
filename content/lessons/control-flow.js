@@ -159,7 +159,7 @@ export default {
     },
     {
       type: 'fill', key: 'range-syntax',
-      prompt: 'To loop over 1, 2, 3, 4, 5 write for i in 1..{{blank}} or, including the end, for i in 1..={{blank}}. To stop a loop immediately, use the keyword {{blank}}.',
+      prompt: 'To loop over 1, 2, 3, 4, 5 write `for i in 1..{{blank}}` or, including the end, `for i in 1..={{blank}}`. To stop a loop immediately, use the keyword {{blank}}.',
       answers: [['6'], ['5'], ['break']],
       explanation: '`a..b` excludes `b`, so `1..6` ends at `5`. `a..=b` includes `b`. `break` exits the loop right away.',
     },

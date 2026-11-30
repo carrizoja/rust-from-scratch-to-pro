@@ -1,9 +1,10 @@
+import { renderInline } from '../../domain/markdown.js';
 import { h, uniqueId } from '../dom.js';
 import { diagrams } from '../diagrams.js';
 
 export function renderDiagram(block) {
   const diagram = Object.hasOwn(diagrams, block.diagramId) ? diagrams[block.diagramId] : null;
-  const caption = h('figcaption', {}, block.caption);
+  const caption = h('figcaption', { html: renderInline(block.caption) });
   if (!diagram) {
     return h('figure', { class: 'block block-diagram' }, h('p', { class: 'note' }, 'This diagram is unavailable.'), caption);
   }
@@ -22,9 +23,13 @@ export function renderDiagram(block) {
     const svg = canvas.querySelector('svg');
     svg.setAttribute('role', 'img');
     svg.setAttribute('aria-labelledby', description.id);
-    description.textContent = steps.length > 1
-      ? `Step ${current + 1} of ${steps.length}: ${step.description}`
-      : step.description;
+    if (steps.length > 1) {
+      description.replaceChildren(
+        h('span', { class: 'diagram-step-count' }, `Step ${current + 1} of ${steps.length}:`), ' ',
+        h('span', { html: renderInline(step.description) }));
+    } else {
+      description.replaceChildren(h('span', { html: renderInline(step.description) }));
+    }
     if (controls) {
       previous.disabled = current === 0;
       next.disabled = current === steps.length - 1;

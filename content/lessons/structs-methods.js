@@ -82,7 +82,7 @@ export default {
     },
     {
       type: 'fill', key: 'call-associated',
-      prompt: 'Call the associated function square on the Rectangle type with Rectangle{{blank}}square(3).',
+      prompt: 'Call the associated function `square` on the `Rectangle` type with `Rectangle{{blank}}square(3)`.',
       answers: [['::']],
       explanation: 'Associated functions belong to the type, not to an instance, so they are called with `::`. Methods use a dot: `sq.perimeter()`.',
     },

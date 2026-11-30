@@ -133,7 +133,7 @@ export default {
     },
     {
       type: 'fill', key: 'array-index',
-      prompt: 'Given `let scores = [10, 20, 30, 40];`, the last value is scores[{{blank}}], and the type of `scores` is [i32; {{blank}}].',
+      prompt: 'Given `let scores = [10, 20, 30, 40];`, the last value is `scores[{{blank}}]`, and the type of `scores` is `[i32; {{blank}}]`.',
       answers: [['3'], ['4']],
       explanation: 'Indexes start at `0`, so four elements use indexes `0` to `3`. The type records the length: `[i32; 4]`.',
     },
