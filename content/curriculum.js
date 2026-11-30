@@ -43,4 +43,10 @@ export default [
       lesson('modules', 'Modules', 'Organize code into modules and choose what is public.'),
     ],
   },
+  {
+    id: 'advanced', title: 'Advanced', description: 'Box values on the heap and share ownership with smart pointers.',
+    lessons: [
+      lesson('box', 'Box and the heap', 'Put a value on the heap and own it through a pointer.'),
+    ],
+  },
 ];
