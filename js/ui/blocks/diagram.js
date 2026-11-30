@@ -19,10 +19,17 @@ export function renderDiagram(block) {
     current = index;
     const step = steps[current];
     // Diagram SVG is authored in js/ui/diagrams.js, never taken from lesson content.
-    canvas.innerHTML = step.svg;
-    const svg = canvas.querySelector('svg');
-    svg.setAttribute('role', 'img');
-    svg.setAttribute('aria-labelledby', description.id);
+    // A step may add a narrow layout; CSS shows exactly one of the two by the column's width.
+    canvas.innerHTML = step.svg + (step.narrowSvg ?? '');
+    const svgs = canvas.querySelectorAll(':scope > svg');
+    for (const svg of svgs) {
+      svg.setAttribute('role', 'img');
+      svg.setAttribute('aria-labelledby', description.id);
+    }
+    if (step.narrowSvg) {
+      svgs[0].classList.add('diagram-wide');
+      svgs[1].classList.add('diagram-narrow');
+    }
     if (steps.length > 1) {
       description.replaceChildren(
         h('span', { class: 'diagram-step-count' }, `Step ${current + 1} of ${steps.length}:`), ' ',
