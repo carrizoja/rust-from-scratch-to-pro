@@ -19,7 +19,7 @@ export function renderCode(block, context) {
   let inFlight = false;
   let retry = null;
 
-  const runButton = h('button', { type: 'button', class: 'button' }, 'Run');
+  const runButton = h('button', { type: 'button', class: 'button button-secondary' }, 'Run');
   const checkButton = h('button', { type: 'button', class: 'button' }, 'Check');
   const resetButton = h('button', { type: 'button', class: 'button button-quiet' }, 'Reset');
   const controls = [runButton, checkButton, resetButton];

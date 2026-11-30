@@ -31,7 +31,7 @@ export function renderDiagram(block) {
     }
   };
 
-  const previous = h('button', { type: 'button', class: 'button button-quiet', onclick: () => show(current - 1) }, 'Previous step');
+  const previous = h('button', { type: 'button', class: 'button button-secondary', onclick: () => show(current - 1) }, 'Previous step');
   const next = h('button', { type: 'button', class: 'button', onclick: () => show(current + 1) }, 'Next step');
   const controls = steps.length > 1 ? h('div', { class: 'diagram-controls' }, previous, next) : null;
   show(0);
