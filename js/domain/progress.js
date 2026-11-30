@@ -21,6 +21,14 @@ export function isLessonComplete(lesson, state) {
     activities.every(block => state.completedBlocks[blockId(lesson.id, block)] === true);
 }
 
+export function lessonProgress(lesson, state) {
+  const activities = lesson.blocks.filter(isActivity);
+  return {
+    completed: activities.filter(block => state.completedBlocks[blockId(lesson.id, block)] === true).length,
+    total: activities.length,
+  };
+}
+
 export function summarize(curriculum, lessons, state) {
   const byId = new Map(lessons.map(lesson => [lesson.id, lesson]));
   const levels = curriculum.map(level => ({

@@ -2,10 +2,25 @@
   width: min(calc(100% - 2rem), var(--measure));
   margin-inline: auto;
 }
-.masthead {
-  padding-block: 1rem;
-  border-block-end: 1px solid var(--line);
+.masthead { position: relative; background: var(--paper); border-block-end: 1px solid var(--line); }
+.masthead.is-sticky { position: sticky; inset-block-start: 0; z-index: 10; }
+.masthead-inner {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1.5rem;
+  padding-block: 0.8rem;
 }
+.wordmark { font-size: 1.125rem; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+.wordmark:hover { color: var(--accent); }
+.masthead-progress { margin: 0; color: var(--muted); font-size: var(--text-small); font-variant-numeric: lining-nums tabular-nums; }
+.masthead-progress.is-complete { color: var(--success); font-weight: 700; }
+/* This lesson's share of completed activities, as a line along the bar's bottom edge. */
+.masthead-bar {
+  position: absolute; inset-inline: 0; inset-block-end: -1px; block-size: 3px;
+  background: var(--success); transform-origin: left; transform: scaleX(var(--done, 0));
+  transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (prefers-reduced-motion: reduce) { .masthead-bar { transition: none; } }
+/* Keep focused and scrolled-to content clear of the sticky bar. */
+html:has(.masthead.is-sticky) { scroll-padding-block-start: 5rem; }
 .course-intro {
   margin-block: clamp(2rem, 6vw, 4rem) clamp(2rem, 5vw, 3.5rem);
   padding-block-end: clamp(1.5rem, 4vw, 2.5rem);
