@@ -61,10 +61,13 @@ export function renderCode(block, context) {
     showOutput(result.stdout, result.stderr);
 
     if (result.kind === 'ok') {
-      feedback.show(true, tests ? 'All hidden tests passed.' : 'The program ran successfully.');
       if (tests) {
+        feedback.show(true, 'All hidden tests passed.');
         context.markComplete();
         badge.hidden = false;
+      } else {
+        // A run that compiles says nothing about the answer, so it must not read as "Correct".
+        feedback.note('The program ran. Click Check to test your answer.');
       }
     } else if (result.kind === 'compile-error') {
       feedback.show(false, 'The code did not finish successfully. Review the compiler or runtime output and try again.');
