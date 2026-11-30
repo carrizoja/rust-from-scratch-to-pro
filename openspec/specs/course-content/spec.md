@@ -66,7 +66,7 @@ The course SHALL ship Level 4 "Idiomatic Rust", after Level 3, with lessons: Lif
 - **THEN** Level 4 "Idiomatic Rust" follows Level 3 and lists its lessons in the order above
 
 ### Requirement: Level 5 curriculum content
-The course SHALL ship Level 5 "Advanced", after Level 4, with lessons: Box and the heap; Rc and RefCell. Each lesson SHALL meet the same completeness rule as the MVP lessons and include at least one "fix the compiler error" challenge. All content MUST be in English.
+The course SHALL ship Level 5 "Advanced", after Level 4, with lessons: Box and the heap; Rc and RefCell; Threads and channels; Shared state with Arc and Mutex. Each lesson SHALL meet the same completeness rule as the MVP lessons and include at least one "fix the compiler error" challenge. All content MUST be in English.
 
 #### Scenario: Level 5 lessons are listed in order
 - **WHEN** the course map is shown
