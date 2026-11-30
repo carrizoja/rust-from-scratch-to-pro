@@ -47,6 +47,7 @@ export default [
     id: 'advanced', title: 'Advanced', description: 'Box values on the heap and share ownership with smart pointers.',
     lessons: [
       lesson('box', 'Box and the heap', 'Put a value on the heap and own it through a pointer.'),
+      lesson('rc-refcell', 'Rc and RefCell', 'Share ownership of a value and change it through shared handles.'),
     ],
   },
 ];

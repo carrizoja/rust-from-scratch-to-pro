@@ -1,7 +1,7 @@
 # course-content Specification
 ## Purpose
 
-Defines how the Rust course curriculum is organized into levels and lessons, the typed content blocks a lesson is made of, and the content for Levels 1 to 4.
+Defines how the Rust course curriculum is organized into levels and lessons, the typed content blocks a lesson is made of, and the content for Levels 1 to 5.
 
 ## Requirements
 ### Requirement: Curriculum is organized into ordered levels and lessons
@@ -64,3 +64,10 @@ The course SHALL ship Level 4 "Idiomatic Rust", after Level 3, with lessons: Lif
 #### Scenario: Level 4 lessons are listed in order
 - **WHEN** the course map is shown
 - **THEN** Level 4 "Idiomatic Rust" follows Level 3 and lists its lessons in the order above
+
+### Requirement: Level 5 curriculum content
+The course SHALL ship Level 5 "Advanced", after Level 4, with lessons: Box and the heap; Rc and RefCell. Each lesson SHALL meet the same completeness rule as the MVP lessons and include at least one "fix the compiler error" challenge. All content MUST be in English.
+
+#### Scenario: Level 5 lessons are listed in order
+- **WHEN** the course map is shown
+- **THEN** Level 5 "Advanced" follows Level 4 and lists its lessons in the order above
