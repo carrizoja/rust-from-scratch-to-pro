@@ -80,7 +80,7 @@ The course SHALL ship Level 6 "Expert", after Level 5, with lessons: Advanced pa
 - **THEN** Level 6 "Expert" follows Level 5 and lists its lessons in the order above
 
 ### Requirement: Level 7 curriculum content
-The course SHALL ship Level 7 "Traits in depth", after Level 6, with lessons: Associated types; Operator overloading; Deref and Drop. Each lesson SHALL meet the same completeness rule as the MVP lessons and include at least one "fix the compiler error" challenge. All content MUST be in English.
+The course SHALL ship Level 7 "Traits in depth", after Level 6, with lessons: Associated types; Operator overloading; Deref and Drop; Unsafe Rust. Each lesson SHALL meet the same completeness rule as the MVP lessons and include at least one "fix the compiler error" challenge. All content MUST be in English.
 
 #### Scenario: Level 7 lessons are listed in order
 - **WHEN** the course map is shown
