@@ -61,4 +61,11 @@ export default [
       lesson('async-tasks', 'Running futures concurrently', 'Wait for several futures at once with join! and spawned tasks.'),
     ],
   },
+  {
+    id: 'traits-in-depth', title: 'Traits in depth', description: 'Use the traits behind iterators and operators, build smart pointers, and step outside the borrow checker safely.',
+    lessons: [
+      lesson('associated-types', 'Associated types', 'Let a trait name a type that each implementation chooses.'),
+      lesson('operator-overloading', 'Operator overloading', 'Make +, -, * and friends work on your own types.'),
+    ],
+  },
 ];

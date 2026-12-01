@@ -1,7 +1,7 @@
 # course-content Specification
 ## Purpose
 
-Defines how the Rust course curriculum is organized into levels and lessons, the typed content blocks a lesson is made of, and the content for Levels 1 to 6.
+Defines how the Rust course curriculum is organized into levels and lessons, the typed content blocks a lesson is made of, and the content for Levels 1 to 7.
 
 ## Requirements
 ### Requirement: Curriculum is organized into ordered levels and lessons
@@ -78,3 +78,10 @@ The course SHALL ship Level 6 "Expert", after Level 5, with lessons: Advanced pa
 #### Scenario: Level 6 lessons are listed in order
 - **WHEN** the course map is shown
 - **THEN** Level 6 "Expert" follows Level 5 and lists its lessons in the order above
+
+### Requirement: Level 7 curriculum content
+The course SHALL ship Level 7 "Traits in depth", after Level 6, with lessons: Associated types; Operator overloading. Each lesson SHALL meet the same completeness rule as the MVP lessons and include at least one "fix the compiler error" challenge. All content MUST be in English.
+
+#### Scenario: Level 7 lessons are listed in order
+- **WHEN** the course map is shown
+- **THEN** Level 7 "Traits in depth" follows Level 6 and lists its lessons in the order above
