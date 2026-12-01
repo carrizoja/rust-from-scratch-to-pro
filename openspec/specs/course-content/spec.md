@@ -73,7 +73,7 @@ The course SHALL ship Level 5 "Advanced", after Level 4, with lessons: Box and t
 - **THEN** Level 5 "Advanced" follows Level 4 and lists its lessons in the order above
 
 ### Requirement: Level 6 curriculum content
-The course SHALL ship Level 6 "Expert", after Level 5, with lessons: Advanced patterns; Declarative macros. Each lesson SHALL meet the same completeness rule as the MVP lessons and include at least one "fix the compiler error" challenge. All content MUST be in English.
+The course SHALL ship Level 6 "Expert", after Level 5, with lessons: Advanced patterns; Declarative macros; Async and await; Running futures concurrently. Each lesson SHALL meet the same completeness rule as the MVP lessons and include at least one "fix the compiler error" challenge. All content MUST be in English.
 
 #### Scenario: Level 6 lessons are listed in order
 - **WHEN** the course map is shown
