@@ -57,6 +57,7 @@ export default [
     lessons: [
       lesson('patterns', 'Advanced patterns', 'Destructure data and match it with guards, ranges, and bindings.'),
       lesson('macros', 'Declarative macros', 'Write macros that generate code with macro_rules!.'),
+      lesson('async-await', 'Async and await', 'Write functions that wait without blocking a thread.'),
     ],
   },
 ];
