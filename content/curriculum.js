@@ -53,11 +53,12 @@ export default [
     ],
   },
   {
-    id: 'expert', title: 'Expert', description: 'Match complex data with patterns and write code that writes code.',
+    id: 'expert', title: 'Expert', description: 'Match complex data with patterns, write macros, and run asynchronous code.',
     lessons: [
       lesson('patterns', 'Advanced patterns', 'Destructure data and match it with guards, ranges, and bindings.'),
       lesson('macros', 'Declarative macros', 'Write macros that generate code with macro_rules!.'),
       lesson('async-await', 'Async and await', 'Write functions that wait without blocking a thread.'),
+      lesson('async-tasks', 'Running futures concurrently', 'Wait for several futures at once with join! and spawned tasks.'),
     ],
   },
 ];
