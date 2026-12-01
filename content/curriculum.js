@@ -66,6 +66,7 @@ export default [
     lessons: [
       lesson('associated-types', 'Associated types', 'Let a trait name a type that each implementation chooses.'),
       lesson('operator-overloading', 'Operator overloading', 'Make +, -, * and friends work on your own types.'),
+      lesson('deref-drop', 'Deref and Drop', 'Build your own smart pointer and run code when a value goes away.'),
     ],
   },
 ];
