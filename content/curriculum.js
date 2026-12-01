@@ -52,4 +52,11 @@ export default [
       lesson('shared-state', 'Shared state with Arc and Mutex', 'Let several threads read and change the same data safely.'),
     ],
   },
+  {
+    id: 'expert', title: 'Expert', description: 'Match complex data with patterns and write code that writes code.',
+    lessons: [
+      lesson('patterns', 'Advanced patterns', 'Destructure data and match it with guards, ranges, and bindings.'),
+      lesson('macros', 'Declarative macros', 'Write macros that generate code with macro_rules!.'),
+    ],
+  },
 ];
