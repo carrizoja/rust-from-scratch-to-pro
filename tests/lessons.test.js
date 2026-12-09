@@ -1,16 +1,36 @@
 import assert from 'node:assert/strict';
+import { readdir } from 'node:fs/promises';
 import { test } from 'node:test';
 import curriculum from '../src/content/curriculum.js';
-import { findLesson } from '../src/domain/navigation.js';
+import { createLessonLoader, LESSON_KEY_PREFIX } from '../src/legacy/lesson-loader.js';
+
+// Build the same map Vite's import.meta.glob('../content/lessons/*.js') produces in the
+// browser bundle: module-relative keys mapped to lazy loaders.
+async function lessonModules() {
+  const directory = new URL('../src/content/lessons/', import.meta.url);
+  const files = (await readdir(directory)).filter(file => file.endsWith('.js'));
+  return Object.fromEntries(files.map(file =>
+    [`${LESSON_KEY_PREFIX}${file}`, () => import(new URL(file, directory))]));
+}
 
 test('every curriculum lesson resolves to a module and unknown ids resolve to none', async () => {
-  const lessons = curriculum.flatMap(level => level.lessons).filter(entry => !entry.planned);
-  assert.ok(lessons.length > 0, 'the curriculum has authored lessons');
-  const directory = new URL('../src/content/lessons/', import.meta.url);
-  for (const entry of lessons) {
-    const module = await import(new URL(`${entry.id}.js`, directory));
-    assert.equal(module.default.id, entry.id, `lesson ${entry.id} loads and exports its own id`);
+  const { loadLesson } = createLessonLoader(curriculum, await lessonModules());
+  const ids = curriculum.flatMap(level => level.lessons).filter(entry => !entry.planned).map(entry => entry.id);
+  assert.ok(ids.length > 0, 'the curriculum has authored lessons');
+  for (const id of ids) {
+    assert.equal((await loadLesson(id))?.id, id, `lesson ${id} loads and exports its own id`);
   }
-  assert.equal(findLesson(curriculum, 'does-not-exist'), null);
-  assert.equal(findLesson(curriculum, 'ownership-moves').lesson.id, 'ownership-moves');
+  assert.equal(await loadLesson('does-not-exist'), null);
+  assert.equal(await loadLesson('../curriculum'), null);
+});
+
+test('a curriculum lesson with no module resolves to none', async () => {
+  const { loadLesson } = createLessonLoader(curriculum, {});
+  assert.equal(await loadLesson('ownership-moves'), null);
+});
+
+test('loadAvailableLessons returns every authored lesson in curriculum order', async () => {
+  const { loadAvailableLessons } = createLessonLoader(curriculum, await lessonModules());
+  const ids = curriculum.flatMap(level => level.lessons).filter(entry => !entry.planned).map(entry => entry.id);
+  assert.deepEqual((await loadAvailableLessons()).map(lesson => lesson.id), ids);
 });
