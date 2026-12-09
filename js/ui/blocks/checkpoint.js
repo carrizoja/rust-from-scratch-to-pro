@@ -30,11 +30,14 @@ export function renderCheckpoint(block, context) {
 
   const doneButton = h('button', { type: 'button', class: 'button' },
     context.isComplete ? 'Done' : "I've done this");
-  if (context.isComplete) doneButton.disabled = true;
+  // aria-disabled instead of disabled: a disabled button loses keyboard focus the moment
+  // it is pressed, which would drop the learner back at the top of the page.
+  if (context.isComplete) doneButton.setAttribute('aria-disabled', 'true');
   doneButton.addEventListener('click', () => {
+    if (doneButton.getAttribute('aria-disabled') === 'true') return;
     context.markComplete();
     badge.hidden = false;
-    doneButton.disabled = true;
+    doneButton.setAttribute('aria-disabled', 'true');
     doneButton.textContent = 'Done';
     feedback.note('Checkpoint marked as done.');
   });

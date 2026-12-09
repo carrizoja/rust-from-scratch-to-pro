@@ -74,8 +74,8 @@ A checkpoint block SHALL show the instructions, a command to run locally, and an
 
 #### Scenario: Report done
 - **WHEN** the learner activates "I've done this"
-- **THEN** the checkpoint is marked completed and announced, and the button reads "Done"
+- **THEN** the checkpoint is marked completed and announced, the button reads "Done" and is marked unavailable, and keyboard focus stays on it
 
 #### Scenario: Already done on reload
 - **WHEN** a completed checkpoint is reopened
-- **THEN** it shows the completed state and the "Done" button is disabled
+- **THEN** it shows the completed state and the "Done" button is marked unavailable (`aria-disabled`), so it stays focusable

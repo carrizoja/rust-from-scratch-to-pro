@@ -67,11 +67,11 @@ html:has(.masthead.is-sticky) { scroll-padding-block-start: 5rem; }
   background: var(--button-bg); color: var(--button-ink);
   transition: background-color 120ms ease-out, border-color 120ms ease-out, color 120ms ease-out;
 }
-.button:hover:not(:disabled) { background: var(--button-bg-hover); border-color: var(--button-bg-hover); }
-.button:active:not(:disabled) { translate: 0 1px; }
+.button:hover:not(:disabled, [aria-disabled="true"]) { background: var(--button-bg-hover); border-color: var(--button-bg-hover); }
+.button:active:not(:disabled, [aria-disabled="true"]) { translate: 0 1px; }
 a.button { display: inline-block; text-decoration: none; }
 .button-large { padding: 0.7rem 1.4rem; font-size: 1.0625rem; font-weight: 700; }
-.button:disabled { cursor: not-allowed; opacity: 0.5; }
+.button:disabled, .button[aria-disabled="true"] { cursor: not-allowed; opacity: 0.5; }
 /* Secondary: an outline for actions beside the primary one (Run next to Check). */
 .button-secondary { background: transparent; border-color: var(--accent); color: var(--accent); }
 .button-secondary:hover:not(:disabled) {
