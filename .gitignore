@@ -4,6 +4,10 @@
 .playwright-mcp/
 node_modules/
 
+# Astro build output and cache
+dist/
+.astro/
+
 # Capstone reference build output (never stage a cargo run inside a reference)
 capstone/reference/*/target/
 
