@@ -6,3 +6,6 @@ node_modules/
 
 # Capstone reference build output (never stage a cargo run inside a reference)
 capstone/reference/*/target/
+
+# Local ODD task logs (kept on the machine, not in the course)
+odd/
