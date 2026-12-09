@@ -1,10 +1,12 @@
-export const blockId = (lessonId, block) => `${lessonId}#${block.key}`;
-export const isActivity = ({ type }) => ['mcq', 'fill', 'code', 'checkpoint'].includes(type);
+import type { Block, Curriculum, Lesson, LessonEntry } from './types.ts';
 
-const nonempty = value => typeof value === 'string' && value.trim().length > 0;
-const stableId = value => typeof value === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
+export const blockId = (lessonId: string, block: { key: string }): string => `${lessonId}#${block.key}`;
+export const isActivity = (block: { type: string }): boolean => ['mcq', 'fill', 'code', 'checkpoint'].includes(block.type);
 
-const fields = {
+const nonempty = (value: unknown): boolean => typeof value === 'string' && value.trim().length > 0;
+const stableId = (value: unknown): boolean => typeof value === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
+
+const fields: Record<string, readonly string[]> = {
   text: ['markdown'],
   diagram: ['diagramId', 'caption'],
   mcq: ['prompt', 'explanation'],
@@ -13,15 +15,17 @@ const fields = {
   checkpoint: ['instructions', 'command'],
 };
 
-function validateBlocks(lesson, errors) {
+function validateBlocks(lesson: Lesson, errors: string[]): void {
+  // The blocks come from untrusted lesson files, so the array check is real even though
+  // the type says Block[].
   if (!Array.isArray(lesson.blocks) || !lesson.blocks.length) {
     errors.push(`Lesson ${lesson.id}: expected at least one block`);
     return;
   }
-  const keys = new Set();
+  const keys = new Set<string>();
   for (const [index, block] of lesson.blocks.entries()) {
-    const report = message => errors.push(`Lesson ${lesson.id} block ${index + 1}: ${message}`);
-    if (!block || !Object.hasOwn(fields, block.type)) {
+    const report = (message: string) => errors.push(`Lesson ${lesson.id} block ${index + 1}: ${message}`);
+    if (!Object.hasOwn(fields, block.type)) {
       report('Unsupported block type');
       continue;
     }
@@ -29,11 +33,11 @@ function validateBlocks(lesson, errors) {
     if (keys.has(block.key)) report(`Duplicate block key: ${block.key}`);
     keys.add(block.key);
     for (const field of fields[block.type]) {
-      if (!nonempty(block[field])) report(`Expected nonempty ${field}`);
+      if (!nonempty((block as unknown as Record<string, unknown>)[field])) report(`Expected nonempty ${field}`);
     }
     if (block.type === 'mcq') {
       const { options } = block;
-      if (!Array.isArray(options) || options.length < 2 ||
+      if (options.length < 2 ||
           !options.every(option => nonempty(option?.text) && typeof option.correct === 'boolean')) {
         report('Expected at least two options with text and a boolean correct flag');
       } else if (options.filter(option => option.correct).length !== 1) {
@@ -41,9 +45,9 @@ function validateBlocks(lesson, errors) {
       }
     }
     if (block.type === 'fill') {
-      const blanks = typeof block.prompt === 'string' ? [...block.prompt.matchAll(/\{\{blank\}\}/g)].length : 0;
-      if (!blanks || !Array.isArray(block.answers) || block.answers.length !== blanks ||
-          !block.answers.every(group => Array.isArray(group) && group.length && group.every(nonempty))) {
+      const blanks = [...block.prompt.matchAll(/\{\{blank\}\}/g)].length;
+      if (!blanks || block.answers.length !== blanks ||
+          !block.answers.every(group => group.length && group.every(nonempty))) {
         report('Expected accepted answers for every {{blank}}');
       }
       // A blank may sit inside a code span, but an unclosed span would show raw backticks.
@@ -55,7 +59,8 @@ function validateBlocks(lesson, errors) {
       report('Unsupported code exercise kind');
     }
     if (block.type === 'checkpoint' && block.files !== undefined) {
-      const files = block.files;
+      // The files come from untrusted lesson data, so they may not be a well-formed array.
+      const files = block.files as unknown;
       const wellFormed = Array.isArray(files) && files.every(file =>
         file && nonempty(file.path) && !file.path.startsWith('/') &&
         !file.path.split('/').includes('..') && nonempty(file.contents));
@@ -66,7 +71,7 @@ function validateBlocks(lesson, errors) {
 
 // The visible heading of an activity block: what kind of task it is, plus the compiler
 // error code a fix-error exercise names in its instructions.
-export function exerciseHeading(block) {
+export function exerciseHeading(block: Block): { kind: string; label: string; detail: string | null } {
   if (block.type === 'mcq') return { kind: 'quiz', label: 'Quiz', detail: null };
   if (block.type === 'fill') {
     return { kind: 'fill', label: block.answers.length > 1 ? 'Fill in the blanks' : 'Fill in the blank', detail: null };
@@ -74,7 +79,7 @@ export function exerciseHeading(block) {
   if (block.type === 'checkpoint') {
     return { kind: 'checkpoint', label: 'Checkpoint', detail: null };
   }
-  if (block.kind === 'fix-error') {
+  if (block.type === 'code' && block.kind === 'fix-error') {
     const code = String(block.instructions).match(/error\[(E\d{4})\]/);
     return { kind: 'fix-error', label: 'Fix the compiler error', detail: code ? code[1] : null };
   }
@@ -83,15 +88,15 @@ export function exerciseHeading(block) {
 
 // Accessible names for a lesson's blocks, in order: null for non-activities, and a number
 // added to any name that repeats, so screen readers can tell same-kind sections apart.
-export function activityNames(blocks) {
+export function activityNames(blocks: Block[]): (string | null)[] {
   const names = blocks.map(block => {
     if (!isActivity(block)) return null;
     const heading = exerciseHeading(block);
     return heading.detail ? `${heading.label} ${heading.detail}` : heading.label;
   });
-  const totals = new Map();
+  const totals = new Map<string, number>();
   for (const name of names) if (name) totals.set(name, (totals.get(name) ?? 0) + 1);
-  const seen = new Map();
+  const seen = new Map<string, number>();
   return names.map(name => {
     if (!name || totals.get(name) === 1) return name;
     seen.set(name, (seen.get(name) ?? 0) + 1);
@@ -99,14 +104,14 @@ export function activityNames(blocks) {
   });
 }
 
-export function validateContent(curriculum, lessons) {
-  const errors = [];
-  const levels = new Set();
-  const entries = new Map();
-  const loaded = new Set();
-  function validateMetadata(item, label) {
+export function validateContent(curriculum: Curriculum, lessons: Lesson[]): string[] {
+  const errors: string[] = [];
+  const levels = new Set<string>();
+  const entries = new Map<string, LessonEntry>();
+  const loaded = new Set<string>();
+  function validateMetadata(item: { id?: unknown; title?: unknown; description?: unknown }, label: string): void {
     if (!stableId(item?.id) || !nonempty(item?.title) || !nonempty(item?.description)) {
-      errors.push(`${label} ${item?.id ?? '(unknown)'}: expected a stable id, title, and description`);
+      errors.push(`${label} ${String(item?.id ?? '(unknown)')}: expected a stable id, title, and description`);
     }
   }
   if (!Array.isArray(curriculum) || !curriculum.length) return ['Expected at least one curriculum level'];

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { createProgressStorage, STORAGE_KEY } from '../src/adapters/storage.js';
-import { completeBlock, getDraft, isLessonComplete, lessonProgress, lessonStatuses, nextLesson, progressReport, saveDraft, summarize, resetProgress } from '../src/domain/progress.js';
+import { createProgressStorage, STORAGE_KEY } from '../src/adapters/storage.ts';
+import { completeBlock, getDraft, isLessonComplete, lessonProgress, lessonStatuses, nextLesson, progressReport, saveDraft, summarize, resetProgress } from '../src/domain/progress.ts';
 
 const exercise = { id: 'practice', blocks: [{ type: 'text', key: 'intro' }, { type: 'mcq', key: 'question' }, { type: 'code', key: 'exercise' }] };
 const backing = () => {

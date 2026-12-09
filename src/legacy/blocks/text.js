@@ -1,4 +1,4 @@
-import { renderMarkdown } from '../../domain/markdown.js';
+import { renderMarkdown } from '../../domain/markdown.ts';
 import { h } from '../dom.js';
 
 function normalizeHeadingOrder(container) {

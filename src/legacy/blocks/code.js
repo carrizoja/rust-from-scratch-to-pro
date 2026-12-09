@@ -1,6 +1,6 @@
-import { execute } from '../../adapters/playground-client.js';
-import { composeHiddenTests } from '../../domain/hidden-tests.js';
-import { renderMarkdown } from '../../domain/markdown.js';
+import { execute } from '../../adapters/playground-client.ts';
+import { composeHiddenTests } from '../../domain/hidden-tests.ts';
+import { renderMarkdown } from '../../domain/markdown.ts';
 import { h, uniqueId } from '../dom.js';
 import { createCodeEditor } from '../editor.js';
 import { blockHeader, completedBadge, createFeedback } from './feedback.js';

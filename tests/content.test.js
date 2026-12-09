@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { activityNames, exerciseHeading, validateContent } from '../src/domain/content.js';
+import { activityNames, exerciseHeading, validateContent } from '../src/domain/content.ts';
 
 const lesson = (blocks = [{ type: 'text', key: 'intro', markdown: 'Hello' }]) =>
   ({ id: 'hello', title: 'Hello', description: 'Start here.', blocks });

@@ -1,7 +1,7 @@
 import { readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { validateContent } from '../src/domain/content.js';
+import { validateContent } from '../src/domain/content.ts';
 
 const [directory] = process.argv.slice(2);
 const root = directory ? pathToFileURL(resolve(directory) + '/') : new URL('../src/content/', import.meta.url);

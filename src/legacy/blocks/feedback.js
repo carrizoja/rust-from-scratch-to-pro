@@ -1,5 +1,5 @@
-import { renderInline } from '../../domain/markdown.js';
-import { exerciseHeading } from '../../domain/content.js';
+import { renderInline } from '../../domain/markdown.ts';
+import { exerciseHeading } from '../../domain/content.ts';
 import { h } from '../dom.js';
 import { icon } from '../icons.js';
 

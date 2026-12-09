@@ -1,5 +1,5 @@
-import { createProgressStorage } from '../adapters/storage.js';
-import { progressReport } from '../domain/progress.js';
+import { createProgressStorage } from '../adapters/storage.ts';
+import { progressReport } from '../domain/progress.ts';
 import { h } from './dom.js';
 import { icon } from './icons.js';
 import { curriculum, loadAvailableLessons } from './lessons.js';

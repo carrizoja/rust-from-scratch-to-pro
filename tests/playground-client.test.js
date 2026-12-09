@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { execute, PLAYGROUND_ENDPOINT } from '../src/adapters/playground-client.js';
+import { execute, PLAYGROUND_ENDPOINT } from '../src/adapters/playground-client.ts';
 
 function response(status, body = {}) {
   return { ok: status >= 200 && status < 300, status, json: async () => body };

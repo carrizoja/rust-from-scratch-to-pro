@@ -1,7 +1,7 @@
-import { createProgressStorage } from '../adapters/storage.js';
-import { activityNames, blockId } from '../domain/content.js';
-import { findLesson, lessonNeighbors, lessonPosition } from '../domain/navigation.js';
-import { completeBlock, getDraft, lessonProgress, saveDraft } from '../domain/progress.js';
+import { createProgressStorage } from '../adapters/storage.ts';
+import { activityNames, blockId } from '../domain/content.ts';
+import { findLesson, lessonNeighbors, lessonPosition } from '../domain/navigation.ts';
+import { completeBlock, getDraft, lessonProgress, saveDraft } from '../domain/progress.ts';
 import { renderCheckpoint } from './blocks/checkpoint.js';
 import { renderCode } from './blocks/code.js';
 import { renderDiagram } from './blocks/diagram.js';

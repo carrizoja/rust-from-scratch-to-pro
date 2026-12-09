@@ -1,4 +1,4 @@
-import { findLesson } from '../domain/navigation.js';
+import { findLesson } from '../domain/navigation.ts';
 
 // Keys of the import.meta.glob map in lessons.js start with this prefix. The glob pattern
 // there must be a string literal, so keep the two in step.

@@ -1,7 +1,7 @@
 import { readdir } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
-import { execute } from '../src/adapters/playground-client.js';
-import { composeHiddenTests } from '../src/domain/hidden-tests.js';
+import { execute } from '../src/adapters/playground-client.ts';
+import { composeHiddenTests } from '../src/domain/hidden-tests.ts';
 
 const containsCompilerDiagnostic = stderr =>
   /^error(?:\[E\d{4}\])?:/m.test(stderr) && /(?:could not compile|aborting due to)/.test(stderr);

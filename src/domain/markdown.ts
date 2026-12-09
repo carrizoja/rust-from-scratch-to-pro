@@ -1,16 +1,16 @@
 // Markdown-lite: a small, safe subset. All source text is escaped before any
 // markup is added, so lesson content can never inject raw HTML.
-const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
-export const escapeHtml = text => String(text).replace(/[&<>"']/g, char => entities[char]);
+const entities: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+export const escapeHtml = (text: string): string => String(text).replace(/[&<>"']/g, char => entities[char]);
 
 const LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
 const SAFE_URL = /^(?:https?:\/\/|\.{0,2}\/|#)/i;
 
-const emphasis = escaped => escaped
+const emphasis = (escaped: string): string => escaped
   .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
   .replace(/\*(.+?)\*/g, '<em>$1</em>');
 
-function formatText(text) {
+function formatText(text: string): string {
   let html = '';
   let last = 0;
   for (const match of text.matchAll(LINK)) {
@@ -25,18 +25,18 @@ function formatText(text) {
 
 // Code spans are swapped for NUL-delimited placeholders so emphasis can wrap them
 // without formatting their contents; NUL is stripped from the source first.
-export function renderInline(text) {
-  const spans = [];
+export function renderInline(text: string): string {
+  const spans: string[] = [];
   const source = String(text).replace(/\0/g, '')
     .replace(/`([^`]+)`/g, (_, code) => `\0${spans.push(`<code>${escapeHtml(code)}</code>`) - 1}\0`);
   return formatText(source).replace(/\0(\d+)\0/g, (_, index) => spans[index]);
 }
 
-export function renderMarkdown(source) {
+export function renderMarkdown(source: string): string {
   const lines = String(source).replace(/\r\n?/g, '\n').split('\n');
-  const html = [];
-  let paragraph = [];
-  let list = [];
+  const html: string[] = [];
+  let paragraph: string[] = [];
+  let list: string[] = [];
   const flush = () => {
     if (paragraph.length) html.push(`<p>${renderInline(paragraph.join(' '))}</p>`);
     if (list.length) html.push(`<ul>${list.map(item => `<li>${renderInline(item)}</li>`).join('')}</ul>`);
@@ -49,7 +49,7 @@ export function renderMarkdown(source) {
     const fence = line.match(/^```\s*([a-z0-9-]*)\s*$/i);
     if (fence) {
       flush();
-      const code = [];
+      const code: string[] = [];
       while (++index < lines.length && !/^```\s*$/.test(lines[index])) code.push(lines[index]);
       const language = fence[1] ? ` class="language-${escapeHtml(fence[1].toLowerCase())}"` : '';
       html.push(`<pre><code${language}>${escapeHtml(code.join('\n'))}</code></pre>`);

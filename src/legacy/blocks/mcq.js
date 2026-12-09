@@ -1,5 +1,5 @@
-import { checkMcq } from '../../domain/answers.js';
-import { renderInline } from '../../domain/markdown.js';
+import { checkMcq } from '../../domain/answers.ts';
+import { renderInline } from '../../domain/markdown.ts';
 import { h, uniqueId } from '../dom.js';
 import { icon } from '../icons.js';
 import { blockHeader, completedBadge, createFeedback } from './feedback.js';
