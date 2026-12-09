@@ -2,6 +2,7 @@ import { createProgressStorage } from '../adapters/storage.js';
 import { activityNames, blockId } from '../domain/content.js';
 import { findLesson, lessonNeighbors, lessonPosition } from '../domain/navigation.js';
 import { completeBlock, getDraft, lessonProgress, saveDraft } from '../domain/progress.js';
+import { renderCheckpoint } from './blocks/checkpoint.js';
 import { renderCode } from './blocks/code.js';
 import { renderDiagram } from './blocks/diagram.js';
 import { renderFill } from './blocks/fill.js';
@@ -10,7 +11,7 @@ import { renderText } from './blocks/text.js';
 import { h } from './dom.js';
 import { curriculum, loadLesson } from './lessons.js';
 
-const renderers = { text: renderText, diagram: renderDiagram, mcq: renderMcq, fill: renderFill, code: renderCode };
+const renderers = { text: renderText, diagram: renderDiagram, mcq: renderMcq, fill: renderFill, code: renderCode, checkpoint: renderCheckpoint };
 const storage = createProgressStorage();
 const root = document.querySelector('#lesson');
 const id = new URLSearchParams(location.search).get('id') ?? '';

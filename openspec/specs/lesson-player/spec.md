@@ -64,3 +64,18 @@ All interactive controls SHALL be operable by keyboard, have accessible names, a
 #### Scenario: Keyboard-only answering
 - **WHEN** a learner uses only the keyboard
 - **THEN** they can select and submit a multiple-choice option and hear or see the feedback
+
+### Requirement: Checkpoint blocks are self-reported
+A checkpoint block SHALL show the instructions, a command to run locally, and any files to copy into the learner's project with a copy button. The learner SHALL mark the checkpoint done themselves, and the done state SHALL persist across reloads.
+
+#### Scenario: Copy a file
+- **WHEN** the learner activates the copy button for a checkpoint file
+- **THEN** the file's contents are copied to the clipboard, or a message says the copy failed and the text can be selected manually
+
+#### Scenario: Report done
+- **WHEN** the learner activates "I've done this"
+- **THEN** the checkpoint is marked completed and announced, and the button reads "Done"
+
+#### Scenario: Already done on reload
+- **WHEN** a completed checkpoint is reopened
+- **THEN** it shows the completed state and the "Done" button is disabled
