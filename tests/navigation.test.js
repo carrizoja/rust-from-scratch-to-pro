@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { findLesson, lessonNeighbors, lessonPosition } from '../public/js/domain/navigation.js';
+import { findLesson, lessonNeighbors, lessonPosition } from '../src/domain/navigation.js';
 
 const curriculum = [
   { id: 'a', title: 'A', lessons: [{ id: 'one', title: 'One' }, { id: 'two', title: 'Two' }] },

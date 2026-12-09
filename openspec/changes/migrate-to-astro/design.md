@@ -40,7 +40,7 @@ PR 1 adds Astro with no pages of its own and moves the current course files (`in
 
 ### D2b. PR 2 bundles the current UI before anything is rewritten
 Files in `public/` are served as they are, so a browser page there can't import TypeScript. For the domain to become `.ts` (D4), the existing UI first has to go through Astro's bundler. PR 2 turns `index.html`, `lesson.html` and `dashboard.html` into `.astro` pages with the same markup. Their `<script>` tags import the existing `js/ui/` entry modules, moved to `src/legacy/` and bundled by Vite. `js/domain`, `js/adapters` and `content` move to `src/` unchanged. `loadLesson` switches from a URL-built `import()` to `import.meta.glob`, so Vite can bundle every lesson module. The import map for CodeMirror stays until PR 6.
-- The pages must keep their current addresses (`/`, `/lesson.html?id=`, `/dashboard.html`). Astro's default `build.format: 'directory'` turns `lesson.astro` into `/lesson/`, so PR 2 has to produce `lesson.html` and `dashboard.html` at those exact paths. It also has to keep `/lessons/<id>/` possible for PR 6: either `build.format: 'preserve'` (Astro 5) or a page named `lesson.html.astro`. Confirm which works with a quick check at the start of PR 2; it doesn't change the plan.
+- The pages must keep their current addresses (`/`, `/lesson.html?id=`, `/dashboard.html`). Astro's default `build.format: 'directory'` turns `lesson.astro` into `/lesson/`, so PR 2 has to produce `lesson.html` and `dashboard.html` at those exact paths. It also has to keep `/lessons/<id>/` possible for PR 6. **Confirmed (Astro 7.4, throwaway build):** set `build.format: 'preserve'`. Then `src/pages/lesson.astro` emits `/lesson.html`, `src/pages/dashboard.astro` emits `/dashboard.html`, `src/pages/index.astro` emits `/index.html`, and PR 6 uses `src/pages/lessons/[id]/index.astro` which emits `/lessons/<id>/index.html` (directory route). (`build.format: 'file'` also emits `lesson.html`/`dashboard.html`, but flattens `[id]/index.astro` to `/lessons/<id>.html`, so 'preserve' is the one that keeps the trailing-slash URL.)
 - *Alternative:* convert the domain to TypeScript last, after every page is rewritten. That's simpler for PR 2, but then PRs 4–6 build React components against untyped code, which works against the reason for doing TypeScript now.
 
 ### D3. `base` is `/rust-from-scratch-to-pro/`, links go through one helper
@@ -55,7 +55,7 @@ In PR 3, `src/domain/` and `src/adapters/` (moved there in PR 2) become `.ts`. T
 - *Alternative:* `tsx` or Vitest to run the tests. It adds a dependency that Node 22 makes unnecessary.
 
 ### D5. Lessons become a content collection, URLs `/lessons/<id>/`
-`src/pages/lessons/[id].astro` uses `getStaticPaths` over the curriculum, so each lesson gets its own static page. Lesson modules stay TypeScript data (not Markdown), because blocks are structured and scripts already consume them. The Markdown-lite renderer in `src/domain/markdown.ts` runs at build time for text blocks, and in islands only where it's needed.
+`src/pages/lessons/[id]/index.astro` uses `getStaticPaths` over the curriculum, so each lesson gets its own static page. Lesson modules stay TypeScript data (not Markdown), because blocks are structured and scripts already consume them. The Markdown-lite renderer in `src/domain/markdown.ts` runs at build time for text blocks, and in islands only where it's needed.
 - *Alternative:* MDX lessons. Nicer to author, but it means rewriting 7,800 lines of content and the three scripts that read it. That's out of scope.
 
 ### D6. Old addresses forward with a static stub
@@ -94,7 +94,7 @@ Each PR is checked before merge, and again live after deploy, on the course map,
 3. **PR 3, TypeScript core:** `src/domain`, `src/adapters`, scripts, tests and content to `.ts`, with `typecheck` in CI. No visible change.
 4. **PR 4, course map:** `src/pages/index.astro` rendered statically, with progress islands (D7).
 5. **PR 5, dashboard:** `src/pages/dashboard.astro`, dashboard island.
-6. **PR 6, lesson pages:** `src/pages/lessons/[id].astro`, block components, `404.astro`, the `lesson.html` forwarding stub, CodeMirror from npm.
+6. **PR 6, lesson pages:** `src/pages/lessons/[id]/index.astro`, block components, `404.astro`, the `lesson.html` forwarding stub, CodeMirror from npm.
 7. **PR 7, Tailwind and cleanup:** move every style to Tailwind, delete `css/` and `src/legacy/`, and update `README.md` and `docs/authoring-lessons.md`.
 
 Rollback at any step: revert that PR. Rolling back PR 1 also means switching the Pages source back.

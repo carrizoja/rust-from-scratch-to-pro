@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { diagrams } from '../public/js/ui/diagrams.js';
+import { diagrams } from '../src/legacy/diagrams.js';
 
 const viewBox = svg => svg.match(/viewBox="0 0 (\d+) (\d+)"/).slice(1).map(Number);
 const activeLabels = svg => [...svg.matchAll(/class="node is-active">.*?<text[^>]*>([^<]+)</gs)].map(match => match[1]);
