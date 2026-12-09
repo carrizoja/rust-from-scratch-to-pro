@@ -55,7 +55,7 @@ In PR 3, `src/domain/` and `src/adapters/` (moved there in PR 2) become `.ts`. T
 - *Alternative:* `tsx` or Vitest to run the tests. It adds a dependency that Node 22 makes unnecessary.
 
 ### D5. Lessons become a content collection, URLs `/lessons/<id>/`
-`src/pages/lessons/[id].astro` uses `getStaticPaths` over the curriculum, so each lesson gets its own static page. Lesson modules stay TypeScript data (not Markdown), because blocks are structured and scripts already consume them. The Markdown-lite renderer in `src/domain/markdown.ts` runs at build time for text blocks, and in islands only where it's needed.
+`src/pages/lessons/[id]/index.astro` uses `getStaticPaths` over the curriculum, so each lesson gets its own static page. Lesson modules stay TypeScript data (not Markdown), because blocks are structured and scripts already consume them. The Markdown-lite renderer in `src/domain/markdown.ts` runs at build time for text blocks, and in islands only where it's needed.
 - *Alternative:* MDX lessons. Nicer to author, but it means rewriting 7,800 lines of content and the three scripts that read it. That's out of scope.
 
 ### D6. Old addresses forward with a static stub
@@ -94,7 +94,7 @@ Each PR is checked before merge, and again live after deploy, on the course map,
 3. **PR 3, TypeScript core:** `src/domain`, `src/adapters`, scripts, tests and content to `.ts`, with `typecheck` in CI. No visible change.
 4. **PR 4, course map:** `src/pages/index.astro` rendered statically, with progress islands (D7).
 5. **PR 5, dashboard:** `src/pages/dashboard.astro`, dashboard island.
-6. **PR 6, lesson pages:** `src/pages/lessons/[id].astro`, block components, `404.astro`, the `lesson.html` forwarding stub, CodeMirror from npm.
+6. **PR 6, lesson pages:** `src/pages/lessons/[id]/index.astro`, block components, `404.astro`, the `lesson.html` forwarding stub, CodeMirror from npm.
 7. **PR 7, Tailwind and cleanup:** move every style to Tailwind, delete `css/` and `src/legacy/`, and update `README.md` and `docs/authoring-lessons.md`.
 
 Rollback at any step: revert that PR. Rolling back PR 1 also means switching the Pages source back.
