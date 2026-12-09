@@ -75,6 +75,7 @@ export default [
     lessons: [
       lesson('leave-the-browser', 'Leave the browser', 'Install Rust, start a Cargo project and make your first commit.'),
       lesson('model-and-commands', 'Model and commands', 'Describe tasks with structs and enums, and turn arguments into commands.'),
+      lesson('save-to-disk', 'Save to disk', 'Store tasks in a file and grow a custom error type that works with ?.'),
     ],
   },
 ];
