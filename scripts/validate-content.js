@@ -1,10 +1,10 @@
 import { readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { validateContent } from '../public/js/domain/content.js';
+import { validateContent } from '../src/domain/content.js';
 
 const [directory] = process.argv.slice(2);
-const root = directory ? pathToFileURL(resolve(directory) + '/') : new URL('../public/content/', import.meta.url);
+const root = directory ? pathToFileURL(resolve(directory) + '/') : new URL('../src/content/', import.meta.url);
 const lessonDirectory = new URL('lessons/', root);
 
 try {

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Rust from Scratch</title>
+  <meta name="description" content="A free, hands-on Rust course: thirty-nine short lessons with quizzes and code you run in the browser, and a capstone project you build on your own machine.">
+  <link rel="icon" href="./img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="./img/apple-touch-icon.png">
+  <link rel="preload" href="./fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/fonts.css">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/components.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner"><a class="wordmark" href="./index.html"><svg class="wordmark-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M3 29L4.5 24.5C5 22 6.5 20.5 8 19.5C7 14.5 8.5 10.8 11 8.6L14.8 11.6L12.6 7.4C17 4.2 22.5 3 27.5 4C23.5 5.5 19.5 8 17.5 12C17.3 13 17.6 14 18.5 14.2C22 14 26 12 29.5 8.5C29.5 16 25 23 17 25.5C14 26.5 11 26.5 9 26L7.5 30Z"/></svg>Rust from Scratch</a>
+      <nav class="masthead-nav" aria-label="Site"><a href="./dashboard.html">My progress</a></nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="course-intro" aria-labelledby="course-title">
+      <h1 id="course-title">Rust from Scratch</h1>
+      <p class="course-lede">Learn Rust one concept at a time.</p>
+      <div id="course-resume" class="course-resume"></div>
+    </section>
+    <div id="course-map" class="course-map"><p class="note">Loading the course…</p></div>
+    <section class="reset" aria-labelledby="reset-heading" hidden>
+      <h2 id="reset-heading">Start over</h2>
+      <p>Reset clears every completed question, exercise and saved code draft on this device.</p>
+      <button type="button" id="reset-progress" class="button button-danger-outline">Reset progress</button>
+      <p id="reset-status" role="status"></p>
+    </section>
+    <dialog id="reset-dialog" aria-labelledby="reset-dialog-title">
+      <h1 id="reset-dialog-title">Reset all progress?</h1>
+      <p>This clears all completed lessons and saved code drafts. It cannot be undone.</p>
+      <form method="dialog" class="dialog-actions">
+        <button value="cancel" class="button button-quiet" autofocus>Cancel</button>
+        <button value="reset" class="button button-danger">Reset progress</button>
+      </form>
+    </dialog>
+  </main>
+  <script>
+    import '../legacy/course-map.js';
+  </script>
+</body>
+</html>

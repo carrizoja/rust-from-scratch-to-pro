@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { checkFill, checkMcq } from '../public/js/domain/answers.js';
+import { checkFill, checkMcq } from '../src/domain/answers.js';
 
 const mcq = { options: [{ text: 'mut', correct: true }, { text: 'const', correct: false }] };
 const fill = { answers: [['run'], ['build', 'b']] };
