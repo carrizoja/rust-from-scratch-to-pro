@@ -92,3 +92,10 @@ The course SHALL ship Level 7 "Traits in depth", after Level 6, with lessons: As
 #### Scenario: Level 7 lessons are listed in order
 - **WHEN** the course map is shown
 - **THEN** Level 7 "Traits in depth" follows Level 6 and lists its lessons in the order above
+
+### Requirement: Level 8 curriculum content
+The course SHALL ship Level 8 "Capstone", after Level 7. Every capstone lesson SHALL include at least one graded multiple-choice or fill-in-the-blank block and SHALL end with a checkpoint block. The level grows one lesson at a time, starting with: Leave the browser. All content MUST be in English.
+
+#### Scenario: Level 8 lessons are listed in order
+- **WHEN** the course map is shown
+- **THEN** Level 8 "Capstone" follows Level 7 and lists its lessons in the order above

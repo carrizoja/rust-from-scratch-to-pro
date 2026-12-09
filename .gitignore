@@ -3,3 +3,6 @@
 .codegraph/
 .playwright-mcp/
 node_modules/
+
+# Capstone reference build output (never stage a cargo run inside a reference)
+capstone/reference/*/target/
