@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { mkdtemp, readFile } from 'node:fs/promises';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { findCargo, verifyCapstone } from '../scripts/verify-capstone.js';
 
-test('writes files from all earlier milestones before running cargo test', async () => {
+test('writes files from all earlier milestones before running cargo test', async t => {
   const milestones = [
     { number: 1, lessonId: 'leave-the-browser', files: [{ path: 'tests/m1.rs', contents: 'one' }], final: false },
     { number: 2, lessonId: 'model-and-commands', files: [{ path: 'tests/m2.rs', contents: 'two' }], final: false },
@@ -16,6 +16,7 @@ test('writes files from all earlier milestones before running cargo test', async
   const prepare = async number => {
     const dir = await mkdtemp(join(tmpdir(), 'capstone-test-'));
     dirs.push({ number, dir });
+    t.after(() => rm(dir, { recursive: true, force: true }));
     return dir;
   };
   assert.deepEqual(await verifyCapstone(milestones, { run, prepare }), { errors: [], milestones: 3 });
