@@ -77,6 +77,7 @@ export default [
       lesson('model-and-commands', 'Model and commands', 'Describe tasks with structs and enums, and turn arguments into commands.'),
       lesson('save-to-disk', 'Save to disk', 'Store tasks in a file and grow a custom error type that works with ?.'),
       lesson('organize-and-test', 'Organize and test', 'Split the project into modules and test it from the outside.'),
+      lesson('ship-it', 'Ship it', 'Polish the project, publish it on GitHub and make it your own.'),
     ],
   },
 ];
