@@ -149,3 +149,16 @@ test('progress report leaves out activity types the course does not use', () => 
   assert.deepEqual(report.kinds, [{ kind: 'quiz', completed: 0, total: 1 }]);
   assert.deepEqual(report.activities, { completed: 0, total: 1 });
 });
+
+test('checkpoints count as activities and appear in the progress report', () => {
+  const lesson = { id: 'ship', blocks: [{ type: 'mcq', key: 'q' }, { type: 'checkpoint', key: 'done' }] };
+  const curriculum = [{ id: 'capstone', title: 'Capstone', lessons: [{ id: 'ship', title: 'Ship' }] }];
+  const fresh = { version: 1, completedBlocks: {}, drafts: {} };
+  const mcqDone = completeBlock(fresh, 'ship#q');
+  assert.deepEqual(lessonProgress(lesson, mcqDone), { completed: 1, total: 2 });
+  assert.equal(isLessonComplete(lesson, mcqDone), false);
+  const allDone = completeBlock(mcqDone, 'ship#done');
+  assert.equal(isLessonComplete(lesson, allDone), true);
+  const kinds = progressReport(curriculum, [lesson], allDone).kinds;
+  assert.deepEqual(kinds[kinds.length - 1], { kind: 'checkpoint', completed: 1, total: 1 });
+});

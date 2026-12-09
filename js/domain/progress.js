@@ -69,7 +69,7 @@ export function lessonStatuses(curriculum, lessons, state) {
   return statuses;
 }
 
-const KIND_ORDER = ['quiz', 'fill', 'code', 'fix-error'];
+const KIND_ORDER = ['quiz', 'fill', 'code', 'fix-error', 'checkpoint'];
 
 // Everything the learner dashboard shows, read from saved progress: lessons and activities
 // completed overall, per activity type (only types the course uses), per level and per lesson.

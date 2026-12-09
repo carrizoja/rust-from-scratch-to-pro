@@ -1,5 +1,5 @@
 export const blockId = (lessonId, block) => `${lessonId}#${block.key}`;
-export const isActivity = ({ type }) => ['mcq', 'fill', 'code'].includes(type);
+export const isActivity = ({ type }) => ['mcq', 'fill', 'code', 'checkpoint'].includes(type);
 
 const nonempty = value => typeof value === 'string' && value.trim().length > 0;
 const stableId = value => typeof value === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
@@ -10,6 +10,7 @@ const fields = {
   mcq: ['prompt', 'explanation'],
   fill: ['prompt', 'explanation'],
   code: ['instructions', 'starter', 'tests', 'solution'],
+  checkpoint: ['instructions', 'command'],
 };
 
 function validateBlocks(lesson, errors) {
@@ -53,6 +54,13 @@ function validateBlocks(lesson, errors) {
     if (block.type === 'code' && block.kind !== undefined && block.kind !== 'fix-error') {
       report('Unsupported code exercise kind');
     }
+    if (block.type === 'checkpoint' && block.files !== undefined) {
+      const files = block.files;
+      const wellFormed = Array.isArray(files) && files.every(file =>
+        file && nonempty(file.path) && !file.path.startsWith('/') &&
+        !file.path.split('/').includes('..') && nonempty(file.contents));
+      if (!wellFormed) report('Expected files with a relative path and contents');
+    }
   }
 }
 
@@ -62,6 +70,9 @@ export function exerciseHeading(block) {
   if (block.type === 'mcq') return { kind: 'quiz', label: 'Quiz', detail: null };
   if (block.type === 'fill') {
     return { kind: 'fill', label: block.answers.length > 1 ? 'Fill in the blanks' : 'Fill in the blank', detail: null };
+  }
+  if (block.type === 'checkpoint') {
+    return { kind: 'checkpoint', label: 'Checkpoint', detail: null };
   }
   if (block.kind === 'fix-error') {
     const code = String(block.instructions).match(/error\[(E\d{4})\]/);
