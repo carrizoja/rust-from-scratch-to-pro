@@ -15,8 +15,11 @@ Every block needs a `type` and a unique, stable `key` within its lesson. Use low
 | `mcq` | `prompt`, `explanation`, and at least two `options` of shape `{ text, correct }`. Exactly one option has `correct: true`. |
 | `fill` | `prompt` with one or more `{{blank}}` markers, `answers` (one list of accepted strings per marker, in order), and `explanation`. Keep each `{{blank}}` outside backticks: the prompt is split at every marker, so a blank inside inline code breaks the code formatting. |
 | `code` | `instructions`, `starter`, `tests`, `solution`, and optional `kind: 'fix-error'`. |
+| `checkpoint` | `instructions` (Markdown-lite), `command` (what to run locally), and optional `files`: a list of `{ path, contents }` to copy into the learner's project. |
 
 For `fix-error`, write a starter with an intentional compiler error. The reference solution must compile and pass every hidden test. Store Rust test functions in `tests`, not a test module wrapper. Content validation checks fields, not Rust compilation or grading.
+
+For `checkpoint`, `instructions` and `command` must be non-empty. Each `files` entry needs a non-empty, relative `path` (no leading `/` and no `..` segment) and non-empty `contents`. A checkpoint counts as an activity and is completed when the learner reports it done; it has no undo beyond the global reset.
 
 ## Example
 

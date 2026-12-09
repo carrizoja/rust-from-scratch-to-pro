@@ -5,11 +5,15 @@ Tracks which questions, exercises, and lessons a learner has completed, keeps th
 
 ## Requirements
 ### Requirement: Block completion is recorded
-The system SHALL record a question block as completed when it is answered correctly, and a code exercise block as completed when it passes grading.
+The system SHALL record a question block as completed when it is answered correctly, a code exercise block as completed when it passes grading, and a checkpoint block as completed when the learner reports it done.
 
 #### Scenario: Exercise passes
 - **WHEN** a code exercise passes its hidden tests
 - **THEN** that exercise is recorded as completed
+
+#### Scenario: Learner reports a checkpoint done
+- **WHEN** the learner reports a checkpoint done
+- **THEN** the checkpoint is recorded as completed
 
 ### Requirement: Lesson completion is derived from its blocks
 A lesson SHALL be completed when all of its question and code exercise blocks are completed.

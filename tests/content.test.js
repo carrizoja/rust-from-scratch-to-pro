@@ -56,6 +56,8 @@ test('exerciseHeading names each activity type and pulls the compiler error code
     { kind: 'fix-error', label: 'Fix the compiler error', detail: 'E0382' });
   assert.deepEqual(exerciseHeading({ type: 'code', kind: 'fix-error', instructions: 'It does not compile.' }),
     { kind: 'fix-error', label: 'Fix the compiler error', detail: null });
+  assert.deepEqual(exerciseHeading({ type: 'checkpoint' }),
+    { kind: 'checkpoint', label: 'Checkpoint', detail: null });
 });
 
 test('fill prompts close every inline code span, and blanks may sit inside one', () => {
@@ -77,4 +79,32 @@ test('activityNames numbers repeated activity names so each section label is uni
   ];
   assert.deepEqual(activityNames(blocks),
     [null, 'Quiz 1', 'Fill in the blank', 'Quiz 2', 'Fix the compiler error E0382', 'Code exercise']);
+});
+
+test('checkpoint blocks need instructions, a command and well-formed files', () => {
+  const base = { type: 'checkpoint', key: 'cp', instructions: 'Do the thing.', command: 'cargo test' };
+  assert.deepEqual(validateContent(curriculum, [lesson([base])]), []);
+  assert.deepEqual(validateContent(curriculum,
+    [lesson([{ ...base, files: [{ path: 'tests/m.rs', contents: 'fn main() {}' }] }])]), []);
+  assert.match(validateContent(curriculum, [lesson([{ ...base, instructions: '' }])]).join(),
+    /Expected nonempty instructions/);
+  assert.match(validateContent(curriculum, [lesson([{ ...base, command: '' }])]).join(),
+    /Expected nonempty command/);
+  for (const files of [
+    'nope',
+    [{ path: '', contents: 'x' }],
+    [{ path: '/tmp/x.rs', contents: 'x' }],
+    [{ path: '../x.rs', contents: 'x' }],
+    [{ path: 'x.rs', contents: '' }],
+  ]) {
+    assert.match(validateContent(curriculum, [lesson([{ ...base, files }])]).join(),
+      /Expected files with a relative path and contents/);
+  }
+});
+
+test('activityNames numbers checkpoints so each checkpoint section label is unique', () => {
+  assert.deepEqual(activityNames([
+    { type: 'checkpoint', key: 'a' },
+    { type: 'checkpoint', key: 'b' },
+  ]), ['Checkpoint 1', 'Checkpoint 2']);
 });

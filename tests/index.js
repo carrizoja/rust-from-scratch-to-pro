@@ -9,3 +9,4 @@ import './playground-client.test.js';
 import './hidden-tests.test.js';
 import './verify-solutions.test.js';
 import './diagrams.test.js';
+import './verify-capstone.test.js';

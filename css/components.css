@@ -246,6 +246,12 @@ dialog::backdrop { overflow: hidden; overscroll-behavior: contain; background: r
 .feedback.is-incorrect .feedback-result strong { color: var(--danger); }
 .completed-badge { display: inline-flex; align-items: center; gap: 0.3rem; margin: 0 0 0 auto; color: var(--success); font-size: var(--text-small); font-weight: 700; }
 .completed-badge .icon { inline-size: 16px; block-size: 16px; stroke-width: 2.25; }
+.checkpoint-file { margin: 1.25rem 0 0; }
+.checkpoint-file figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.4rem 0.75rem; margin-block-end: 0.4rem; }
+.checkpoint-file figcaption code { font-weight: 700; }
+.checkpoint-file pre, .checkpoint-command { overflow: auto; max-height: 24rem; margin-block-start: 0; padding: 1rem; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); font-size: 0.875rem; line-height: 1.55; white-space: pre-wrap; }
+.checkpoint-command { margin-block-start: 1.25rem; }
+.block-checkpoint .button { margin-block-start: 1.25rem; }
 .block-diagram {
   display: grid; gap: 1rem; margin: 0; padding: 1.5rem 1.25rem 1.25rem;
   background: var(--surface); border: 1px solid var(--line); border-radius: 10px;

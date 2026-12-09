@@ -70,4 +70,11 @@ export default [
       lesson('unsafe-rust', 'Unsafe Rust', 'Use raw pointers inside unsafe blocks and wrap them in safe functions.'),
     ],
   },
+  {
+    id: 'capstone', title: 'Capstone', description: 'Leave the browser and build a task tracker you can put on GitHub.',
+    lessons: [
+      lesson('leave-the-browser', 'Leave the browser', 'Install Rust, start a Cargo project and make your first commit.'),
+      lesson('model-and-commands', 'Model and commands', 'Describe tasks with structs and enums, and turn arguments into commands.'),
+    ],
+  },
 ];

@@ -16,7 +16,7 @@ The course SHALL organize content into ordered levels, each containing ordered l
 - **THEN** content validation fails and reports the duplicated identifier
 
 ### Requirement: Lessons are composed of typed content blocks
-Each lesson SHALL be defined as data consisting of an ordered list of content blocks. Supported block types MUST be: text, diagram, multiple-choice, fill-in-the-blank, and code exercise.
+Each lesson SHALL be defined as data consisting of an ordered list of content blocks. Supported block types MUST be: text, diagram, multiple-choice, fill-in-the-blank, code exercise, and checkpoint.
 
 #### Scenario: Unsupported block type
 - **WHEN** a lesson contains a block with an unknown type
@@ -39,6 +39,13 @@ Code exercise blocks SHALL define instructions, starter code, and hidden grading
 #### Scenario: Fix-the-error starter fails to compile
 - **WHEN** the starter code of a "fix the compiler error" challenge is compiled
 - **THEN** compilation fails with at least one compiler error
+
+### Requirement: Checkpoint blocks give the files and command for a local milestone
+A checkpoint block SHALL define non-empty instructions, a command to run locally, and MAY define a list of files to copy into the learner's project. Each file SHALL have a non-empty, relative path and non-empty contents.
+
+#### Scenario: Learner reports a checkpoint done
+- **WHEN** the learner completes the local work described by a checkpoint and reports it done
+- **THEN** the checkpoint is recorded as completed
 
 ### Requirement: MVP curriculum content
 The MVP SHALL ship Level 1 "Beginner" with lessons: Hello Cargo & Rust; Variables & mutability; Scalar & compound types; Functions & expressions; Control flow; String basics. It SHALL ship Level 2 "Core" with lessons: Ownership & moves; Borrowing & references; Slices; Structs & methods; Enums & Option; match & if let. All content MUST be in English.
@@ -85,3 +92,10 @@ The course SHALL ship Level 7 "Traits in depth", after Level 6, with lessons: As
 #### Scenario: Level 7 lessons are listed in order
 - **WHEN** the course map is shown
 - **THEN** Level 7 "Traits in depth" follows Level 6 and lists its lessons in the order above
+
+### Requirement: Level 8 curriculum content
+The course SHALL ship Level 8 "Capstone", after Level 7. Every capstone lesson SHALL include at least one graded multiple-choice or fill-in-the-blank block and SHALL end with a checkpoint block. The level grows one lesson at a time, starting with: Leave the browser; Model and commands. All content MUST be in English.
+
+#### Scenario: Level 8 lessons are listed in order
+- **WHEN** the course map is shown
+- **THEN** Level 8 "Capstone" follows Level 7 and lists its lessons in the order above

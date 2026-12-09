@@ -4,7 +4,7 @@ import { h } from './dom.js';
 import { icon } from './icons.js';
 import { curriculum, loadAvailableLessons } from './lessons.js';
 
-const KIND_LABELS = { quiz: 'Quizzes', fill: 'Fill in the blanks', code: 'Code exercises', 'fix-error': 'Compiler error fixes' };
+const KIND_LABELS = { quiz: 'Quizzes', fill: 'Fill in the blanks', code: 'Code exercises', 'fix-error': 'Compiler error fixes', checkpoint: 'Checkpoints' };
 const STATUS_TEXT = { done: 'Completed', next: 'Up next', todo: 'Not started' };
 
 const lessonUrl = id => `./lesson.html?id=${encodeURIComponent(id)}`;

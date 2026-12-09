@@ -7,6 +7,7 @@ const paths = {
   fill: '<path d="M3.5 15.5h4"/><path d="M12.6 4.4l3 3L8 15H5v-3z"/>',
   code: '<path d="M7 6l-4 4 4 4M13 6l4 4-4 4"/>',
   'fix-error': '<path d="M10 3.2l7.3 12.8H2.7z"/><path d="M10 8.2v3.4M10 14v.1"/>',
+  checkpoint: '<path d="M5.5 3.5v13"/><path d="M5.5 4.5h8l-2.25 2.75 2.25 2.75h-8z"/>',
 };
 
 export const icon = name =>
