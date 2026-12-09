@@ -16,7 +16,7 @@ fn modules_expose_the_api() {
     assert_eq!(id, 1);
     let command = tasks::cli::parse_command(&["add".to_string(), "milk".to_string()]);
     assert!(command.is_ok());
-    let path = std::env::temp_dir().join("tasks-m4-api.txt");
+    let path = std::env::temp_dir().join(format!("tasks-m4-{}-api.txt", std::process::id()));
     tasks::storage::save(&list, &path).unwrap();
     let _loaded: tasks::model::TaskList = tasks::storage::load(&path).unwrap();
     let _: tasks::error::TaskError = tasks::error::TaskError::MissingArgument;

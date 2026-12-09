@@ -96,6 +96,8 @@ export default {
         '- Read the data file from a `TASKS_FILE` environment variable instead of always `tasks.txt`.',
         '',
         'Pick one you care about and build it. The tests you already have are a safety net while you do.',
+        '',
+        'Some of these change the model. If you add a field to `Task`, for example a due date, the milestone 2 tests that build a `Task { id, title, status }` stop compiling. That is expected: the tests describe the old spec. Update them to the new one in the same commit, the way you would on a team when a spec changes.',
       ),
     },
     {
@@ -117,9 +119,9 @@ export default {
     {
       type: 'checkpoint', key: 'ship-milestone',
       instructions: md(
-        'Your final milestone: the project is polished and public. Confirm the README is in place, the repository is pushed to GitHub, and the code is clean by running the command below. When it passes, you are done — the capstone, and the course.',
+        'Your final milestone: the project is polished and public. Confirm the README is in place, the repository is pushed to GitHub, and the code is clean by running the three commands below, one at a time. Each one must pass. When they do, you are done — the capstone, and the course.',
       ),
-      command: 'cargo fmt --check && cargo clippy -- -D warnings && cargo test',
+      command: 'cargo fmt --check\ncargo clippy -- -D warnings\ncargo test',
     },
   ],
 };
