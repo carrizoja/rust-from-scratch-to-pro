@@ -10,3 +10,4 @@ import './hidden-tests.test.js';
 import './verify-solutions.test.js';
 import './diagrams.test.js';
 import './verify-capstone.test.js';
+import './lessons.test.js';
