@@ -4,13 +4,15 @@ Rust from Scratch is an interactive, browser-based course for learning Rust fund
 
 ## Run locally
 
-The site uses JavaScript modules, so serve it over HTTP from the repository root:
+The site is built with Astro:
 
 ```sh
-python3 -m http.server 4173
+npm install
+npm run build
+npm run preview
 ```
 
-Open <http://localhost:4173/index.html>. CodeMirror and the Run/Check actions require an internet connection; the lesson text and questions remain usable when the Rust Playground is unavailable.
+`npm run preview` prints the address it serves; the course lives under `/rust-from-scratch-to-pro/`. CodeMirror and the Run/Check actions require an internet connection; the lesson text and questions remain usable when the Rust Playground is unavailable.
 
 ## Verify the course
 
@@ -28,11 +30,14 @@ npm run verify:capstone
 
 ## Deploy with GitHub Pages
 
-The course is a static site and needs no build step:
+The site is built and deployed by GitHub Actions (`.github/workflows/deploy.yml`):
 
-1. Push the site files to the repository's default branch.
-2. In the GitHub repository, open **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select the default branch and the **`/ (root)`** folder, then save.
+1. A push to `main` runs the checks (`npm ci`, `npm test`, `npm run validate`), then builds the site with `npm run build`.
+2. The workflow uploads the `dist/` folder and deploys it to GitHub Pages. A deploy only publishes a build whose tests and content validation passed.
+3. Once, after this change first merges, set **Settings → Pages → Build and deployment** to **GitHub Actions**.
 
-GitHub Pages will publish `index.html` directly from the repository root.
+Only the built course is published; repository internals (`openspec/`, `docs/`, `tests/`, `scripts/`, `capstone/`) are not reachable on the site.
+
+### Rollback
+
+To roll back the deploy change, revert the migration PR (which restores the course files to the repository root) and set **Settings → Pages → Build and deployment** back to **Deploy from a branch** with the `/ (root)` folder.
