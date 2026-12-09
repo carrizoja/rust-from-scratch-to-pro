@@ -18,11 +18,13 @@ Open <http://localhost:4173/index.html>. CodeMirror and the Run/Check actions re
 npm test
 npm run validate
 npm run verify:solutions
+npm run verify:capstone
 ```
 
 - `npm test` runs the domain and adapter tests.
 - `npm run validate` validates the curriculum and every lesson module.
 - `npm run verify:solutions` sends each reference solution to the Rust Playground and verifies that fix-error starters fail to compile.
+- `npm run verify:capstone` compiles each capstone milestone's checkpoint tests against its reference project and runs `cargo test`. It needs Rust installed (found via `CARGO`, `PATH`, or `~/.cargo/bin/cargo`).
 
 ## Deploy with GitHub Pages
 
