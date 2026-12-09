@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { renderInline, renderMarkdown } from '../js/domain/markdown.js';
+import { renderInline, renderMarkdown } from '../public/js/domain/markdown.js';
 
 test('raw HTML is escaped instead of injected', () => {
   assert.equal(renderMarkdown('<img src=x onerror="alert(1)"> & <script>x</script>'),

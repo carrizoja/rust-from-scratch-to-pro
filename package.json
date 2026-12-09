@@ -6,6 +6,11 @@
     "test": "node --test tests/",
     "validate": "node scripts/validate-content.js",
     "verify:solutions": "node scripts/verify-solutions.js",
-    "verify:capstone": "node scripts/verify-capstone.js"
+    "verify:capstone": "node scripts/verify-capstone.js",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^7.4.1"
   }
 }

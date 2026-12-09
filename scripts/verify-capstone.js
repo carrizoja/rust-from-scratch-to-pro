@@ -60,10 +60,10 @@ export async function verifyCapstone(milestones, { run, prepare }) {
 }
 
 async function loadMilestones() {
-  const curriculum = (await import(new URL('../content/curriculum.js', import.meta.url))).default;
+  const curriculum = (await import(new URL('../public/content/curriculum.js', import.meta.url))).default;
   const capstone = curriculum.find(level => level.id === 'capstone');
   if (!capstone) return [];
-  const lessonDirectory = new URL('../content/lessons/', import.meta.url);
+  const lessonDirectory = new URL('../public/content/lessons/', import.meta.url);
   const milestones = [];
   for (const [index, entry] of capstone.lessons.entries()) {
     const lesson = (await import(new URL(encodeURIComponent(entry.id + '.js'), lessonDirectory))).default;

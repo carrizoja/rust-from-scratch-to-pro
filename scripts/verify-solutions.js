@@ -1,7 +1,7 @@
 import { readdir } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
-import { execute } from '../js/adapters/playground-client.js';
-import { composeHiddenTests } from '../js/domain/hidden-tests.js';
+import { execute } from '../public/js/adapters/playground-client.js';
+import { composeHiddenTests } from '../public/js/domain/hidden-tests.js';
 
 const containsCompilerDiagnostic = stderr =>
   /^error(?:\[E\d{4}\])?:/m.test(stderr) && /(?:could not compile|aborting due to)/.test(stderr);
@@ -29,7 +29,7 @@ export async function verifyLessons(lessons, executeFn = execute) {
 }
 
 async function loadLessons() {
-  const directory = new URL('../content/lessons/', import.meta.url);
+  const directory = new URL('../public/content/lessons/', import.meta.url);
   const files = (await readdir(directory)).filter(file => file.endsWith('.js')).sort();
   return Promise.all(files.map(async file => (await import(new URL(encodeURIComponent(file), directory))).default));
 }
