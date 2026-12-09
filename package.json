@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/",
+    "typecheck": "tsc --noEmit",
     "validate": "node scripts/validate-content.js",
     "verify:solutions": "node scripts/verify-solutions.js",
     "verify:capstone": "node scripts/verify-capstone.js",
@@ -12,5 +13,9 @@
   },
   "dependencies": {
     "astro": "^7.4.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
   }
 }
