@@ -14,7 +14,7 @@ Every group is one PR, deployed and checked live before the next one starts (des
 - [x] 2.1 Confirm how Astro emits `lesson.html` and `dashboard.html` at those exact paths while keeping directory-style routes possible for `/lessons/<id>/` (design D2b). Record the answer in design.md. Verify: a throwaway build shows the three expected output paths.
 - [x] 2.2 Move `js/domain`, `js/adapters` and `content` to `src/`, and `js/ui` to `src/legacy/`, unchanged. Turn the three HTML pages into `.astro` pages with identical markup, whose scripts import the legacy entry modules. Keep the CodeMirror import map. Verify: the built HTML of each page differs from PR 1's only in script and style tags; the existing checks pass.
 - [x] 2.3 Replace the URL-built `import()` in `loadLesson` with `import.meta.glob` over `src/content/lessons/`, keeping `loadLesson(id)` and `loadAvailableLessons()` as they are. Add a test that every curriculum lesson resolves to a module and an unknown id resolves to none. Verify: the test, plus every lesson opening in `astro preview` with no "Lesson not found".
-- [ ] 2.4 Baseline check on preview and live. Also check that `lesson.html?id=ownership-moves` and `dashboard.html` still work at their old addresses.
+- [x] 2.4 Baseline check on preview and live. Also check that `lesson.html?id=ownership-moves` and `dashboard.html` still work at their old addresses.
 
 ## 3. TypeScript core (PR 3)
 
