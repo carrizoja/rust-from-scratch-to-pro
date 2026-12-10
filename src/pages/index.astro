@@ -1,13 +1,17 @@
 ---
 import curriculum from '../content/curriculum.ts';
-import { withBase } from '../lib/with-base.ts';
+import LessonItem from '../components/LessonItem.tsx';
+import LevelCount from '../components/LevelCount.tsx';
+import LevelBar from '../components/LevelBar.tsx';
+import Resume from '../components/Resume.tsx';
+import ResetProgress from '../components/ResetProgress.tsx';
 
 // Static rendering of the course map (task 4.2, design D7): levels, lessons,
 // links and "0 / N" summaries with every completion indicator at its final
 // size in the neutral not-started state, so the map is complete with scripts
 // disabled. Numbering is global across levels (1-39), as the legacy script
-// renders it; that script still replaces this markup on load until task 4.4,
-// and the task 4.3 islands then own the progress text.
+// rendered it. The task 4.3 islands own all progress-dependent text now; the
+// legacy course-map script is retired here (its file is deleted in task 4.4).
 let number = 0;
 const levels = curriculum.map((level) => {
   const start = number + 1;
@@ -42,49 +46,26 @@ const levels = curriculum.map((level) => {
     <section class="course-intro" aria-labelledby="course-title">
       <h1 id="course-title">Rust from Scratch</h1>
       <p class="course-lede">Learn Rust one concept at a time.</p>
-      <div id="course-resume" class="course-resume"></div>
+      <div id="course-resume" class="course-resume"><Resume client:load /></div>
     </section>
     <div id="course-map" class="course-map">
       {levels.map((level, index) => (
         <section class="level" aria-labelledby={`level-${level.id}`}>
           <header class="level-header">
             <h2 id={`level-${level.id}`}>Level {index + 1}: {level.title}</h2>
-            <p class="level-count"><span class="visually-hidden">Completed lessons: </span>0 / {level.lessons.length}</p>
+            <LevelCount client:load levelId={level.id} total={level.lessons.length} />
           </header>
-          <div class="level-bar" aria-hidden="true" style="--done: 0"></div>
+          <LevelBar client:load levelId={level.id} />
           <p class="level-description">{level.description}</p>
           <ol class="lesson-list" start={level.start}>
             {level.lessons.map((entry) => (
-              <li class="lesson-item is-todo">
-                <span class="lesson-marker" aria-hidden="true">{entry.number}</span>
-                <div class="lesson-body">
-                  <a href={withBase(`/lesson.html?id=${entry.id}`)}><span class="visually-hidden">Lesson {entry.number}: </span>{entry.title}</a>
-                  <p class="lesson-description">{entry.description}</p>
-                </div>
-                <span class="lesson-status visually-hidden">Not started</span>
-              </li>
+              <LessonItem client:load number={entry.number} id={entry.id} title={entry.title} description={entry.description} />
             ))}
           </ol>
         </section>
       ))}
     </div>
-    <section class="reset" aria-labelledby="reset-heading" hidden>
-      <h2 id="reset-heading">Start over</h2>
-      <p>Reset clears every completed question, exercise and saved code draft on this device.</p>
-      <button type="button" id="reset-progress" class="button button-danger-outline">Reset progress</button>
-      <p id="reset-status" role="status"></p>
-    </section>
-    <dialog id="reset-dialog" aria-labelledby="reset-dialog-title">
-      <h1 id="reset-dialog-title">Reset all progress?</h1>
-      <p>This clears all completed lessons and saved code drafts. It cannot be undone.</p>
-      <form method="dialog" class="dialog-actions">
-        <button value="cancel" class="button button-quiet" autofocus>Cancel</button>
-        <button value="reset" class="button button-danger">Reset progress</button>
-      </form>
-    </dialog>
+    <ResetProgress client:load />
   </main>
-  <script>
-    import '../legacy/course-map.js';
-  </script>
 </body>
 </html>
