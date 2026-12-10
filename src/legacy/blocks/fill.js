@@ -1,5 +1,5 @@
-import { checkFill } from '../../domain/answers.js';
-import { renderInline } from '../../domain/markdown.js';
+import { checkFill } from '../../domain/answers.ts';
+import { renderInline } from '../../domain/markdown.ts';
 import { h, uniqueId } from '../dom.js';
 import { blockHeader, completedBadge, createFeedback } from './feedback.js';
 

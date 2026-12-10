@@ -1,8 +1,8 @@
 # Author a lesson
 
-1. Define its stable ID, title, and description in `content/curriculum.js`. Array order determines the course order.
-2. Save the default export as `content/lessons/<id>.js`. Match the ID to the filename and remove the planned flag (or set it to false) so validation requires the module.
-3. Run `npm run validate`. The validator checks every existing module and reports block positions starting at 1. An omitted module is allowed only for an entry explicitly marked `planned: true`.
+1. Define its stable ID, title, and description in `content/curriculum.ts`. Array order determines the course order.
+2. Save the default export as `content/lessons/<id>.ts`. Match the ID to the filename and remove the planned flag (or set it to false) so validation requires the module. Import `Lesson` from `../../domain/types.ts` and end the default export with `satisfies Lesson` so `npm run typecheck` catches missing or mistyped block fields.
+3. Run `npm run validate` and `npm run typecheck`. The validator checks every existing module and reports block positions starting at 1. An omitted module is allowed only for an entry explicitly marked `planned: true`.
 
 ## Block fields
 
@@ -23,7 +23,9 @@ For `checkpoint`, `instructions` and `command` must be non-empty. Each `files` e
 
 ## Example
 
-```js
+```ts
+import type { Lesson } from '../../domain/types.ts';
+
 export default {
   id: 'fix-mutability',
   title: 'Fix an immutable binding',
@@ -43,5 +45,5 @@ export default {
       solution: 'fn count() -> i32 { let mut n = 1; n += 1; n }\nfn main() {}',
     },
   ],
-};
+} satisfies Lesson;
 ```

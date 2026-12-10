@@ -1,4 +1,4 @@
-import { renderInline } from '../../domain/markdown.js';
+import { renderInline } from '../../domain/markdown.ts';
 import { h, uniqueId } from '../dom.js';
 import { diagrams } from '../diagrams.js';
 

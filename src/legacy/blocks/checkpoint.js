@@ -1,4 +1,4 @@
-import { renderMarkdown } from '../../domain/markdown.js';
+import { renderMarkdown } from '../../domain/markdown.ts';
 import { h, uniqueId } from '../dom.js';
 import { blockHeader, completedBadge, createFeedback } from './feedback.js';
 
