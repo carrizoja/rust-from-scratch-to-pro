@@ -26,7 +26,7 @@ Every group is one PR, deployed and checked live before the next one starts (des
 
 ## 4. Course map (PR 4)
 
-- [ ] 4.1 Add `@astrojs/react`, `react` and `react-dom`, and a `withBase(path)` helper used for every internal link and asset (design D3), with a unit test for paths with and without a leading slash. Verify: the test passes.
+- [x] 4.1 Add `@astrojs/react`, `react` and `react-dom`, and a `withBase(path)` helper used for every internal link and asset (design D3), with a unit test for paths with and without a leading slash. Verify: the test passes. (`src/lib/with-base.ts` reads `import.meta.env.BASE_URL` by default, explicit base in tests; `@types/react`/`@types/react-dom` added as devDependencies for the `.tsx` islands ahead.)
 - [ ] 4.2 Render `src/pages/index.astro` statically from the curriculum: levels, lessons, links and the "N / M" summaries, with every completion indicator at its final size in a neutral state (design D7), reusing the existing `css/` class names. Verify: with scripts disabled, the map lists all 8 levels and 39 lessons with working links (spec: "Lesson content is readable before scripts run").
 - [ ] 4.3 Add the progress islands (`.tsx`, `client:load`) that read saved progress through the existing storage adapter and update only the indicator text and icon. Verify: unit tests for the status-to-label mapping; in the browser, a learner with saved progress sees the right statuses, and Lighthouse on the map with stored progress reports a layout shift of 0.01 or less (spec: "Saved progress appears without layout shift").
 - [ ] 4.4 Remove the legacy course-map script. Baseline check on preview and live.
