@@ -1,13 +1,22 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createProgressStorage, STORAGE_KEY } from '../src/adapters/storage.ts';
+import type { StorageLike } from '../src/adapters/storage.ts';
 import { completeBlock, getDraft, isLessonComplete, lessonProgress, lessonStatuses, nextLesson, progressReport, saveDraft, summarize, resetProgress } from '../src/domain/progress.ts';
+import type { ProgressState } from '../src/domain/progress.ts';
+import type { Curriculum, Lesson } from '../src/domain/types.ts';
 
-const exercise = { id: 'practice', blocks: [{ type: 'text', key: 'intro' }, { type: 'mcq', key: 'question' }, { type: 'code', key: 'exercise' }] };
-const backing = () => {
-  const values = new Map();
-  return { getItem: k => values.get(k), setItem: (k, v) => values.set(k, v), removeItem: k => values.delete(k) };
+const exercise = { id: 'practice', blocks: [{ type: 'text', key: 'intro' }, { type: 'mcq', key: 'question' }, { type: 'code', key: 'exercise' }] } as unknown as Lesson;
+const backing = (): StorageLike => {
+  const values = new Map<string, string>();
+  return {
+    getItem: k => values.get(k) ?? null,
+    setItem: (k, v) => { values.set(k, v); },
+    removeItem: k => { values.delete(k); },
+  };
 };
+const emptyState = (): ProgressState => ({ version: 1, completedBlocks: {}, drafts: {} });
+const lesson = (id: string): Lesson => ({ id, blocks: [{ type: 'mcq', key: 'q' }] } as unknown as Lesson);
 
 test('question and passing exercise complete the lesson only after the last activity', () => {
   const storage = createProgressStorage(backing());
@@ -24,7 +33,7 @@ test('reload restores completion and per-exercise drafts, including empty code',
   let state = completeBlock(completeBlock(storage.load(), 'practice#question'), 'practice#exercise');
   state = saveDraft(saveDraft(state, 'practice#exercise', 'fn main() {}'), 'other#exercise', '');
   storage.save(state);
-  assert.equal(JSON.parse(data.getItem(STORAGE_KEY)).version, 1);
+  assert.equal(JSON.parse(data.getItem(STORAGE_KEY)!).version, 1);
   const reloaded = createProgressStorage(data).load();
   assert.equal(isLessonComplete(exercise, reloaded), true);
   assert.equal(getDraft(reloaded, 'practice#exercise'), 'fn main() {}');
@@ -32,8 +41,8 @@ test('reload restores completion and per-exercise drafts, including empty code',
 });
 
 test('summary counts three of six and includes an unshipped lesson in the total', () => {
-  const lessons = Array.from({ length: 6 }, (_, id) => ({ id: String(id), blocks: [{ type: 'code', key: 'run' }] }));
-  const curriculum = [{ id: 'beginner', lessons }, { id: 'core', lessons: [{ id: 'planned' }] }];
+  const lessons = Array.from({ length: 6 }, (_, id) => ({ id: String(id), blocks: [{ type: 'code', key: 'run' }] } as unknown as Lesson));
+  const curriculum = [{ id: 'beginner', lessons }, { id: 'core', lessons: [{ id: 'planned' }] }] as unknown as Curriculum;
   let state = createProgressStorage(null).load();
   for (const id of [0, 1, 2]) state = completeBlock(state, id + '#run');
   assert.deepEqual(summarize(curriculum, lessons, state), {
@@ -52,7 +61,7 @@ test('cancelled reset changes nothing; confirmed reset clears both maps without 
   assert.deepEqual(storage.load(), before);
   assert.equal(resetProgress(storage, true), true);
   assert.deepEqual(createProgressStorage(data).load(), { version: 1, drafts: {}, completedBlocks: {} });
-  assert.equal(data.getItem(STORAGE_KEY), undefined);
+  assert.equal(data.getItem(STORAGE_KEY), null);
   assert.equal(data.getItem('unrelated'), 'keep');
 });
 
@@ -71,13 +80,12 @@ test('corrupt or unavailable storage starts empty and allows in-memory updates',
 });
 
 test('nextLesson returns the first incomplete lesson in curriculum order, or null when all are done', () => {
-  const lesson = id => ({ id, blocks: [{ type: 'mcq', key: 'q' }] });
   const lessons = [lesson('a'), lesson('b'), lesson('c')];
   const curriculum = [
     { id: 'one', lessons: [{ id: 'a', title: 'A' }, { id: 'missing', title: 'Missing' }] },
     { id: 'two', lessons: [{ id: 'b', title: 'B' }, { id: 'c', title: 'C' }] },
-  ];
-  let state = { completedBlocks: {}, drafts: {} };
+  ] as unknown as Curriculum;
+  let state = emptyState();
   assert.deepEqual(nextLesson(curriculum, lessons, state), { id: 'a', title: 'A' });
   state = completeBlock(state, 'a#q');
   assert.deepEqual(nextLesson(curriculum, lessons, state), { id: 'b', title: 'B' });
@@ -86,13 +94,12 @@ test('nextLesson returns the first incomplete lesson in curriculum order, or nul
 });
 
 test('lessonStatuses marks completed lessons done, the first incomplete one next, and the rest todo', () => {
-  const lesson = id => ({ id, blocks: [{ type: 'mcq', key: 'q' }] });
   const lessons = [lesson('a'), lesson('b'), lesson('c'), lesson('d')];
   const curriculum = [
     { id: 'one', lessons: [{ id: 'a', title: 'A' }, { id: 'b', title: 'B' }] },
     { id: 'two', lessons: [{ id: 'c', title: 'C' }, { id: 'd', title: 'D' }] },
-  ];
-  const fresh = { completedBlocks: {}, drafts: {} };
+  ] as unknown as Curriculum;
+  const fresh = emptyState();
   assert.deepEqual(Object.fromEntries(lessonStatuses(curriculum, lessons, fresh)), { a: 'next', b: 'todo', c: 'todo', d: 'todo' });
   const skipped = completeBlock(completeBlock(fresh, 'a#q'), 'c#q');
   assert.deepEqual(Object.fromEntries(lessonStatuses(curriculum, lessons, skipped)), { a: 'done', b: 'next', c: 'done', d: 'todo' });
@@ -101,7 +108,7 @@ test('lessonStatuses marks completed lessons done, the first incomplete one next
 });
 
 test('lessonProgress counts completed activities and skips text blocks', () => {
-  const state = { version: 1, completedBlocks: {}, drafts: {} };
+  const state = emptyState();
   assert.deepEqual(lessonProgress(exercise, state), { completed: 0, total: 2 });
   const one = completeBlock(state, 'practice#question');
   assert.deepEqual(lessonProgress(exercise, one), { completed: 1, total: 2 });
@@ -113,11 +120,11 @@ test('progress report counts lessons, activities and activity types, per level a
   const lessons = [
     { id: 'one', blocks: [{ type: 'text', key: 'intro' }, { type: 'mcq', key: 'q' }, { type: 'fill', key: 'f', answers: [['x']] }, { type: 'code', key: 'c' }] },
     { id: 'two', blocks: [{ type: 'mcq', key: 'q' }, { type: 'code', key: 'fix', kind: 'fix-error', instructions: 'error[E0382]' }] },
-  ];
+  ] as unknown as Lesson[];
   const curriculum = [
     { id: 'beginner', title: 'Beginner', lessons: [{ id: 'one', title: 'One' }, { id: 'two', title: 'Two' }] },
     { id: 'core', title: 'Core', lessons: [{ id: 'later', title: 'Later' }] },
-  ];
+  ] as unknown as Curriculum;
   let state = createProgressStorage(null).load();
   for (const id of ['one#q', 'one#f', 'one#c', 'two#q']) state = completeBlock(state, id);
   assert.deepEqual(progressReport(curriculum, lessons, state), {
@@ -143,17 +150,17 @@ test('progress report counts lessons, activities and activity types, per level a
 });
 
 test('progress report leaves out activity types the course does not use', () => {
-  const lessons = [{ id: 'one', blocks: [{ type: 'mcq', key: 'q' }] }];
-  const curriculum = [{ id: 'beginner', title: 'Beginner', lessons: [{ id: 'one', title: 'One' }] }];
+  const lessons = [{ id: 'one', blocks: [{ type: 'mcq', key: 'q' }] }] as unknown as Lesson[];
+  const curriculum = [{ id: 'beginner', title: 'Beginner', lessons: [{ id: 'one', title: 'One' }] }] as unknown as Curriculum;
   const report = progressReport(curriculum, lessons, createProgressStorage(null).load());
   assert.deepEqual(report.kinds, [{ kind: 'quiz', completed: 0, total: 1 }]);
   assert.deepEqual(report.activities, { completed: 0, total: 1 });
 });
 
 test('checkpoints count as activities and appear in the progress report', () => {
-  const lesson = { id: 'ship', blocks: [{ type: 'mcq', key: 'q' }, { type: 'checkpoint', key: 'done' }] };
-  const curriculum = [{ id: 'capstone', title: 'Capstone', lessons: [{ id: 'ship', title: 'Ship' }] }];
-  const fresh = { version: 1, completedBlocks: {}, drafts: {} };
+  const lesson = { id: 'ship', blocks: [{ type: 'mcq', key: 'q' }, { type: 'checkpoint', key: 'done' }] } as unknown as Lesson;
+  const curriculum = [{ id: 'capstone', title: 'Capstone', lessons: [{ id: 'ship', title: 'Ship' }] }] as unknown as Curriculum;
+  const fresh = emptyState();
   const mcqDone = completeBlock(fresh, 'ship#q');
   assert.deepEqual(lessonProgress(lesson, mcqDone), { completed: 1, total: 2 });
   assert.equal(isLessonComplete(lesson, mcqDone), false);

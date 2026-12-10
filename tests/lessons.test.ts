@@ -1,8 +1,11 @@
 import assert from 'node:assert/strict';
 import { readdir } from 'node:fs/promises';
 import { test } from 'node:test';
-import curriculum from '../src/content/curriculum.js';
+import curriculumModule from '../src/content/curriculum.js';
 import { createLessonLoader, LESSON_KEY_PREFIX } from '../src/legacy/lesson-loader.js';
+import type { Curriculum } from '../src/domain/types.ts';
+
+const curriculum = curriculumModule as unknown as Curriculum;
 
 // Build the same map Vite's import.meta.glob('../content/lessons/*.js') produces in the
 // browser bundle: module-relative keys mapped to lazy loaders.
@@ -10,7 +13,7 @@ async function lessonModules() {
   const directory = new URL('../src/content/lessons/', import.meta.url);
   const files = (await readdir(directory)).filter(file => file.endsWith('.js'));
   return Object.fromEntries(files.map(file =>
-    [`${LESSON_KEY_PREFIX}${file}`, () => import(new URL(file, directory))]));
+    [`${LESSON_KEY_PREFIX}${file}`, () => import(new URL(file, directory).href)]));
 }
 
 test('every curriculum lesson resolves to a module and unknown ids resolve to none', async () => {

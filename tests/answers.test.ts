@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { checkFill, checkMcq } from '../src/domain/answers.ts';
+import type { FillBlock, McqBlock } from '../src/domain/types.ts';
 
-const mcq = { options: [{ text: 'mut', correct: true }, { text: 'const', correct: false }] };
-const fill = { answers: [['run'], ['build', 'b']] };
+const mcq = { options: [{ text: 'mut', correct: true }, { text: 'const', correct: false }] } as McqBlock;
+const fill = { answers: [['run'], ['build', 'b']] } as FillBlock;
 
 test('mcq reports the correct option as correct', () => {
   assert.deepEqual(checkMcq(mcq, 0), { correct: true });

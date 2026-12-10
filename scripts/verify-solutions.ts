@@ -1,16 +1,23 @@
 import { readdir } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { execute } from '../src/adapters/playground-client.ts';
+import type { ExecuteResult } from '../src/adapters/playground-client.ts';
 import { composeHiddenTests } from '../src/domain/hidden-tests.ts';
+import type { Block, CodeBlock, Lesson } from '../src/domain/types.ts';
 
-const containsCompilerDiagnostic = stderr =>
+const containsCompilerDiagnostic = (stderr: string): boolean =>
   /^error(?:\[E\d{4}\])?:/m.test(stderr) && /(?:could not compile|aborting due to)/.test(stderr);
 
-export async function verifyLessons(lessons, executeFn = execute) {
-  const errors = [];
+const isCodeBlock = (block: Block): block is CodeBlock => block.type === 'code';
+
+type ExecuteFn = (request: { code: string; tests: boolean }) => Promise<ExecuteResult>;
+
+export async function verifyLessons(lessons: Lesson[], executeFn: ExecuteFn = execute):
+  Promise<{ errors: string[]; exercises: number }> {
+  const errors: string[] = [];
   let exercises = 0;
   for (const lesson of lessons) {
-    for (const block of lesson.blocks.filter(({ type }) => type === 'code')) {
+    for (const block of lesson.blocks.filter(isCodeBlock)) {
       exercises += 1;
       const label = `${lesson.id}#${block.key}`;
       const solution = await executeFn({ code: composeHiddenTests(block.solution, block.tests), tests: true });
@@ -28,13 +35,14 @@ export async function verifyLessons(lessons, executeFn = execute) {
   return { errors, exercises };
 }
 
-async function loadLessons() {
+async function loadLessons(): Promise<Lesson[]> {
   const directory = new URL('../src/content/lessons/', import.meta.url);
   const files = (await readdir(directory)).filter(file => file.endsWith('.js')).sort();
-  return Promise.all(files.map(async file => (await import(new URL(encodeURIComponent(file), directory))).default));
+  return Promise.all(files.map(async file =>
+    (await import(new URL(encodeURIComponent(file), directory).href) as { default: Lesson }).default));
 }
 
-async function main() {
+async function main(): Promise<void> {
   try {
     const result = await verifyLessons(await loadLessons());
     if (result.errors.length) {
@@ -44,7 +52,7 @@ async function main() {
       console.log(`Verified ${result.exercises} reference solution(s) with the Rust Playground.`);
     }
   } catch (error) {
-    console.error(`Could not verify solutions: ${error.message}`);
+    console.error(`Could not verify solutions: ${error instanceof Error ? error.message : String(error)}`);
     process.exitCode = 1;
   }
 }

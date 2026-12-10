@@ -2,13 +2,13 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { execute, PLAYGROUND_ENDPOINT } from '../src/adapters/playground-client.ts';
 
-function response(status, body = {}) {
+function response(status: number, body: Record<string, unknown> = {}) {
   return { ok: status >= 200 && status < 300, status, json: async () => body };
 }
 
 test('sends only learner code and stable Rust execution settings', async () => {
-  let request;
-  const fetchImpl = async (...args) => {
+  let request: unknown[] = [];
+  const fetchImpl = async (...args: unknown[]) => {
     request = args;
     return response(200, { success: true, stdout: 'Hello\n', stderr: '' });
   };
@@ -16,13 +16,14 @@ test('sends only learner code and stable Rust execution settings', async () => {
   const result = await execute({ code: 'fn main() {}', tests: false }, { fetchImpl });
 
   assert.equal(request[0], PLAYGROUND_ENDPOINT);
-  assert.equal(request[1].method, 'POST');
-  assert.equal(request[1].headers['content-type'], 'application/json');
-  assert.deepEqual(JSON.parse(request[1].body), {
+  const init = request[1] as { method: string; headers: Record<string, string>; body: string; signal: AbortSignal };
+  assert.equal(init.method, 'POST');
+  assert.equal(init.headers['content-type'], 'application/json');
+  assert.deepEqual(JSON.parse(init.body), {
     code: 'fn main() {}', channel: 'stable', mode: 'debug', edition: '2021',
     crateType: 'bin', tests: false,
   });
-  assert.ok(request[1].signal instanceof AbortSignal);
+  assert.ok(init.signal instanceof AbortSignal);
   assert.deepEqual(result, { kind: 'ok', stdout: 'Hello\n', stderr: '' });
 });
 
@@ -62,14 +63,14 @@ test('maps rate limiting, server errors, network errors, and timeouts without le
     fetchImpl: async () => { throw new TypeError('private network detail'); },
   }), { kind: 'unavailable', stdout: '', stderr: '' });
 
-  let timeoutSignal;
+  let timeoutSignal: AbortSignal | undefined;
   const timedOut = await execute({ code: '', tests: false }, {
     timeoutMs: 1,
-    fetchImpl: (_url, { signal }) => new Promise((_resolve, reject) => {
+    fetchImpl: (_url: string, { signal }: { signal: AbortSignal }) => new Promise<never>((_resolve, reject) => {
       timeoutSignal = signal;
       signal.addEventListener('abort', () => reject(signal.reason), { once: true });
     }),
   });
-  assert.equal(timeoutSignal.aborted, true);
+  assert.equal(timeoutSignal!.aborted, true);
   assert.deepEqual(timedOut, { kind: 'unavailable', stdout: '', stderr: '' });
 });

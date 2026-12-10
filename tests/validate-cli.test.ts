@@ -18,7 +18,7 @@ test('validates the authoring example and rejects a broken lesson at its block p
     id: 'level', title: 'Level', description: 'Example level.',
     lessons: [{ id: 'fix-mutability', title: 'Fix mutability', description: 'Example lesson.' }],
   }];`);
-  const script = fileURLToPath(new URL('../scripts/validate-content.js', import.meta.url));
+  const script = fileURLToPath(new URL('../scripts/validate-content.ts', import.meta.url));
   const run = () => spawnSync(process.execPath, [script, root], { encoding: 'utf8' });
   writeFileSync(path, example);
   const valid = run();

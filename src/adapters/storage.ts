@@ -3,7 +3,7 @@ import type { ProgressState } from '../domain/progress.ts';
 
 export const STORAGE_KEY = `rust-course:v${PROGRESS_VERSION}`;
 
-interface StorageLike {
+export interface StorageLike {
   getItem(key: string): string | null;
   setItem(key: string, value: string): void;
   removeItem(key: string): void;
@@ -22,7 +22,7 @@ function restore(raw: string): ProgressState {
   return { version: state.version, completedBlocks: state.completedBlocks, drafts: state.drafts };
 }
 
-export function createProgressStorage(backing?: StorageLike) {
+export function createProgressStorage(backing?: StorageLike | null) {
   let current = emptyProgress();
   try {
     if (backing === undefined) backing = globalThis.localStorage;

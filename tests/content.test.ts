@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { activityNames, exerciseHeading, validateContent } from '../src/domain/content.ts';
+import type { Block, Curriculum, Lesson } from '../src/domain/types.ts';
 
-const lesson = (blocks = [{ type: 'text', key: 'intro', markdown: 'Hello' }]) =>
-  ({ id: 'hello', title: 'Hello', description: 'Start here.', blocks });
+const lesson = (blocks: unknown[] = [{ type: 'text', key: 'intro', markdown: 'Hello' }]): Lesson =>
+  ({ id: 'hello', title: 'Hello', description: 'Start here.', blocks: blocks as Block[] });
 const curriculum = [{ id: 'first', title: 'First', description: 'Start here.', lessons: [
   { id: 'hello', title: 'Hello', description: 'Start here.' },
   { id: 'next', title: 'Next', description: 'Continue.', planned: true },
-] }];
+] }] as Curriculum;
 
 test('preserves declared order and allows explicitly planned lessons', () => {
   assert.deepEqual(validateContent(curriculum, [lesson()]), []);
@@ -36,7 +37,7 @@ test('MCQ requires exactly one correct option', () => {
 });
 
 test('fill answers cover each blank; code fields must be present', () => {
-  const fill = { type: 'fill', key: 'f', prompt: 'Use {{blank}}.', explanation: 'Reason.', answers: [[]] };
+  const fill = { type: 'fill', key: 'f', prompt: 'Use {{blank}}.', explanation: 'Reason.', answers: [[]] as string[][] };
   const code = { type: 'code', key: 'c', kind: 'fix-error', instructions: 'Fix it.',
     starter: 'broken', tests: 'test body', solution: 'fixed' };
   assert.match(validateContent(curriculum, [lesson([fill])]).join(), /accepted answers/);
@@ -48,15 +49,15 @@ test('fill answers cover each blank; code fields must be present', () => {
 });
 
 test('exerciseHeading names each activity type and pulls the compiler error code for fix-error exercises', () => {
-  assert.deepEqual(exerciseHeading({ type: 'mcq' }), { kind: 'quiz', label: 'Quiz', detail: null });
-  assert.deepEqual(exerciseHeading({ type: 'fill', answers: [['a']] }), { kind: 'fill', label: 'Fill in the blank', detail: null });
-  assert.deepEqual(exerciseHeading({ type: 'fill', answers: [['a'], ['b']] }), { kind: 'fill', label: 'Fill in the blanks', detail: null });
-  assert.deepEqual(exerciseHeading({ type: 'code', instructions: 'Write it.' }), { kind: 'code', label: 'Code exercise', detail: null });
-  assert.deepEqual(exerciseHeading({ type: 'code', kind: 'fix-error', instructions: 'The compiler reports **error[E0382]: use of moved value**.' }),
+  assert.deepEqual(exerciseHeading({ type: 'mcq' } as unknown as Block), { kind: 'quiz', label: 'Quiz', detail: null });
+  assert.deepEqual(exerciseHeading({ type: 'fill', answers: [['a']] } as unknown as Block), { kind: 'fill', label: 'Fill in the blank', detail: null });
+  assert.deepEqual(exerciseHeading({ type: 'fill', answers: [['a'], ['b']] } as unknown as Block), { kind: 'fill', label: 'Fill in the blanks', detail: null });
+  assert.deepEqual(exerciseHeading({ type: 'code', instructions: 'Write it.' } as unknown as Block), { kind: 'code', label: 'Code exercise', detail: null });
+  assert.deepEqual(exerciseHeading({ type: 'code', kind: 'fix-error', instructions: 'The compiler reports **error[E0382]: use of moved value**.' } as unknown as Block),
     { kind: 'fix-error', label: 'Fix the compiler error', detail: 'E0382' });
-  assert.deepEqual(exerciseHeading({ type: 'code', kind: 'fix-error', instructions: 'It does not compile.' }),
+  assert.deepEqual(exerciseHeading({ type: 'code', kind: 'fix-error', instructions: 'It does not compile.' } as unknown as Block),
     { kind: 'fix-error', label: 'Fix the compiler error', detail: null });
-  assert.deepEqual(exerciseHeading({ type: 'checkpoint' }),
+  assert.deepEqual(exerciseHeading({ type: 'checkpoint' } as unknown as Block),
     { kind: 'checkpoint', label: 'Checkpoint', detail: null });
 });
 
@@ -76,7 +77,7 @@ test('activityNames numbers repeated activity names so each section label is uni
     { type: 'mcq', key: 'c' },
     { type: 'code', key: 'd', kind: 'fix-error', instructions: 'error[E0382]' },
     { type: 'code', key: 'e' },
-  ];
+  ] as unknown as Block[];
   assert.deepEqual(activityNames(blocks),
     [null, 'Quiz 1', 'Fill in the blank', 'Quiz 2', 'Fix the compiler error E0382', 'Code exercise']);
 });
@@ -106,5 +107,5 @@ test('activityNames numbers checkpoints so each checkpoint section label is uniq
   assert.deepEqual(activityNames([
     { type: 'checkpoint', key: 'a' },
     { type: 'checkpoint', key: 'b' },
-  ]), ['Checkpoint 1', 'Checkpoint 2']);
+  ] as unknown as Block[]), ['Checkpoint 1', 'Checkpoint 2']);
 });
