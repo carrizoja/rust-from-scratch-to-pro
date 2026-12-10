@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createProgressStorage, STORAGE_KEY } from '../src/adapters/storage.ts';
 import type { StorageLike } from '../src/adapters/storage.ts';
-import { completeBlock, getDraft, isLessonComplete, lessonProgress, lessonStatuses, nextLesson, progressReport, saveDraft, summarize, resetProgress } from '../src/domain/progress.ts';
+import { completeBlock, getDraft, isLessonComplete, lessonProgress, lessonStatusLabel, lessonStatuses, nextLesson, progressReport, saveDraft, summarize, resetProgress } from '../src/domain/progress.ts';
 import type { ProgressState } from '../src/domain/progress.ts';
 import type { Curriculum, Lesson } from '../src/domain/types.ts';
 
@@ -38,6 +38,12 @@ test('reload restores completion and per-exercise drafts, including empty code',
   assert.equal(isLessonComplete(exercise, reloaded), true);
   assert.equal(getDraft(reloaded, 'practice#exercise'), 'fn main() {}');
   assert.equal(getDraft(reloaded, 'other#exercise'), '');
+});
+
+test('lesson status labels name every status', () => {
+  assert.equal(lessonStatusLabel('done'), 'Completed');
+  assert.equal(lessonStatusLabel('next'), 'Up next');
+  assert.equal(lessonStatusLabel('todo'), 'Not started');
 });
 
 test('summary counts three of six and includes an unshipped lesson in the total', () => {

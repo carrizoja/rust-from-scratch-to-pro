@@ -64,11 +64,19 @@ export function nextLesson(curriculum: Curriculum, lessons: Lesson[], state: Pro
   return null;
 }
 
+export type LessonStatus = 'done' | 'next' | 'todo';
+
+// The status word shown on the course map beside each lesson (task 4.3 islands
+// and the legacy map script both name statuses with this).
+export function lessonStatusLabel(status: LessonStatus): string {
+  return status === 'done' ? 'Completed' : status === 'next' ? 'Up next' : 'Not started';
+}
+
 // Map of lesson id to 'done', 'next' (the first incomplete lesson) or 'todo', in curriculum order.
-export function lessonStatuses(curriculum: Curriculum, lessons: Lesson[], state: ProgressState): Map<string, 'done' | 'next' | 'todo'> {
+export function lessonStatuses(curriculum: Curriculum, lessons: Lesson[], state: ProgressState): Map<string, LessonStatus> {
   const byId = new Map(lessons.map(lesson => [lesson.id, lesson]));
   const next = nextLesson(curriculum, lessons, state)?.id;
-  const statuses = new Map<string, 'done' | 'next' | 'todo'>();
+  const statuses = new Map<string, LessonStatus>();
   for (const { lessons: entries } of curriculum) {
     for (const { id } of entries) {
       const lesson = byId.get(id);
