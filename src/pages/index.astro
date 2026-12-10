@@ -1,3 +1,24 @@
+---
+import curriculum from '../content/curriculum.ts';
+import LevelLessons from '../components/LevelLessons.tsx';
+import LevelCount from '../components/LevelCount.tsx';
+import LevelBar from '../components/LevelBar.tsx';
+import Resume from '../components/Resume.tsx';
+import ResetProgress from '../components/ResetProgress.tsx';
+
+// Static rendering of the course map (task 4.2, design D7): levels, lessons,
+// links and "0 / N" summaries with every completion indicator at its final
+// size in the neutral not-started state, so the map is complete with scripts
+// disabled. Numbering is global across levels (1-39), as the legacy script
+// rendered it. The task 4.3 islands own all progress-dependent text now; the
+// legacy course-map script is retired here (its file is deleted in task 4.4).
+let number = 0;
+const levels = curriculum.map((level) => {
+  const start = number + 1;
+  const lessons = level.lessons.map((entry) => ({ ...entry, number: ++number }));
+  return { ...level, start, lessons };
+});
+---
 <!doctype html>
 <html lang="en">
 <head>
@@ -25,26 +46,22 @@
     <section class="course-intro" aria-labelledby="course-title">
       <h1 id="course-title">Rust from Scratch</h1>
       <p class="course-lede">Learn Rust one concept at a time.</p>
-      <div id="course-resume" class="course-resume"></div>
+      <div id="course-resume" class="course-resume"><Resume client:load /></div>
     </section>
-    <div id="course-map" class="course-map"><p class="note">Loading the course…</p></div>
-    <section class="reset" aria-labelledby="reset-heading" hidden>
-      <h2 id="reset-heading">Start over</h2>
-      <p>Reset clears every completed question, exercise and saved code draft on this device.</p>
-      <button type="button" id="reset-progress" class="button button-danger-outline">Reset progress</button>
-      <p id="reset-status" role="status"></p>
-    </section>
-    <dialog id="reset-dialog" aria-labelledby="reset-dialog-title">
-      <h1 id="reset-dialog-title">Reset all progress?</h1>
-      <p>This clears all completed lessons and saved code drafts. It cannot be undone.</p>
-      <form method="dialog" class="dialog-actions">
-        <button value="cancel" class="button button-quiet" autofocus>Cancel</button>
-        <button value="reset" class="button button-danger">Reset progress</button>
-      </form>
-    </dialog>
+    <div id="course-map" class="course-map">
+      {levels.map((level, index) => (
+        <section class="level" aria-labelledby={`level-${level.id}`}>
+          <header class="level-header">
+            <h2 id={`level-${level.id}`}>Level {index + 1}: {level.title}</h2>
+            <LevelCount client:load levelId={level.id} total={level.lessons.length} />
+          </header>
+          <LevelBar client:load levelId={level.id} />
+          <p class="level-description">{level.description}</p>
+          <LevelLessons client:load start={level.start} lessons={level.lessons} />
+        </section>
+      ))}
+    </div>
+    <ResetProgress client:load />
   </main>
-  <script>
-    import '../legacy/course-map.js';
-  </script>
 </body>
 </html>
