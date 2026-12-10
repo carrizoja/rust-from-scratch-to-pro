@@ -11,8 +11,8 @@ const lessonDirectory = new URL('lessons/', root);
 const message = (error: unknown): string => error instanceof Error ? error.message : String(error);
 
 try {
-  const { default: curriculum } = await import(new URL('curriculum.js', root).href) as { default: Curriculum };
-  const files = (await readdir(lessonDirectory)).filter(file => file.endsWith('.js')).sort();
+  const { default: curriculum } = await import(new URL('curriculum.ts', root).href) as { default: Curriculum };
+  const files = (await readdir(lessonDirectory)).filter(file => file.endsWith('.ts')).sort();
   const lessons: Lesson[] = [];
   const errors: string[] = [];
   for (const file of files) {

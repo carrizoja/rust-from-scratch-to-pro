@@ -37,7 +37,7 @@ export async function verifyLessons(lessons: Lesson[], executeFn: ExecuteFn = ex
 
 async function loadLessons(): Promise<Lesson[]> {
   const directory = new URL('../src/content/lessons/', import.meta.url);
-  const files = (await readdir(directory)).filter(file => file.endsWith('.js')).sort();
+  const files = (await readdir(directory)).filter(file => file.endsWith('.ts')).sort();
   return Promise.all(files.map(async file =>
     (await import(new URL(encodeURIComponent(file), directory).href) as { default: Lesson }).default));
 }

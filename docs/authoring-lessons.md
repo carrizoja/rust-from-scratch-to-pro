@@ -1,7 +1,7 @@
 # Author a lesson
 
-1. Define its stable ID, title, and description in `content/curriculum.js`. Array order determines the course order.
-2. Save the default export as `content/lessons/<id>.js`. Match the ID to the filename and remove the planned flag (or set it to false) so validation requires the module.
+1. Define its stable ID, title, and description in `content/curriculum.ts`. Array order determines the course order.
+2. Save the default export as `content/lessons/<id>.ts`. Match the ID to the filename and remove the planned flag (or set it to false) so validation requires the module.
 3. Run `npm run validate`. The validator checks every existing module and reports block positions starting at 1. An omitted module is allowed only for an entry explicitly marked `planned: true`.
 
 ## Block fields
@@ -23,7 +23,7 @@ For `checkpoint`, `instructions` and `command` must be non-empty. Each `files` e
 
 ## Example
 
-```js
+```ts
 export default {
   id: 'fix-mutability',
   title: 'Fix an immutable binding',

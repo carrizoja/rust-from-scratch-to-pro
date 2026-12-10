@@ -12,9 +12,9 @@ test('validates the authoring example and rejects a broken lesson at its block p
   mkdirSync(join(root, 'lessons'));
   writeFileSync(join(root, 'package.json'), '{"type":"module"}');
   const doc = readFileSync(new URL('../docs/authoring-lessons.md', import.meta.url), 'utf8');
-  const example = doc.split('```js\n')[1].split('```')[0];
-  const path = join(root, 'lessons/fix-mutability.js');
-  writeFileSync(join(root, 'curriculum.js'), `export default [{
+  const example = doc.split('```ts\n')[1].split('```')[0];
+  const path = join(root, 'lessons/fix-mutability.ts');
+  writeFileSync(join(root, 'curriculum.ts'), `export default [{
     id: 'level', title: 'Level', description: 'Example level.',
     lessons: [{ id: 'fix-mutability', title: 'Fix mutability', description: 'Example lesson.' }],
   }];`);

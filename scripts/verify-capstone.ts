@@ -76,13 +76,13 @@ export async function verifyCapstone(
 const isCheckpoint = (block: Block): block is CheckpointBlock => block.type === 'checkpoint';
 
 async function loadMilestones(): Promise<Milestone[]> {
-  const curriculum = (await import(new URL('../src/content/curriculum.js', import.meta.url).href) as { default: Curriculum }).default;
+  const curriculum = (await import(new URL('../src/content/curriculum.ts', import.meta.url).href) as { default: Curriculum }).default;
   const capstone = curriculum.find(level => level.id === 'capstone');
   if (!capstone) return [];
   const lessonDirectory = new URL('../src/content/lessons/', import.meta.url);
   const milestones: Milestone[] = [];
   for (const [index, entry] of capstone.lessons.entries()) {
-    const lesson = (await import(new URL(encodeURIComponent(entry.id + '.js'), lessonDirectory).href) as { default: Lesson }).default;
+    const lesson = (await import(new URL(encodeURIComponent(entry.id + '.ts'), lessonDirectory).href) as { default: Lesson }).default;
     const files = lesson.blocks.filter(isCheckpoint).flatMap(block => block.files ?? []);
     milestones.push({
       number: index + 1,
