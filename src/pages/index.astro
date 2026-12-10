@@ -1,6 +1,6 @@
 ---
 import curriculum from '../content/curriculum.ts';
-import LessonItem from '../components/LessonItem.tsx';
+import LevelLessons from '../components/LevelLessons.tsx';
 import LevelCount from '../components/LevelCount.tsx';
 import LevelBar from '../components/LevelBar.tsx';
 import Resume from '../components/Resume.tsx';
@@ -57,11 +57,7 @@ const levels = curriculum.map((level) => {
           </header>
           <LevelBar client:load levelId={level.id} />
           <p class="level-description">{level.description}</p>
-          <ol class="lesson-list" start={level.start}>
-            {level.lessons.map((entry) => (
-              <LessonItem client:load number={entry.number} id={entry.id} title={entry.title} description={entry.description} />
-            ))}
-          </ol>
+          <LevelLessons client:load start={level.start} lessons={level.lessons} />
         </section>
       ))}
     </div>
