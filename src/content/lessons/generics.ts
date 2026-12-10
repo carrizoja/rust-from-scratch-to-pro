@@ -1,4 +1,6 @@
-const md = (...lines) => lines.join('\n');
+import type { Lesson } from '../../domain/types.ts';
+
+const md = (...lines: string[]): string => lines.join('\n');
 
 export default {
   id: 'generics',
@@ -272,4 +274,4 @@ fn main() {
       explanation: 'Rust compiles generic code by **monomorphization**: it fills in each concrete type it sees and compiles each copy separately, so generic code runs as fast as code written for one type.',
     },
   ],
-};
+} satisfies Lesson;

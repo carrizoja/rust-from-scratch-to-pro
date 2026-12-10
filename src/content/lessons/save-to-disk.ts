@@ -1,4 +1,6 @@
-const md = (...lines) => lines.join('\n');
+import type { Lesson } from '../../domain/types.ts';
+
+const md = (...lines: string[]): string => lines.join('\n');
 
 const milestone3Tests = String.raw`use tasks::{TaskError, TaskList, load, save};
 
@@ -259,4 +261,4 @@ export default {
       files: [{ path: 'tests/milestone_3.rs', contents: milestone3Tests }],
     },
   ],
-};
+} satisfies Lesson;

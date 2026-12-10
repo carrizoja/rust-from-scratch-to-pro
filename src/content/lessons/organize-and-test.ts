@@ -1,4 +1,6 @@
-const md = (...lines) => lines.join('\n');
+import type { Lesson } from '../../domain/types.ts';
+
+const md = (...lines: string[]): string => lines.join('\n');
 
 const milestone4Tests = `use std::path::PathBuf;
 
@@ -204,4 +206,4 @@ export default {
       files: [{ path: 'tests/milestone_4.rs', contents: milestone4Tests }],
     },
   ],
-};
+} satisfies Lesson;

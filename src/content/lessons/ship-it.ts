@@ -1,4 +1,6 @@
-const md = (...lines) => lines.join('\n');
+import type { Lesson } from '../../domain/types.ts';
+
+const md = (...lines: string[]): string => lines.join('\n');
 
 export default {
   id: 'ship-it',
@@ -124,4 +126,4 @@ export default {
       command: 'cargo fmt --check\ncargo clippy -- -D warnings\ncargo test',
     },
   ],
-};
+} satisfies Lesson;

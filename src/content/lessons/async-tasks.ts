@@ -1,4 +1,6 @@
-const md = (...lines) => lines.join('\n');
+import type { Lesson } from '../../domain/types.ts';
+
+const md = (...lines: string[]): string => lines.join('\n');
 
 export default {
   id: 'async-tasks',
@@ -179,4 +181,4 @@ async fn main() {
 `,
     },
   ],
-};
+} satisfies Lesson;

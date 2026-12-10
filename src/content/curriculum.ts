@@ -1,4 +1,6 @@
-const lesson = (id, title, description) => ({ id, title, description });
+import type { Curriculum } from '../domain/types.ts';
+
+const lesson = (id: string, title: string, description: string) => ({ id, title, description });
 
 export default [
   {
@@ -80,4 +82,4 @@ export default [
       lesson('ship-it', 'Ship it', 'Polish the project, publish it on GitHub and make it your own.'),
     ],
   },
-];
+] satisfies Curriculum;

@@ -1,4 +1,6 @@
-const lines = (...parts) => parts.join('\n');
+import type { Lesson } from '../../domain/types.ts';
+
+const lines = (...parts: string[]): string => parts.join('\n');
 
 export default {
   id: 'functions-expressions',
@@ -194,4 +196,4 @@ export default {
       ),
     },
   ],
-};
+} satisfies Lesson;
