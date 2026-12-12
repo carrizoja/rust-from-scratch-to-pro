@@ -1,3 +1,7 @@
+---
+import SocialMeta from '../components/SocialMeta.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+---
 <!doctype html>
 <html lang="en">
 <head>
@@ -6,6 +10,7 @@
   <meta name="color-scheme" content="light dark">
   <title>Rust Lesson</title>
   <meta name="description" content="A Rust from Scratch lesson: read a short explanation, then practise with quizzes and code you run in the browser.">
+  <SocialMeta title="Rust Lesson" description="A Rust from Scratch lesson: read a short explanation, then practise with quizzes and code you run in the browser." />
   <link rel="icon" href="./img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="./img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="./img/apple-touch-icon.png">
@@ -41,5 +46,6 @@
   <script>
     import '../legacy/lesson-page.js';
   </script>
+  <SiteFooter />
 </body>
 </html>

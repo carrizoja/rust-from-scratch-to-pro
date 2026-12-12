@@ -282,3 +282,8 @@ dialog::backdrop { overflow: hidden; overscroll-behavior: contain; background: r
 .lesson-nav a { display: grid; }
 .lesson-nav-next { text-align: end; margin-inline-start: auto; }
 .lesson-nav-label { font-size: var(--text-label); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+
+/* Author credit at the bottom of every page (SiteFooter.astro). */
+.site-footer { margin-block-start: 3rem; border-block-start: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+.site-footer-inner { padding-block: 1.25rem; }
+.site-footer a { color: var(--accent); }
