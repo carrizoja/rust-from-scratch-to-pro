@@ -1,4 +1,6 @@
 ---
+import SocialMeta from '../components/SocialMeta.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import curriculum from '../content/curriculum.ts';
 import LevelLessons from '../components/LevelLessons.tsx';
 import LevelCount from '../components/LevelCount.tsx';
@@ -27,6 +29,7 @@ const levels = curriculum.map((level) => {
   <meta name="color-scheme" content="light dark">
   <title>Rust from Scratch</title>
   <meta name="description" content="A free, hands-on Rust course: thirty-nine short lessons with quizzes and code you run in the browser, and a capstone project you build on your own machine.">
+  <SocialMeta title="Rust from Scratch" description="A free, hands-on Rust course: thirty-nine short lessons with quizzes and code you run in the browser, and a capstone project you build on your own machine." />
   <link rel="icon" href="./img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="./img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="./img/apple-touch-icon.png">
@@ -63,5 +66,6 @@ const levels = curriculum.map((level) => {
     </div>
     <ResetProgress client:load />
   </main>
+  <SiteFooter />
 </body>
 </html>
